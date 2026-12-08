@@ -1,68 +1,136 @@
 # Parallax Pulse
 
-Parallax Pulse is an interactive planetarium with a 3D Solar System, an observation planner, and a celestial atlas.
+An interactive planetarium for the browser. See tonight's sky from anywhere on Earth or from another world, fly around a 3D Solar System, plan what to look at with a telescope, and pull back from street level until two places on Earth fit in one frame.
 
-## Far Enough
+**Live:** https://parallax-pulse.pages.dev/
 
-Open **Universe** or go directly to `/?view=scale`. Choose an origin and a destination on Earth or in the Solar System. Hold to pull the camera back from street level. Once both places are in view, make a postcard from the frame.
+![The evening sky over San Francisco with Saturn selected](docs/images/sky.jpg)
 
 ---
 
-## How to Run
+## Explore
 
-Use Node.js 22.12 or later and Bun to install the versions in `bun.lock`.
+```
+Sky → Solar System → Universe (Far Enough) → Explore → Atlas
+```
+
+## Features
+
+- **Live sky**: stars, planets, the Moon, deep-sky objects and all 13 zodiac constellations, placed for your location and time. Drag to look around, scroll or pinch to zoom, and tap anything to see where it is and when it rises and sets.
+- **Observe from other worlds**: switch the observer from Earth to the Moon, Mars, Mercury, Europa, Titan, Ceres or the James Webb telescope at Sun–Earth L2, each with real landing or mission sites.
+- **Time controls**: scrub through the day, play time forward, or jump to any date. Daylight, twilight and night follow the real position of the Sun.
+
+- **3D Solar System**: the eight planets, dwarf planets, asteroids and comets on their real orbits for the chosen date. Switch between a 3D and a top-down view and follow any body.
+
+  ![The 3D Solar System](docs/images/solar-system.jpg)
+
+- **Far Enough**: choose a starting place and a destination, on Earth or out in the Solar System. Hold the button to pull the camera back from street level. Once both places are in view, save the frame as a postcard with the real distance and light-travel time on it.
+
+  ![San Francisco and Tokyo framed on the globe](docs/images/far-enough.jpg)
+
+- **Observing planner**: a ranked list of what is worth looking at right now, filtered by naked eye, binoculars or telescope. It takes the brightness of the sky into account, so faint galaxies only appear once it is dark. Build your own list and export it as Markdown or JSON.
+
+  ![The observing planner at night](docs/images/planner.jpg)
+
+- **Explore studio**: also holds upcoming Earth events (eclipses, meteor showers, Moon phases), live positions of space missions, a telescope and camera field-of-view calculator, and three guided tours.
+- **Celestial atlas**: 78 objects (planets, stars, galaxies, nebulae, clusters, exoplanets, black holes and pulsars) with search, filters and saved favourites.
+
+  ![The celestial atlas](docs/images/atlas.jpg)
+
+- **Search and share**: press `⌘K` / `Ctrl+K` to search for any object or place. Share links keep the view, place, time and target.
+- **English / Chinese** interface, and works on desktop and phone.
+
+## What to try
+
+1. **Open Universe** and hold **Hold to step back** until San Francisco and Tokyo are both in frame, then make a postcard.
+2. **Set the time to tonight** and open **Explore** to see which targets are worth a look from your location.
+3. **Switch the observer to the Moon** and find Earth hanging in the black sky.
+4. **Take the Cosmic Time Machine tour** to see Halley's Comet in 1986 and ʻOumuamua passing through in 2017.
+
+## Keyboard shortcuts
+
+| Key | Action |
+| --- | --- |
+| `⌘K` / `Ctrl+K` | Search |
+| `Space` | Play or pause time (hold to step back in Far Enough) |
+| `F` | Fullscreen (frame both places in Far Enough) |
+| `R` | Reset the view (back to street level in Far Enough) |
+| `H` | Hide the Solar System controls |
+| `Esc` | Close a panel or leave fullscreen |
+
+## What is real and what is approximate
+
+**Real**
+
+- Planet, Sun and Moon positions come from [astronomy-engine](https://github.com/cosinekitty/astronomy) for the chosen date and place, including the Moon's phase and brightness.
+- Distances and compass bearings on Earth use great-circle maths. Light-travel time uses the exact speed of light.
+- "Both in frame" in Far Enough comes from the real separation of the two places and the camera's field of view.
+- The day and night sides of Earth follow the real position of the Sun.
+- Local weather and cloud cover come from Open-Meteo when they are available.
+
+**Approximate**
+
+- In the Solar System and in deep space, planets are drawn larger than true scale so they stay visible. Distances stay to scale, and the postcard says so.
+- The Moon's angle beside Earth in Far Enough is arranged for a clear frame. Its distance and phase are real.
+- Voyager 1's distance is a straight-line estimate from its 2026 position and speed.
+- The planner's visibility limits are rounded values for daylight, twilight and night, not a full sky-brightness model.
+- Observing from other worlds uses UTC and simplified site geometry.
+
+## Run locally
+
+You need Node.js 22.12 or later and [Bun](https://bun.sh/).
 
 ```bash
 bun install --frozen-lockfile
 bun run dev
 ```
 
-Open `http://localhost:3000`. Run `bun run lint` and `bun run test` to verify changes. Run `bun run build` and `bun run preview` to check the production bundle.
+Then open `http://localhost:3000`.
 
-You can also install with `npm install` and run the same scripts with `npm run`.
+| Command | What it does |
+| --- | --- |
+| `bun run lint` | Type-check the project |
+| `bun run test` | Run the tests |
+| `bun run build` | Build the site into `dist/` |
+| `bun run preview` | Serve the built site |
 
----
+`npm install` and `npm run <command>` work too.
 
-## What Is Real vs. Approximate
+The place search uses a public Photon server. For a site with regular traffic, set `VITE_PHOTON_URL` to your own CORS-enabled Photon server before building (see `.env.example`).
 
-### Real
-- **Ground distances & bearings**: Exact Haversine great-circle distance ($R_E = 6371.0088\text{ km}$), chord length, and initial compass bearing.
-- **Light-travel delay**: Exact vacuum speed of light ($c = 299,792.458\text{ km/s}$).
-- **Optical framing ("Both in frame")**: Camera altitude is derived from real separation and a $46^\circ$ vertical field of view (`TAN_HALF_FOV`), not arbitrary animation stops.
-- **Earth day/night terminator**: Shaded from the live UTC subsolar declination and longitude.
-- **Planetary positions & elliptical orbits**: Earth, Mercury, Venus, Mars, Jupiter, Saturn, Uranus, and Neptune are solved for today's UTC date using J2000 osculating orbital elements (Kepler's equation, 8 Newton-Raphson iterations).
-- **Lunar distance & phase**: Computed for today from low-precision lunar ephemeris (~363,000–406,000 km and illuminated percentage).
-- **Local time & weather**: Live readings from Open-Meteo (falls back to approximate longitude solar time if offline).
+## Project layout
 
-### Approximate / Stylized
-- **Planetary disk sizes in deep space**: Orbital distances remain true to scale, while planetary radii have a minimum pixel floor (`3.5–13 px`) so worlds remain visible against millions of kilometres of space. This is explicitly noted in the UI and on deep-space postcards.
-- **Moon visual orbital angle**: Distance and illuminated phase are live; the Moon's screen angle relative to Earth is stylized for clear framing.
-- **Voyager 1 distance**: Receding linear approximation anchored to 2026 (~166+ AU, receding at ~17 km/s / 3.57 AU/yr).
-- **Offline globe fallback**: When offline or before Esri `z=2` satellite mosaic tiles load, Earth uses a built-in simplified landmass raster.
+```
+src/
+  App.tsx        Main app: views, controls and time
+  components/    Solar System viewport, planner, atlas, search and other panels
+  lib/           Astronomy, orbits, map tiles, rendering and data
+  assets/        Constellation and zodiac artwork
+public/          Icons, planet textures and third-party licences
+tests/           Regression tests (Node test runner)
+docs/images/     Screenshots used in this README
+```
 
----
+## Deploy
 
-## Data Sources & Attribution
+The site is a static Vite build hosted on Cloudflare Pages:
 
-- **Zodiac constellation figures** include all 13 constellations crossed by the ecliptic. The new figures and J2000 star positions are adapted from [d3-celestial by Olaf Frohn](https://github.com/ofrohn/d3-celestial), with the [BSD 3-Clause terms](public/licenses/d3-celestial.txt).
-- **Map tiles** use OpenStreetMap for the location picker's street basemaps, Esri for imagery and hybrid labels, OpenTopoMap for contours, and NASA GIBS for night lights. The cosmic scale view also uses Esri World Street Map. [OpenStreetMap tile usage policy](https://operations.osmfoundation.org/policies/tiles/)
-- **Place search and address lookup** use OpenStreetMap data. The built-in places and manual coordinates remain available when the search service is unavailable. [Photon](https://github.com/komoot/photon)
-- **Weather** uses cloud cover for the selected UTC hour when covered by the forecast. Locations and dates outside that coverage display astronomical conditions. [Open-Meteo Forecast API](https://open-meteo.com/en/docs)
-- **Location access** is optional. The selected Earth coordinates are sent to the map, geocoding, or weather providers when their data is requested.
+1. Build command: `bun run build`
+2. Build output directory: `dist`
 
----
+## Data sources and credits
 
-## Known Limitations
+- **Astronomy**: [astronomy-engine](https://github.com/cosinekitty/astronomy) (MIT).
+- **Zodiac constellation figures and star positions**: adapted from [d3-celestial](https://github.com/ofrohn/d3-celestial) by Olaf Frohn, under the [BSD 3-Clause licence](public/licenses/d3-celestial.txt).
+- **Maps**: street maps from [OpenStreetMap](https://www.openstreetmap.org/copyright) and Esri, satellite imagery and labels from Esri, contours from OpenTopoMap, and night lights from NASA GIBS.
+- **Place search**: [Photon](https://github.com/komoot/photon), using OpenStreetMap data. Built-in places and typed coordinates still work when the search is down.
+- **Weather**: [Open-Meteo](https://open-meteo.com/).
+- **3D rendering**: [three.js](https://threejs.org/).
 
-- **High-zoom satellite & rural street coverage**: In some rural or forested areas, Esri Imagery lacks `z=19` tiles (handled automatically via blank-tile detection and parent-tile fallback) and Esri Street Map has sparse road detail (Auto mode detects low-detail center tiles and switches back to Satellite).
-- **Photon availability** depends on the provider. For a deployment with regular traffic, set `VITE_PHOTON_URL` before building to use a dedicated CORS-enabled Photon instance.
-- **Off-world observations** use UTC with approximate site geometry. Earth weather and terrestrial rise/set schedules are available for Earth stations.
-- **Canvas postcard CORS**: If a strict network proxy strips CORS headers from Esri tiles, the globe cleanly falls back to the built-in archival Earth raster so postcard PNG export never fails.
+Location access is optional. When map, search or weather data is requested, the chosen coordinates are sent to that provider.
 
----
+## Known limitations
 
-## What We Would Build Next
-
-1. **Dual-timestamp exposure**: Let the recipient open a tiny coordinate-only postcard link and strike a second exposure at their exact moment, composing a side-by-side diptych.
-2. **Real acoustic light-delay ping**: Play a subtle two-pulse telegraph tone separated by the exact real light-travel delay (instantaneous across a city, noticeable across Earth–Moon at `1.28 s`).
-3. **Date dial for remembered days**: Let you set the sky and planetary alignment back to a meaningful date (e.g., the day you met or moved apart) and stamp that date on the postcard.
+- Some rural areas have no high-zoom satellite or detailed street tiles. The map then falls back to a lower zoom or switches back to satellite.
+- If map tiles can't be loaded (offline, or blocked by a network), the globe uses a built-in Earth image, so postcards still export.
+- Earth weather and rise and set times are only available for observers on Earth.
