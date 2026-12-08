@@ -134,3 +134,7 @@ Location access is optional. When map, search or weather data is requested, the 
 - Some rural areas have no high-zoom satellite or detailed street tiles. The map then falls back to a lower zoom or switches back to satellite.
 - If map tiles can't be loaded (offline, or blocked by a network), the globe uses a built-in Earth image, so postcards still export.
 - Earth weather and rise and set times are only available for observers on Earth.
+
+## License
+
+The code is licensed under the [MIT License](LICENSE). The zodiac figures adapted from d3-celestial keep their [BSD 3-Clause licence](public/licenses/d3-celestial.txt), and map tiles, imagery and data remain under their providers' terms.

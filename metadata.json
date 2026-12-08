@@ -3,8 +3,5 @@
   "description": "An interactive planetarium with a 3D Solar System and observation planning. In Far Enough, pull back from street level to frame two places and make a real-scale postcard.",
   "requestFramePermissions": [
     "geolocation"
-  ],
-  "majorCapabilities": [
-    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
   ]
 }
