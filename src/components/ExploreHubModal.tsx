@@ -33,7 +33,16 @@ import {
 } from '../lib/missionsData';
 import type { ObserverWorldId } from '../lib/offWorldObserver';
 import type { ObservationSite } from '../lib/observation';
-import { cloudCoverAt, fetchCloudForecast, forecastLocationKey, isInForecastWindow, type CloudForecast } from '../lib/observingWeather';
+import {
+  angularSeparationDeg,
+  cloudCoverAt,
+  extendedObjectsVisible,
+  fetchCloudForecast,
+  forecastLocationKey,
+  isInForecastWindow,
+  skyLimitingMagnitude,
+  type CloudForecast,
+} from '../lib/observingWeather';
 import {
   CAMERA_SENSOR_PRESETS,
   EYEPIECE_PRESETS,
@@ -197,11 +206,26 @@ export function ExploreHubModal({
       ? '天文黑夜'
       : '晨昏蒙影';
 
-    return { sunAltDeg, moonAltDeg, moonPhasePct, cloudPct, score, verdictEn, verdictZh };
+    return {
+      sunAltDeg,
+      sunRaDeg: sun.raDeg,
+      sunDecDeg: sun.decDeg,
+      moonAltDeg,
+      moonPhasePct,
+      cloudPct,
+      score,
+      verdictEn,
+      verdictZh,
+    };
   }, [observationDate, observer, cloudPct, isEarth, lang]);
 
   const rankedTargets = useMemo(() => {
     if (!open || tab !== 'planner') return [];
+    // On Earth the sky's brightness hides faint targets; airless worlds keep a dark sky.
+    const sunAlt = isEarth ? skyCondition.sunAltDeg : null;
+    const limitMag = sunAlt === null
+      ? Infinity
+      : skyLimitingMagnitude(sunAlt, equipFilter === 'all' ? 'telescope' : equipFilter);
     return CELESTIAL_CATALOG
       .filter((obj) => obj.id !== 'sun' && obj.id !== worldId && obj.category !== 'constellation')
       .map((obj) => computeCelestialSnapshot(obj, observer, observationDate, lang, false))
@@ -216,13 +240,27 @@ export function ExploreHubModal({
         }
         return true;
       })
+      .filter((snap) => {
+        if (sunAlt === null) return true;
+        // Nothing can be picked out in the Sun's glare while it is up or barely set.
+        if (
+          sunAlt > -6
+          && skyCondition.sunRaDeg !== null
+          && skyCondition.sunDecDeg !== null
+          && snap.raDeg !== null
+          && snap.decDeg !== null
+          && angularSeparationDeg(snap.raDeg, snap.decDeg, skyCondition.sunRaDeg, skyCondition.sunDecDeg) < 10
+        ) return false;
+        if (['galaxy', 'nebula', 'cluster'].includes(snap.obj.category) && !extendedObjectsVisible(sunAlt)) return false;
+        return snap.mag === null || snap.mag <= limitMag;
+      })
       .sort((a, b) => {
         const altScoreA = Math.min(a.altDeg, 75) - (a.mag ?? 5) * 4.2;
         const altScoreB = Math.min(b.altDeg, 75) - (b.mag ?? 5) * 4.2;
         return altScoreB - altScoreA;
       })
       .slice(0, 18);
-  }, [open, tab, equipFilter, observer, observationDate, worldId, lang]);
+  }, [open, tab, equipFilter, observer, observationDate, worldId, lang, isEarth, skyCondition]);
 
   // 2. Events Timeline
   const eventsTimeline = useMemo(() => {
@@ -557,6 +595,13 @@ export function ExploreHubModal({
                     );
                   })}
                 </div>
+                {rankedTargets.length === 0 && (
+                  <p className="rounded-xl border border-white/[0.08] px-4 py-6 text-center text-sm text-starlight-muted">
+                    {lang === 'zh'
+                      ? '以这种器材，目前天空太亮，看不到推荐目标。试试更强的器材或换到夜间。'
+                      : 'The sky is too bright to see any targets with this equipment. Try stronger optics or a later hour.'}
+                  </p>
+                )}
               </div>
 
               {/* Right Column: Custom Observing List & Export */}

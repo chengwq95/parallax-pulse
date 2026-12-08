@@ -28,6 +28,15 @@ import { AU_KM } from './orbitalMechanics';
 
 const D2R = Math.PI / 180;
 
+
+// The selection reticle's corners reach ~20 px below the object; a centered label
+// under a selected object drops below them instead of being drawn through them.
+const SELECTED_LABEL_MIN_OFFSET_PX = 34;
+
+function belowLabelOffset(offsetPx: number, isSelected: boolean): number {
+  return isSelected ? Math.max(offsetPx, SELECTED_LABEL_MIN_OFFSET_PX) : offsetPx;
+}
+
 export type ConstellationStyle = 'classic' | 'artistic';
 
 export interface SkyLayerOptions {
@@ -1909,7 +1918,7 @@ export function renderSkyDome(params: SkyRenderParams): SkyRenderOutput {
         ctx.fillText(
           isOffWorld ? `${name} · ${sunDistAU.toFixed(2)} AU` : name,
           p.x,
-          p.y + sunR + 16
+          p.y + belowLabelOffset(sunR + 16, isSelected)
         );
       }
       continue;
@@ -1960,7 +1969,7 @@ export function renderSkyDome(params: SkyRenderParams): SkyRenderOutput {
         ctx.fillText(
           isOffWorld ? name : `${name} · ${Math.round(phaseFraction * 100)}%`,
           p.x,
-          p.y + mr + 15
+          p.y + belowLabelOffset(mr + 15, isSelected)
         );
       }
       continue;
@@ -2059,7 +2068,7 @@ export function renderSkyDome(params: SkyRenderParams): SkyRenderOutput {
           ctx.font = '600 11px "IBM Plex Mono", monospace';
           ctx.fillStyle = isSelected ? '#60C5FF' : '#F4BD79';
           ctx.textAlign = 'center';
-          ctx.fillText(`${name} · ${angDeg.toFixed(1)}°`, p.x, p.y + giantR + 18);
+          ctx.fillText(`${name} · ${angDeg.toFixed(1)}°`, p.x, p.y + belowLabelOffset(giantR + 18, isSelected));
         }
         ctx.restore();
         hitTargets.push({ id: obj.id, x: p.x, y: p.y, radius: Math.max(24, giantR), name });
@@ -2115,7 +2124,7 @@ export function renderSkyDome(params: SkyRenderParams): SkyRenderOutput {
         ctx.font = isSelected ? '600 11px "IBM Plex Mono", monospace' : '500 10.5px "IBM Plex Mono", monospace';
         ctx.fillStyle = isSelected ? '#60C5FF' : 'rgba(241, 245, 249, 0.9)';
         ctx.textAlign = 'center';
-        ctx.fillText(name, p.x, p.y + pr + 14);
+        ctx.fillText(name, p.x, p.y + belowLabelOffset(pr + 14, isSelected));
       }
       ctx.restore();
 

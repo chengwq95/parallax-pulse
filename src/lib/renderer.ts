@@ -74,6 +74,19 @@ export interface RenderParams {
   timeSec?: number;
   zoomVelocity?: number;
   forExport?: boolean;
+  /** Screen areas, in CSS pixels, that HTML controls cover. Floating labels move out of them. */
+  reservedRects?: ScreenRect[];
+}
+
+export interface ScreenRect {
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+}
+
+function rectsOverlap(a: ScreenRect, b: ScreenRect): boolean {
+  return a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h && a.y + a.h > b.y;
 }
 
 export interface FrameState {
@@ -292,7 +305,8 @@ function renderOrthographicEarthBitmap(
       const twilight = Math.exp(-Math.pow((sunDot + 0.01) / 0.14, 2));
 
       // Limb atmospheric scatter (Rayleigh rim)
-      const limb = Math.pow(1 - nz, 2.7);
+      // The rim glow is sunlight scattered by the atmosphere, so it fades on the night side.
+      const limb = Math.pow(1 - nz, 2.7) * (0.25 + 0.75 * day);
       const shade = 0.24 + 0.82 * day;
 
       let rr = baseR * shade + twilight * 28 + limb * (38 + 46 * day);
@@ -349,7 +363,8 @@ function drawRegistrationPin(
   label: string,
   alignRight: boolean,
   dimmed = false,
-  compact = false
+  compact = false,
+  boundsWidth = Infinity
 ): void {
   ctx.save();
   ctx.globalAlpha = dimmed ? 0.52 : 1;
@@ -388,7 +403,10 @@ function drawRegistrationPin(
     const padX = 7;
     const boxW = tw + padX * 2;
     const boxH = 20;
-    const offsetX = alignRight ? -(boxW + 13) : 13;
+    let placeLeft = alignRight;
+    if (placeLeft && x - (boxW + 13) < 4) placeLeft = false;
+    else if (!placeLeft && x + 13 + boxW > boundsWidth - 4) placeLeft = true;
+    const offsetX = placeLeft ? -(boxW + 13) : 13;
     const bx = x + offsetX;
     const by = y - boxH / 2;
 
@@ -414,7 +432,8 @@ function drawOutOfFrameArrow(
   height: number,
   bearingDeg: number,
   label: string,
-  color: string
+  color: string,
+  reservedRects: ScreenRect[] = []
 ): void {
   const rad = ((bearingDeg - 90) * Math.PI) / 180;
   const dx = Math.cos(rad);
@@ -438,7 +457,14 @@ function drawOutOfFrameArrow(
   const boxW = tw + 26;
   const boxH = 24;
   const bx = clamp(px - boxW / 2, 12, width - boxW - 12);
-  const by = clamp(py - boxH / 2, 12, height - boxH - 12);
+  let by = clamp(py - boxH / 2, 12, height - boxH - 12);
+  // Slide the chip vertically out of any HTML control it would sit under.
+  for (let pass = 0; pass < reservedRects.length; pass++) {
+    const hit = reservedRects.find((r) => rectsOverlap({ x: bx, y: by, w: boxW, h: boxH }, r));
+    if (!hit) break;
+    by = by + boxH / 2 < height / 2 ? hit.y + hit.h + 14 : hit.y - boxH - 14;
+    by = clamp(by, 12, height - boxH - 12);
+  }
 
   ctx.fillStyle = 'rgba(14, 19, 27, 0.86)';
   ctx.strokeStyle = 'rgba(244, 241, 234, 0.28)';
@@ -496,6 +522,7 @@ export function renderAperture(params: RenderParams): FrameState {
     timeSec = 0,
     zoomVelocity = 0,
     forExport,
+    reservedRects = [],
   } = params;
   const obsDate = observationDate ?? new Date();
 
@@ -1236,8 +1263,9 @@ export function renderAperture(params: RenderParams): FrameState {
     const labelFrom = placeDisplayName(from, lang);
     const labelTo = placeDisplayName(to, lang);
     const pinSep = Math.hypot(pinToScreen.x - pinFromScreen.x, pinToScreen.y - pinFromScreen.y);
-    const alignFromRight = pinFromScreen.x > width * 0.62 || (toInside && pinFromScreen.x > pinToScreen.x);
-    const alignToRight = pinToScreen.x > width * 0.62 || (fromInside && pinToScreen.x > pinFromScreen.x);
+    // Put each label on the side facing away from the other pin so the two never overlap.
+    const alignFromRight = toInside ? pinFromScreen.x < pinToScreen.x : pinFromScreen.x > width * 0.62;
+    const alignToRight = fromInside ? pinToScreen.x <= pinFromScreen.x : pinToScreen.x > width * 0.62;
 
     if (fromInside) {
       drawRegistrationPin(
@@ -1248,7 +1276,8 @@ export function renderAperture(params: RenderParams): FrameState {
         labelFrom,
         alignFromRight,
         false,
-        pinSep < 72
+        pinSep < 72,
+        width
       );
     }
 
@@ -1262,13 +1291,14 @@ export function renderAperture(params: RenderParams): FrameState {
           labelTo,
           alignToRight,
           !pinToScreen.visible,
-          pinSep < 72
+          pinSep < 72,
+          width
         );
       } else if (!forExport) {
         const bearing = initialBearingDeg(from.lat, from.lon, to.lat, to.lon);
         const dir = compassLabel(bearing, lang);
         const arrowText = `${labelTo} · ${formatDistance(distanceKm, lang)} ${dir}`;
-        drawOutOfFrameArrow(ctx, width, height, bearing, arrowText, '#2E6CC4');
+        drawOutOfFrameArrow(ctx, width, height, bearing, arrowText, '#2E6CC4', reservedRects);
       }
     } else if (!forExport) {
       // Celestial target out of frame while still near Earth
@@ -1278,7 +1308,8 @@ export function renderAperture(params: RenderParams): FrameState {
         height,
         66,
         `${placeDisplayName(to, lang)} · ${formatDistance(distanceKm, lang)}`,
-        '#D8B26C'
+        '#D8B26C',
+        reservedRects
       );
     }
   } else if (isCelestialTo && solarTargetScreen) {

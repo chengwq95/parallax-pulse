@@ -5,6 +5,7 @@ import {
   type RiseTransitSetResult,
   computeRiseTransitSet,
   formatDistance,
+  moonApparentMagnitude,
   moonEquatorial,
   planetGeocentric,
   sunEquatorial,
@@ -1978,7 +1979,7 @@ export function getObjectEquatorial(
     return {
       raDeg: m.raDeg,
       decDeg: m.decDeg,
-      mag: Number((-12.7 + (1 - m.phaseFraction) * 6.5).toFixed(1)),
+      mag: Number(moonApparentMagnitude(date).toFixed(1)),
       distanceKm: m.distanceKm,
       phaseFraction: m.phaseFraction,
       phaseNameEn: m.phaseNameEn,

@@ -58,3 +58,35 @@ export function fetchCloudForecast(lat: number, lon: number): Promise<CloudForec
   });
   return result;
 }
+
+export type ObservingEquipment = 'naked_eye' | 'binoculars' | 'telescope';
+
+const EQUIPMENT_GAIN_MAG: Record<ObservingEquipment, number> = {
+  naked_eye: 0,
+  binoculars: 2.5,
+  telescope: 5,
+};
+
+/**
+ * Faintest point-source magnitude that can be picked out against Earth's sky
+ * for a given solar altitude. These are rounded field values: the Sun's glare
+ * hides everything but the brightest planets in daylight, and the limit
+ * deepens through civil, nautical and astronomical twilight.
+ */
+export function skyLimitingMagnitude(sunAltDeg: number, equipment: ObservingEquipment): number {
+  const base = sunAltDeg > 0 ? -3.5 : sunAltDeg > -6 ? 1 : sunAltDeg > -12 ? 3.5 : sunAltDeg > -18 ? 5 : 6.5;
+  return base + EQUIPMENT_GAIN_MAG[equipment];
+}
+
+/** Galaxies, nebulae and clusters spread their light out, so they need at least a nautically dark sky. */
+export function extendedObjectsVisible(sunAltDeg: number): boolean {
+  return sunAltDeg <= -12;
+}
+
+/** Great-circle angle between two equatorial positions, in degrees. */
+export function angularSeparationDeg(ra1Deg: number, dec1Deg: number, ra2Deg: number, dec2Deg: number): number {
+  const r = Math.PI / 180;
+  const cos = Math.sin(dec1Deg * r) * Math.sin(dec2Deg * r)
+    + Math.cos(dec1Deg * r) * Math.cos(dec2Deg * r) * Math.cos((ra1Deg - ra2Deg) * r);
+  return Math.acos(Math.min(1, Math.max(-1, cos))) / r;
+}

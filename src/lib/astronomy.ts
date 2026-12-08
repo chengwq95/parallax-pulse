@@ -606,6 +606,11 @@ export function celestialTargetDistanceKm(target: CelestialTargetId, date = new 
 }
 
 // Real UTC subsolar point (lat/lon where Sun is directly overhead at `date`)
+/** Apparent visual magnitude of the Moon, from its distance and phase angle. */
+export function moonApparentMagnitude(date: Date): number {
+  return Astronomy.Illumination(Astronomy.Body.Moon, Astronomy.MakeTime(date)).mag;
+}
+
 export function subsolarLatLon(date = new Date()): { lat: number; lon: number } {
   const sun = sunEquatorial(date);
   const gmst = gmstDeg(date);

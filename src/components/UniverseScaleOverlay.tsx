@@ -35,7 +35,7 @@ export function UniverseScaleOverlay({
 
   return (
     <div className="pointer-events-none absolute inset-y-[4.25rem_0.75rem] right-3 z-20 flex w-[min(20rem,calc(100%-1.5rem))] flex-col items-end sm:right-4">
-      <div className={`pointer-events-auto flex max-h-full flex-col overflow-hidden rounded-xl border border-white/[0.1] bg-[#0D1422]/95 shadow-lg ${expanded ? 'w-full' : 'w-fit'}`}>
+      <div data-canvas-reserve className={`pointer-events-auto flex max-h-full flex-col overflow-hidden rounded-xl border border-white/[0.1] bg-[#0D1422]/95 shadow-lg ${expanded ? 'w-full' : 'w-fit'}`}>
         <button
           type="button"
           aria-expanded={expanded}

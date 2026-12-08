@@ -12,7 +12,14 @@ import { CONSTELLATION_ART_SPECS } from '../src/lib/constellationArt';
 import { createObservationSite } from '../src/lib/observation';
 import { advanceObservationClock, MAX_OBSERVATION_MS, MIN_OBSERVATION_MS } from '../src/lib/observationTime';
 import { getSitesForWorld } from '../src/lib/offWorldObserver';
-import { cloudCoverAt, fetchCloudForecast, isInForecastWindow } from '../src/lib/observingWeather';
+import {
+  angularSeparationDeg,
+  cloudCoverAt,
+  extendedObjectsVisible,
+  fetchCloudForecast,
+  isInForecastWindow,
+  skyLimitingMagnitude,
+} from '../src/lib/observingWeather';
 import {
   auditSolarSystemCatalog,
   getApsidesEclipticAU,
@@ -331,4 +338,34 @@ test('Venus has no satellite or duplicate ID and the selection ring never overla
   assert.equal(solarBodyUsesReticle(10), false);
   assert.equal(solarBodyUsesSelectionRing(10, false), true);
   assert.equal(solarBodyUsesSelectionRing(140, true), false);
+});
+
+test('the planner hides faint and extended targets in a bright sky', () => {
+  // Daylight: Venus (-4.8) is still visible to the eye, Vega (0.0) only through a telescope.
+  assert.ok(skyLimitingMagnitude(20, 'naked_eye') >= -4.8);
+  assert.ok(skyLimitingMagnitude(20, 'naked_eye') < 0);
+  assert.ok(skyLimitingMagnitude(20, 'telescope') >= 0);
+  assert.ok(skyLimitingMagnitude(20, 'telescope') < 2);
+  // The limit only gets deeper as the Sun goes down.
+  let prev = -Infinity;
+  for (const alt of [10, -3, -9, -15, -30]) {
+    const limit = skyLimitingMagnitude(alt, 'naked_eye');
+    assert.ok(limit > prev);
+    prev = limit;
+  }
+  assert.equal(extendedObjectsVisible(-3), false);
+  assert.equal(extendedObjectsVisible(-12), true);
+  assert.ok(Math.abs(angularSeparationDeg(10, 0, 20, 0) - 10) < 1e-9);
+  assert.ok(Math.abs(angularSeparationDeg(0, 90, 123, 0) - 90) < 1e-9);
+});
+
+test('the Moon is far fainter near new moon than at full moon', () => {
+  const site = createObservationSite('earth', null, newYork, null);
+  const moon = CELESTIAL_CATALOG.find((obj) => obj.id === 'moon');
+  assert.ok(moon);
+  const nearNew = computeCelestialSnapshot(moon, site, new Date('2026-12-08T17:23:00Z'), 'en', false).mag;
+  const nearFull = computeCelestialSnapshot(moon, site, new Date('2026-12-24T01:28:00Z'), 'en', false).mag;
+  assert.ok(nearNew !== null && nearFull !== null);
+  assert.ok(nearFull < -12.5);
+  assert.ok(nearNew > -5);
 });

@@ -122,6 +122,7 @@ import {
   COSMIC_PARTICLE_MIN_ALTITUDE_KM,
   renderAperture,
   type FrameState,
+  type ScreenRect,
 } from './lib/renderer';
 import {
   computeStarTrailEntranceOpacity,
@@ -175,6 +176,17 @@ const GLOBE_ARROW_DRAG_DEGREES: Partial<Record<string, [number, number]>> = {
 const UTILITY_ITEM_CLASS = 'flex min-h-11 min-w-0 items-center gap-1.5 rounded-lg bg-white/[0.04] px-2 text-left text-xs text-starlight-muted hover:bg-white/[0.08] hover:text-starlight aria-pressed:text-sky-200 [&>svg]:size-4 [&>svg]:shrink-0 [&>svg]:text-sky-300';
 
 type SkyPointer = { x: number; y: number };
+
+/** HTML controls over the stage canvas, in the canvas's CSS pixels, so floating canvas labels can avoid them. */
+function collectReservedRects(canvas: HTMLCanvasElement): ScreenRect[] {
+  const stage = canvas.parentElement;
+  if (!stage) return [];
+  const origin = canvas.getBoundingClientRect();
+  return Array.from(stage.querySelectorAll<HTMLElement>('[data-canvas-reserve]'), (el) => {
+    const r = el.getBoundingClientRect();
+    return { x: r.left - origin.left, y: r.top - origin.top, w: r.width, h: r.height };
+  }).filter((r) => r.w > 0 && r.h > 0);
+}
 
 function getPinchDistance(points: Map<number, SkyPointer>): number {
   const positions = points.values();
@@ -1024,6 +1036,7 @@ export default function App() {
                 observationDate: curDate,
                 timeSec: reducedMotionRef.current ? 0 : now / 1000,
                 zoomVelocity: reducedMotionRef.current ? 0 : zoomVelocity,
+                reservedRects: collectReservedRects(canvas),
               });
 
               if (shouldSyncUi && (now - lastUiSyncRef.current > 45 || !holdInputRef.current)) {
@@ -1855,7 +1868,7 @@ export default function App() {
             )}
 
             {viewMode === 'scale' && (
-              <div className="pointer-events-none absolute left-3 top-3 z-20 max-w-[calc(100%-9rem)] rounded-xl border border-white/[0.12] bg-[#090E1B]/92 px-3 py-2 shadow-lg sm:left-4">
+              <div data-canvas-reserve className="pointer-events-none absolute left-3 top-3 z-20 max-w-[calc(100%-9rem)] rounded-xl border border-white/[0.12] bg-[#090E1B]/92 px-3 py-2 shadow-lg sm:left-4">
                 <h1 className="font-display text-base font-semibold leading-tight tracking-tight text-starlight sm:text-lg">
                   {FAR_ENOUGH_NAME}
                 </h1>
@@ -2054,6 +2067,7 @@ export default function App() {
             )}
 
             <div
+              data-canvas-reserve
               className="absolute right-3 top-3 z-30 flex items-center gap-2 sm:right-4"
               onKeyDown={(event) => {
                 if (event.key !== 'Escape' || (!utilitiesOpen && !sharePopover)) return;
