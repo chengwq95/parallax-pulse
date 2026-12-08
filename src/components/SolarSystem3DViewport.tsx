@@ -871,7 +871,7 @@ export const SolarSystem3DViewport = forwardRef<SolarSystem3DHandle, SolarSystem
       axesGroup.add(eclGridGroup);
 
       const equinoxMat = new THREE.LineBasicMaterial({
-        color: '#38BDF8',
+        color: '#0A84FF',
         transparent: true,
         opacity: 0.45,
       });
@@ -920,7 +920,7 @@ export const SolarSystem3DViewport = forwardRef<SolarSystem3DHandle, SolarSystem
 
       // Composite 3-Part Perihelion (q) & Aphelion (Q) Telemetry Beacons
       const apsidesGroup = new THREE.Group();
-      const periBeacon = buildApsisBeacon('#38BDF8');
+      const periBeacon = buildApsisBeacon('#0A84FF');
       const aphBeacon = buildApsisBeacon('#F59E0B');
       const periMesh = periBeacon.group;
       const aphMesh = aphBeacon.group;
@@ -1211,7 +1211,7 @@ export const SolarSystem3DViewport = forwardRef<SolarSystem3DHandle, SolarSystem
           root.add(cometComa);
 
           const ionMat = new THREE.MeshBasicMaterial({
-            color: '#38BDF8',
+            color: '#0A84FF',
             transparent: true,
             opacity: 0.36,
             side: THREE.DoubleSide,
@@ -2724,7 +2724,7 @@ export const SolarSystem3DViewport = forwardRef<SolarSystem3DHandle, SolarSystem
     return (
       <div
         ref={containerRef}
-        className="relative h-full w-full overflow-hidden bg-[#04070E] select-none"
+        className="relative h-full w-full overflow-hidden bg-[#000000] select-none"
       >
         <canvas
           ref={canvasRef}
@@ -2736,7 +2736,7 @@ export const SolarSystem3DViewport = forwardRef<SolarSystem3DHandle, SolarSystem
           }
         />
         {!hasRendered && !contextLost && (
-          <div role="status" className="pointer-events-none absolute inset-0 z-10 grid place-items-center bg-[#04070E] text-sm text-starlight-muted">
+          <div role="status" className="pointer-events-none absolute inset-0 z-10 grid place-items-center bg-[#000000] text-sm text-starlight-muted">
             {lang === 'zh' ? '正在加载太阳表面…' : 'Loading the Sun’s surface…'}
           </div>
         )}
@@ -2779,29 +2779,29 @@ export const SolarSystem3DViewport = forwardRef<SolarSystem3DHandle, SolarSystem
                   ref={(el) => {
                     getOrCreateMarkerRef(marker.id).reticle = el;
                   }}
-                  className="pointer-events-auto absolute left-0 top-0 flex h-5 w-5 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-transparent group-focus-visible:ring-2 group-focus-visible:ring-sky-300"
+                  className="pointer-events-auto absolute left-0 top-0 flex h-5 w-5 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-transparent group-focus-visible:ring-2 group-focus-visible:ring-[#0A84FF]"
                 >
                   {marker.kind === 'spacecraft' ? (
                     <span
                       className={`block h-2.5 w-2.5 rotate-45 border bg-transparent transition-transform group-hover:scale-125 ${
                         isSelected
-                          ? 'border-amber-300 shadow-[0_0_0_1px_rgba(251,191,36,0.35)]'
-                          : 'border-amber-400/80'
+                          ? 'border-[#FF9F0A] shadow-[0_0_0_1px_rgba(251,191,36,0.35)]'
+                          : 'border-[#FF9F0A]/80'
                       }`}
                     />
                   ) : marker.kind === 'reference' ? (
                     <span className="relative block h-3 w-3">
-                      <span className="absolute left-1/2 top-0 h-full w-px -translate-x-1/2 bg-amber-400/85" />
-                      <span className="absolute left-0 top-1/2 h-px w-full -translate-y-1/2 bg-amber-400/85" />
+                      <span className="absolute left-1/2 top-0 h-full w-px -translate-x-1/2 bg-[#FF9F0A]/85" />
+                      <span className="absolute left-0 top-1/2 h-px w-full -translate-y-1/2 bg-[#FF9F0A]/85" />
                     </span>
                   ) : (
                     <span
                       className={`block rounded-full border bg-transparent transition-transform group-hover:scale-125 ${
                         isSelected
-                          ? 'h-3.5 w-3.5 border-sky-400 shadow-[0_0_0_1px_rgba(56,189,248,0.35)]'
+                          ? 'h-3.5 w-3.5 border-[#0A84FF] shadow-[0_0_0_1px_rgba(56,189,248,0.35)]'
                           : marker.kind === 'moon'
                           ? 'h-2 w-2 border-slate-300/70'
-                          : 'h-2.5 w-2.5 border-white/55 group-hover:border-sky-300'
+                          : 'h-2.5 w-2.5 border-white/55 group-hover:border-[#0A84FF]'
                       }`}
                     />
                   )}
@@ -2812,13 +2812,13 @@ export const SolarSystem3DViewport = forwardRef<SolarSystem3DHandle, SolarSystem
                   ref={(el) => {
                     getOrCreateMarkerRef(marker.id).label = el;
                   }}
-                  className={`pointer-events-auto absolute left-0 top-0 whitespace-nowrap font-mono text-[10px] tracking-tight transition-colors group-focus-visible:text-sky-300 ${
+                  className={`pointer-events-auto absolute left-0 top-0 whitespace-nowrap font-mono text-[10px] tracking-tight transition-colors group-focus-visible:text-[#409CFF] ${
                     marker.kind === 'spacecraft' || marker.kind === 'reference'
                       ? isSelected
-                        ? 'font-semibold text-amber-300'
-                        : 'text-amber-300/80 hover:text-amber-200'
+                        ? 'font-semibold text-[#FF9F0A]'
+                        : 'text-[#FF9F0A]/80 hover:text-[#FF9F0A]'
                       : isSelected
-                      ? 'font-semibold text-sky-300'
+                      ? 'font-semibold text-[#409CFF]'
                       : marker.isSmall
                       ? 'text-starlight-dim hover:text-starlight'
                       : 'text-starlight-muted hover:text-starlight'
@@ -2833,11 +2833,11 @@ export const SolarSystem3DViewport = forwardRef<SolarSystem3DHandle, SolarSystem
 
         {/* Optional Astronomical Rendering & Scene Integrity Diagnostics Overlay (Opaque — zero backdrop-filter over WebGL) */}
         {diagnosticMode && diagnosticReport && (
-          <div className="pointer-events-auto absolute left-4 top-16 z-20 flex max-h-[calc(100%-136px)] w-[min(460px,calc(100vw-32px))] flex-col overflow-hidden rounded-xl border border-white/[0.12] bg-[#070B14]/96 text-starlight shadow-2xl">
+          <div className="pointer-events-auto absolute left-4 top-16 z-20 flex max-h-[calc(100%-136px)] w-[min(460px,calc(100vw-32px))] flex-col overflow-hidden rounded-xl border border-white/[0.1] glass text-starlight shadow-2xl">
             {/* Header */}
             <div className="flex items-center justify-between border-b border-white/[0.08] px-3.5 py-2.5">
               <div className="flex items-center gap-2">
-                <ShieldCheck className="h-4 w-4 text-emerald-400" />
+                <ShieldCheck className="h-4 w-4 text-[#30D158]" />
                 <span className="font-display text-xs font-semibold tracking-tight">
                   {lang === 'zh' ? '天文渲染与场景完整性诊断' : 'Astronomical Scene Diagnostics'}
                 </span>
@@ -2855,8 +2855,8 @@ export const SolarSystem3DViewport = forwardRef<SolarSystem3DHandle, SolarSystem
             </div>
 
             {/* Integrity Audit Summary Strip */}
-            <div className="grid grid-cols-2 gap-1.5 border-b border-white/[0.08] bg-[#0B1120] px-3.5 py-2 font-mono text-[10px]">
-              <div className="flex items-center gap-1.5 text-emerald-400">
+            <div className="grid grid-cols-2 gap-1.5 border-b border-white/[0.08] bg-[#1C1C1E] px-3.5 py-2 font-mono text-[10px]">
+              <div className="flex items-center gap-1.5 text-[#30D158]">
                 <CheckCircle2 className="h-3.5 w-3.5 shrink-0" />
                 <span>
                   {lang === 'zh'
@@ -2864,7 +2864,7 @@ export const SolarSystem3DViewport = forwardRef<SolarSystem3DHandle, SolarSystem
                     : `Unique IDs: ${diagnosticReport.registeredCount} · Duplicates: ${diagnosticReport.duplicateSceneIds.length}`}
                 </span>
               </div>
-              <div className="text-right text-emerald-300/90">
+              <div className="text-right text-[#30D158]/90">
                 {lang === 'zh'
                   ? `水星/金星卫星: ${diagnosticReport.catalogAudit.mercuryMoonCount}/${diagnosticReport.catalogAudit.venusMoonCount}`
                   : `Mercury/Venus moons: ${diagnosticReport.catalogAudit.mercuryMoonCount}/${diagnosticReport.catalogAudit.venusMoonCount}`}
@@ -2876,17 +2876,17 @@ export const SolarSystem3DViewport = forwardRef<SolarSystem3DHandle, SolarSystem
 
             {/* Selected Target Spotlight */}
             {spotlightRecord && (
-              <div className="border-b border-white/[0.08] bg-[#0A1324] px-3.5 py-2.5 font-mono text-[10px]">
+              <div className="border-b border-white/[0.08] bg-[#2C2C2E] px-3.5 py-2.5 font-mono text-[10px]">
                 <div className="mb-1.5 flex items-center justify-between">
                   <div className="flex items-center gap-1.5">
-                    <span className="font-semibold text-sky-300">
+                    <span className="font-semibold text-[#409CFF]">
                       {lang === 'zh' ? spotlightRecord.nameZh : spotlightRecord.nameEn}
                     </span>
-                    <span className="rounded bg-white/[0.07] px-1.5 py-0.5 text-[9px] uppercase text-starlight-muted">
+                    <span className="rounded bg-white/[0.07] px-1.5 py-0.5 text-[9px] text-starlight-muted">
                       {spotlightRecord.id} · {spotlightRecord.classification}
                     </span>
                   </div>
-                  <span className="text-emerald-400">
+                  <span className="text-[#30D158]">
                     {lang === 'zh'
                       ? `网格数: ${spotlightRecord.activeMeshCount}`
                       : `Meshes: ${spotlightRecord.activeMeshCount}`}
@@ -2917,9 +2917,9 @@ export const SolarSystem3DViewport = forwardRef<SolarSystem3DHandle, SolarSystem
                   </div>
                   <div className="col-span-2">
                     <span className="text-starlight-dim">Source: </span>
-                    <span className="text-sky-200/90">{spotlightRecord.dataSource}</span>
+                    <span className="text-[#409CFF]/90">{spotlightRecord.dataSource}</span>
                   </div>
-                  <div className="col-span-2 text-amber-300/90">{spotlightRecord.scaleNote}</div>
+                  <div className="col-span-2 text-[#FF9F0A]/90">{spotlightRecord.scaleNote}</div>
                 </div>
               </div>
             )}
@@ -2941,7 +2941,7 @@ export const SolarSystem3DViewport = forwardRef<SolarSystem3DHandle, SolarSystem
                   onClick={() => setDiagFilter(tab.id)}
                   className={`rounded-md px-2 py-1 font-medium transition-colors ${
                     diagFilter === tab.id
-                      ? 'bg-sky-500/20 text-sky-300'
+                      ? 'bg-[#0A84FF]/20 text-[#409CFF]'
                       : 'text-starlight-dim hover:text-starlight'
                   }`}
                 >
@@ -2969,16 +2969,16 @@ export const SolarSystem3DViewport = forwardRef<SolarSystem3DHandle, SolarSystem
                       triggerFocusBody(obj.id);
                     }}
                     className={`flex w-full items-start justify-between gap-2 px-3.5 py-2 text-left transition-colors hover:bg-white/[0.04] ${
-                      isSel ? 'bg-sky-500/10' : ''
+                      isSel ? 'bg-[#0A84FF]/10' : ''
                     }`}
                   >
                     <div className="min-w-0 flex-1 space-y-0.5">
                       <div className="flex items-center gap-1.5">
-                        <span className={`font-semibold ${isSel ? 'text-sky-300' : 'text-starlight'}`}>
+                        <span className={`font-semibold ${isSel ? 'text-[#409CFF]' : 'text-starlight'}`}>
                           {obj.id}
                         </span>
                         <span className="text-starlight-dim">·</span>
-                        <span className="text-starlight-muted uppercase text-[9px]">
+                        <span className="text-starlight-muted text-[9px]">
                           {obj.classification}
                         </span>
                         {obj.parentId && (
@@ -2992,9 +2992,9 @@ export const SolarSystem3DViewport = forwardRef<SolarSystem3DHandle, SolarSystem
                     <div className="shrink-0 text-right">
                       <div className="flex items-center justify-end gap-1 text-starlight-muted">
                         <span>{obj.apparentDiameterPx.toFixed(1)}px</span>
-                        <Crosshair className="h-3 w-3 text-sky-400/80" />
+                        <Crosshair className="h-3 w-3 text-[#409CFF]/80" />
                       </div>
-                      <div className="text-[9px] text-emerald-400/85">
+                      <div className="text-[9px] text-[#30D158]/85">
                         {obj.activeMeshCount} mesh
                       </div>
                     </div>
@@ -3007,7 +3007,7 @@ export const SolarSystem3DViewport = forwardRef<SolarSystem3DHandle, SolarSystem
 
         {/* WebGL Context Lost Recovery Notice */}
         {contextLost && (
-          <div className="absolute inset-0 flex items-center justify-center bg-[#04070E]/90 p-6 text-center">
+          <div className="absolute inset-0 flex items-center justify-center bg-[#000000]/90 p-6 text-center">
             <div className="max-w-xs space-y-2 text-xs text-starlight-muted">
               <div className="font-display text-sm font-semibold text-starlight">
                 {lang === 'zh' ? '3D 渲染上下文已暂停' : 'WebGL context paused'}

@@ -28,14 +28,14 @@ export function UniverseScaleOverlay({
   };
 
   const basisColor = (basis: CosmicScaleTier['basis']) => {
-    if (basis === 'measured') return 'text-emerald-400';
-    if (basis === 'inferred') return 'text-[#60C5FF]';
-    return 'text-[#9A8CFF]';
+    if (basis === 'measured') return 'text-[#30D158]';
+    if (basis === 'inferred') return 'text-[#409CFF]';
+    return 'text-[#7D7AFF]';
   };
 
   return (
     <div className="pointer-events-none absolute inset-y-[4.25rem_0.75rem] right-3 z-20 flex w-[min(20rem,calc(100%-1.5rem))] flex-col items-end sm:right-4">
-      <div data-canvas-reserve className={`pointer-events-auto flex max-h-full flex-col overflow-hidden rounded-xl border border-white/[0.1] bg-[#0D1422]/95 shadow-lg ${expanded ? 'w-full' : 'w-fit'}`}>
+      <div data-canvas-reserve className={`pointer-events-auto flex max-h-full flex-col overflow-hidden rounded-xl border border-white/[0.1] glass shadow-lg ${expanded ? 'w-full' : 'w-fit'}`}>
         <button
           type="button"
           aria-expanded={expanded}
@@ -44,7 +44,7 @@ export function UniverseScaleOverlay({
           className="flex min-h-11 w-full shrink-0 items-center justify-between gap-2 px-3 text-left transition-colors hover:bg-white/[0.04]"
         >
           <div className="flex items-center gap-2">
-            <Layers className="h-3.5 w-3.5 text-[#9A8CFF]" />
+            <Layers className="h-3.5 w-3.5 text-[#7D7AFF]" />
             <span className="font-display text-xs font-semibold text-starlight">
               {lang === 'zh' ? '尺度阶梯' : 'Scale ladder'}
             </span>
@@ -78,8 +78,8 @@ export function UniverseScaleOverlay({
                   }}
                   className={`rounded-md px-2 py-1.5 text-left transition-colors ${
                     active
-                      ? 'bg-[#60C5FF]/15 text-[#60C5FF] ring-1 ring-[#60C5FF]/35'
-                      : 'bg-[#080D18] text-starlight-muted hover:text-starlight'
+                      ? 'bg-[#636366] text-white shadow-[0_1px_3px_rgba(0,0,0,0.35)]'
+                      : 'bg-[#1C1C1E] text-starlight-muted hover:text-starlight'
                   }`}
                 >
                   <div className="font-mono text-[9px] text-starlight-dim tabular-nums">
@@ -94,7 +94,7 @@ export function UniverseScaleOverlay({
           </div>
 
           {/* Active Tier Scientific Card */}
-          <div className="mt-3 rounded-lg border border-white/[0.07] bg-[#080D18] p-3">
+          <div className="mt-3 rounded-lg border border-white/[0.07] bg-[#1C1C1E] p-3">
             <div className="flex items-start justify-between gap-2">
               <h4 className="font-display text-xs font-semibold text-starlight">
                 {selectedTier.orderIndex}. {lang === 'zh' ? selectedTier.nameZh : selectedTier.nameEn}
@@ -104,7 +104,7 @@ export function UniverseScaleOverlay({
               </span>
             </div>
 
-            <div className="mt-1 font-mono text-[11px] text-[#F4BD79] tabular-nums">
+            <div className="mt-1 font-mono text-[11px] text-[#FF9F0A] tabular-nums">
               {lang === 'zh' ? selectedTier.spanLabelZh : selectedTier.spanLabelEn} ·{' '}
               {lang === 'zh' ? selectedTier.lightTravelZh : selectedTier.lightTravelEn}
             </div>
@@ -132,7 +132,7 @@ export function UniverseScaleOverlay({
               <button
                 type="button"
                 onClick={() => onJumpAltitudeKm(selectedTier.canvasAltitudeKm!)}
-                className="mt-2.5 flex w-full items-center justify-center gap-1.5 rounded-md bg-[#60C5FF]/15 py-1.5 text-[11px] font-medium text-[#60C5FF] hover:bg-[#60C5FF]/25"
+                className="mt-2.5 flex w-full items-center justify-center gap-1.5 rounded-md bg-[#0A84FF]/15 py-1.5 text-[11px] font-medium text-[#409CFF] hover:bg-[#0A84FF]/25"
               >
                 <MoveUpRight className="h-3 w-3" />
                 <span>

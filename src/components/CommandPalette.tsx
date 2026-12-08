@@ -377,7 +377,7 @@ export function CommandPalette({
 
   return (
     <div
-      className="fixed inset-x-0 top-0 z-[60] flex h-dvh items-start justify-center bg-[#04060B]/80 p-3 pt-[min(7dvh,3rem)]"
+      className="fixed inset-x-0 top-0 z-[60] flex h-dvh items-start justify-center bg-black/40 p-3 pt-[min(12dvh,6rem)]"
       style={viewport ? { height: viewport.height, top: viewport.top } : undefined}
       role="dialog"
       aria-modal="true"
@@ -386,10 +386,10 @@ export function CommandPalette({
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="flex max-h-[min(76dvh,100%)] w-full max-w-2xl flex-col overflow-hidden rounded-2xl border border-white/[0.12] bg-[#0D1422] text-starlight shadow-2xl">
+      <div className="glass flex max-h-[min(70dvh,100%)] w-full max-w-2xl flex-col overflow-hidden rounded-[18px] border border-white/[0.1] text-starlight shadow-[0_24px_70px_rgba(0,0,0,0.55)]">
         {/* Search Input */}
         <div className="flex shrink-0 items-center gap-2 border-b border-white/[0.08] px-3 py-2 sm:gap-3 sm:px-4">
-          <Search className="h-4 w-4 shrink-0 text-[#60C5FF]" />
+          <Search className="h-5 w-5 shrink-0 text-starlight-muted" />
           <input
             ref={inputRef}
             type="search"
@@ -403,9 +403,9 @@ export function CommandPalette({
                 ? '试试木星、蛇夫座、吉隆坡…'
                 : 'Try Jupiter, Ophiuchus, or Kuala Lumpur…'
             }
-            className="h-11 min-w-0 flex-1 bg-transparent text-base text-starlight placeholder:text-starlight-muted"
+            className="h-12 min-w-0 flex-1 bg-transparent text-xl text-starlight placeholder:text-starlight-dim focus-visible:outline-none"
           />
-          <kbd className="hidden rounded border border-white/[0.12] bg-[#05070D] px-1.5 py-0.5 font-mono text-[10px] text-starlight-dim sm:inline">
+          <kbd className="hidden rounded border border-white/[0.1] bg-[#000000] px-1.5 py-0.5 font-mono text-[10px] text-starlight-dim sm:inline">
             ESC
           </kbd>
           <button
@@ -434,7 +434,7 @@ export function CommandPalette({
               return (
                 <div key={item.id}>
                   {showGroup && (
-                    <div className="px-3 pb-1 pt-2.5 font-mono text-[10px] uppercase tracking-wider text-starlight-dim">
+                    <div className="px-3 pb-1 pt-2.5 font-mono text-[10px] text-starlight-dim">
                       {lang === 'zh' ? item.groupZh : item.groupEn}
                     </div>
                   )}
@@ -447,20 +447,20 @@ export function CommandPalette({
                     }}
                     className={`flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left transition-colors ${
                       isSelected
-                        ? 'bg-[#60C5FF]/15 text-starlight'
-                        : 'text-starlight-muted hover:bg-white/[0.04]'
+                        ? 'bg-[#0A84FF] text-white'
+                        : 'text-starlight-muted hover:bg-white/[0.06]'
                     }`}
                   >
                     <Icon
                       className={`h-4 w-4 shrink-0 ${
-                        isSelected ? 'text-[#60C5FF]' : 'text-starlight-dim'
+                        isSelected ? 'text-white' : 'text-starlight-dim'
                       }`}
                     />
                     <div className="min-w-0 flex-1">
                       <div className="truncate text-sm font-medium text-starlight">
                         {item.title}
                       </div>
-                      <div className="truncate text-xs text-starlight-dim">{item.subtitle}</div>
+                      <div className={`truncate text-xs ${isSelected ? 'text-white/75' : 'text-starlight-dim'}`}>{item.subtitle}</div>
                     </div>
                   </button>
                 </div>
@@ -470,7 +470,7 @@ export function CommandPalette({
         </div>
 
         {/* Footer Shortcut Legend */}
-        <div className="hidden shrink-0 items-center gap-4 border-t border-white/[0.08] bg-[#080D18] px-4 py-2 font-mono text-[10px] text-starlight-muted lg:flex">
+        <div className="hidden shrink-0 items-center gap-4 border-t border-white/[0.08] px-4 py-2 text-[11px] text-starlight-muted lg:flex">
           <span>↑↓ {lang === 'zh' ? '选择' : 'Navigate'}</span>
           <span>↵ {lang === 'zh' ? '打开' : 'Open'}</span>
         </div>

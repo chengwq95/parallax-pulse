@@ -125,6 +125,13 @@ export function TimePlaybackDock({
   // Format YYYY-MM-DD and HH:MM in observer's local timezone for native inputs
   const localIso = new Date(localMs).toISOString();
   const isoLocalDate = localIso.slice(0, 10);
+  const [yearNum, monthNum, dayNum] = isoLocalDate.split('-').map(Number);
+  const displayDate = new Intl.DateTimeFormat(lang === 'zh' ? 'zh-CN' : 'en-US', {
+    year: 'numeric',
+    month: 'short',
+    day: 'numeric',
+    timeZone: 'UTC',
+  }).format(new Date(Date.UTC(yearNum, monthNum - 1, dayNum)));
   const isoLocalTime = localIso.slice(11, 16);
 
   const setLocalTime = (dayMs: number, minutes: number) => {
@@ -154,7 +161,7 @@ export function TimePlaybackDock({
     settingsButtonRef.current?.focus();
   };
   const settingsLabel = lang === 'zh' ? '时间设置' : 'Time settings';
-  const fieldClass = 'h-11 w-full min-w-0 rounded-lg bg-[#131A2B] px-2.5 text-base text-starlight ring-1 ring-white/[0.08] [color-scheme:dark] lg:text-sm';
+  const fieldClass = 'h-11 w-full min-w-0 rounded-lg bg-[#2C2C2E] px-2.5 text-base text-starlight ring-1 ring-white/[0.08] [color-scheme:dark] lg:text-sm';
   const scrubber = (
     <>
       <span className="text-[10px] text-starlight-muted tabular-nums">00:00</span>
@@ -175,7 +182,7 @@ export function TimePlaybackDock({
   return (
     <section
       aria-label={lang === 'zh' ? '观测时间' : 'Observation time'}
-      className="relative z-30 col-span-full shrink-0 border-t border-white/[0.08] bg-[#0A0E18] px-3 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))]"
+      className="relative z-30 col-span-full shrink-0 border-t border-white/[0.08] bg-[#161617] px-3 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))]"
       onKeyDown={(e) => {
         if (settingsOpen && e.key === 'Escape') {
           e.preventDefault();
@@ -187,14 +194,14 @@ export function TimePlaybackDock({
         <button
           type="button"
           onClick={onTogglePlay}
-          className={`grid h-11 w-11 shrink-0 place-items-center rounded-lg transition-colors ${
-            isPlaying ? 'bg-sky-400 text-[#04070E]' : 'bg-sky-500/15 text-sky-200 hover:bg-sky-500/25'
+          className={`grid h-11 w-11 shrink-0 place-items-center rounded-full transition-colors ${
+            isPlaying ? 'bg-[#0A84FF] text-white' : 'bg-white text-black hover:bg-[#E5E5EA]'
           }`}
           aria-label={isPlaying
             ? lang === 'zh' ? '暂停模拟' : 'Pause simulation'
             : lang === 'zh' ? '播放模拟' : 'Play simulation'}
         >
-          {isPlaying ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4 translate-x-px" />}
+          {isPlaying ? <Pause className="h-4 w-4" fill="currentColor" /> : <Play className="h-4 w-4 translate-x-px" fill="currentColor" />}
         </button>
         <button
           ref={settingsButtonRef}
@@ -205,20 +212,20 @@ export function TimePlaybackDock({
           aria-controls={settingsId}
           title={settingsLabel}
           onClick={() => onSettingsChange(!settingsOpen)}
-          className="flex h-11 min-w-0 flex-1 items-center justify-between gap-2 rounded-lg bg-[#131A2B] px-2.5 text-left text-starlight ring-1 ring-white/[0.08] hover:bg-[#1B263E] aria-expanded:ring-sky-400/40 lg:max-w-[14rem]"
+          className="flex h-11 min-w-0 flex-1 items-center justify-between gap-2 rounded-[10px] bg-[#2C2C2E] px-3 text-left text-starlight hover:bg-[#3A3A3C] aria-expanded:ring-[#0A84FF]/40 lg:max-w-[14rem]"
         >
           <span id={readoutId} className="flex min-w-0 items-center gap-x-2 gap-y-0.5 flex-wrap text-xs tabular-nums">
             <time dateTime={observationDate.toISOString()} className="whitespace-nowrap font-medium">
-              {isoLocalDate} <span className="ml-1 text-sky-200">{isoLocalTime}</span>
+              {displayDate} <span className="ml-1 text-[#409CFF]">{isoLocalTime}</span>
             </time>
             <span className="whitespace-nowrap text-[10px] text-starlight-muted">{tzLabel}</span>
           </span>
-          <ChevronUp className={`h-4 w-4 shrink-0 text-sky-200 transition-transform ${settingsOpen ? 'rotate-180' : ''}`} />
+          <ChevronUp className={`h-4 w-4 shrink-0 text-[#409CFF] transition-transform ${settingsOpen ? 'rotate-180' : ''}`} />
         </button>
         <button
           type="button"
           onClick={onResetNow}
-          className="flex h-11 shrink-0 items-center gap-1.5 rounded-lg bg-[#131A2B] px-2.5 text-xs font-medium text-sky-200 ring-1 ring-white/[0.08] transition-colors hover:bg-[#1B263E] whitespace-nowrap"
+          className="flex h-11 shrink-0 items-center gap-1.5 rounded-[10px] bg-[#2C2C2E] px-3 text-xs font-medium text-[#409CFF] transition-colors hover:bg-[#3A3A3C] whitespace-nowrap"
         >
           <RotateCcw className="h-3.5 w-3.5" />
           {lang === 'zh' ? '此刻' : 'Now'}
@@ -228,7 +235,7 @@ export function TimePlaybackDock({
       <div
         id={settingsId}
         hidden={!settingsOpen}
-        className="observation-time-settings mt-2 max-h-[min(35dvh,19rem)] overflow-y-auto overscroll-contain rounded-xl border border-white/[0.08] bg-[#0D1422] px-3 py-2"
+        className="observation-time-settings mt-2 max-h-[min(35dvh,19rem)] overflow-y-auto overscroll-contain rounded-xl border border-white/[0.08] bg-[#2C2C2E] px-3 py-2"
       >
         {settingsOpen && (
           <>
@@ -284,7 +291,7 @@ export function TimePlaybackDock({
         )}
       </div>
       {skippedTime?.date === observationDate && skippedTime.place === observerPlace && (
-        <p role="status" className="mt-2 text-xs text-amber-300">
+        <p role="status" className="mt-2 text-xs text-[#FF9F0A]">
           {lang === 'zh'
             ? '所选当地时间因时钟调整而跳过，请选择其他时间。'
             : 'The local clock skips that time. Choose another time.'}

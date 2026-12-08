@@ -191,7 +191,7 @@ export function PostcardModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-[#04060B]/80 p-4 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/55 backdrop-blur-md p-4 backdrop-blur-sm"
       role="dialog"
       aria-modal="true"
       aria-label={title}
@@ -199,13 +199,13 @@ export function PostcardModal({
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="flex max-h-[92dvh] w-full max-w-4xl flex-col overflow-y-auto overscroll-contain rounded-2xl border border-white/[0.1] bg-[#0B0F1A] text-starlight shadow-2xl lg:flex-row">
-        <div className="flex shrink-0 items-center justify-center bg-[#070A12] p-4 lg:min-w-0 lg:flex-1">
+      <div className="flex max-h-[92dvh] w-full max-w-4xl flex-col overflow-y-auto overscroll-contain rounded-2xl border border-white/[0.1] bg-[#2C2C2E] text-starlight shadow-2xl lg:flex-row">
+        <div className="flex shrink-0 items-center justify-center bg-[#2C2C2E] p-4 lg:min-w-0 lg:flex-1">
           {dataUrl ? (
             <img
               src={dataUrl}
               alt={title}
-              className="max-h-[40dvh] w-auto max-w-full rounded-lg border border-white/[0.12] shadow-2xl lg:max-h-[78dvh]"
+              className="max-h-[40dvh] w-auto max-w-full rounded-lg border border-white/[0.1] shadow-2xl lg:max-h-[78dvh]"
             />
           ) : (
             <div className="flex h-64 w-52 items-center justify-center rounded-lg border border-white/[0.08] text-xs text-starlight-muted">
@@ -248,12 +248,12 @@ export function PostcardModal({
                 value={inscription}
                 onChange={(e) => setInscription(e.target.value)}
                 placeholder={t.inscriptionPlaceholder}
-                className="mt-1.5 h-10 w-full rounded-lg border border-white/[0.1] bg-[#070A12] px-3 text-sm text-starlight placeholder:text-starlight-dim focus:border-sky-400/60 focus:outline-none"
+                className="mt-1.5 h-10 w-full rounded-[10px] bg-[#2C2C2E] px-3 text-sm text-starlight placeholder:text-starlight-dim focus:border-[#0A84FF]/60 focus:outline-none"
               />
             </div>
 
             {shareFeedback && (
-              <p className="mt-3 flex items-center gap-1.5 text-xs font-medium text-emerald-400">
+              <p className="mt-3 flex items-center gap-1.5 text-xs font-medium text-[#30D158]">
                 <Check className="h-3.5 w-3.5" />
                 <span>{shareFeedback}</span>
               </p>
@@ -265,7 +265,7 @@ export function PostcardModal({
               type="button"
               onClick={handleDownload}
               disabled={!dataUrl}
-              className="flex h-11 w-full items-center justify-center gap-2 rounded-lg bg-sky-500 px-4 text-xs font-semibold text-[#04070E] transition-colors hover:bg-sky-400 disabled:opacity-50"
+              className="flex h-11 w-full items-center justify-center gap-2 rounded-lg bg-[#0A84FF] px-4 text-xs font-semibold text-white transition-colors hover:bg-[#0A84FF] disabled:opacity-50"
             >
               <Download className="h-4 w-4" />
               <span>{t.downloadPng}</span>
@@ -274,7 +274,7 @@ export function PostcardModal({
               <button
                 type="button"
                 onClick={handleShare}
-                className="flex h-10 items-center justify-center gap-1.5 rounded-lg border border-white/[0.1] bg-[#121827] px-3 text-xs font-medium text-starlight transition-colors hover:bg-[#192236]"
+                className="flex h-10 items-center justify-center gap-1.5 rounded-lg border border-white/[0.1] bg-[#1C1C1E] px-3 text-xs font-medium text-starlight transition-colors hover:bg-[#3A3A3C]"
               >
                 <Share2 className="h-3.5 w-3.5" />
                 <span>{t.shareCard}</span>

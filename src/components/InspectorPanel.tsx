@@ -173,10 +173,10 @@ export function InspectorPanel({
             <button
               type="button"
               onClick={() => onOpenLocationPicker('from')}
-              className="group flex w-full items-center justify-between rounded-lg border border-white/[0.08] bg-[#101624] px-3.5 py-2.5 text-left transition-colors hover:border-sky-400/40 hover:bg-[#141C2E]"
+              className="group flex w-full items-center justify-between rounded-lg border border-white/[0.08] bg-[#2C2C2E] px-3.5 py-2.5 text-left transition-colors hover:border-[#0A84FF]/40 hover:bg-[#2C2C2E]"
             >
               <div className="min-w-0 pr-2">
-                <div className="text-[11px] font-medium text-sky-400">
+                <div className="text-[11px] font-medium text-[#409CFF]">
                   {lang === 'zh' ? '观测起点' : 'Observer origin'}
                 </div>
                 <div className="truncate font-display text-sm font-semibold text-starlight">
@@ -187,16 +187,16 @@ export function InspectorPanel({
                   {formatTimeInZone(observationDate, fromPlace, fromWeather)}
                 </div>
               </div>
-              <MapPin className="h-4 w-4 shrink-0 text-starlight-dim transition-colors group-hover:text-sky-400" />
+              <MapPin className="h-4 w-4 shrink-0 text-starlight-dim transition-colors group-hover:text-[#409CFF]" />
             </button>
 
             <button
               type="button"
               onClick={() => onOpenLocationPicker('to')}
-              className="group flex w-full items-center justify-between rounded-lg border border-white/[0.08] bg-[#101624] px-3.5 py-2.5 text-left transition-colors hover:border-amber-400/40 hover:bg-[#141C2E]"
+              className="group flex w-full items-center justify-between rounded-lg border border-white/[0.08] bg-[#2C2C2E] px-3.5 py-2.5 text-left transition-colors hover:border-[#FF9F0A]/40 hover:bg-[#2C2C2E]"
             >
               <div className="min-w-0 pr-2">
-                <div className="text-[11px] font-medium text-amber-400">
+                <div className="text-[11px] font-medium text-[#FF9F0A]">
                   {toPlace.kind === 'celestial'
                     ? lang === 'zh'
                       ? '天体目标'
@@ -219,9 +219,9 @@ export function InspectorPanel({
                 </div>
               </div>
               {toPlace.kind === 'celestial' ? (
-                <Orbit className="h-4 w-4 shrink-0 text-amber-400" />
+                <Orbit className="h-4 w-4 shrink-0 text-[#FF9F0A]" />
               ) : (
-                <MapPin className="h-4 w-4 shrink-0 text-starlight-dim transition-colors group-hover:text-amber-400" />
+                <MapPin className="h-4 w-4 shrink-0 text-starlight-dim transition-colors group-hover:text-[#FF9F0A]" />
               )}
             </button>
           </div>
@@ -244,7 +244,7 @@ export function InspectorPanel({
             </div>
             <div>
               <div className="text-[11px] text-starlight-dim">{t.altitude}</div>
-              <div className="mt-1 font-mono text-base font-medium text-sky-300 tabular-nums">
+              <div className="mt-1 font-mono text-base font-medium text-[#409CFF] tabular-nums">
                 {formatDistance(altitudeKm, lang)}
               </div>
             </div>
@@ -259,7 +259,7 @@ export function InspectorPanel({
           </div>
 
           <div className="mt-4 flex items-center gap-2 text-xs">
-            <span className={bothInFrame ? 'text-emerald-400' : 'text-starlight-muted'}>
+            <span className={bothInFrame ? 'text-[#30D158]' : 'text-starlight-muted'}>
               {bothInFrame ? '●' : '○'} {bothInFrame ? t.bothInFrame : t.outOfFrame}
             </span>
           </div>
@@ -270,7 +270,7 @@ export function InspectorPanel({
           <div className="text-xs font-medium text-starlight-muted">
             {lang === 'zh' ? '地表底图样式' : 'Surface imagery'}
           </div>
-          <div className="mt-2.5 grid grid-cols-3 gap-1 rounded-lg bg-[#090D16] p-1 ring-1 ring-white/[0.06]">
+          <div className="mt-2.5 grid grid-cols-3 gap-1 rounded-lg bg-[#1C1C1E] p-1 ring-1 ring-white/[0.06]">
             {(['auto', 'satellite', 'street'] as MapStyleMode[]).map((m) => (
               <button
                 key={m}
@@ -278,7 +278,7 @@ export function InspectorPanel({
                 onClick={() => onMapModeChange(m)}
                 className={`rounded-md py-1.5 text-xs font-medium transition-colors whitespace-nowrap ${
                   mapMode === m
-                    ? 'bg-[#192338] text-sky-300'
+                    ? 'bg-[#3A3A3C] text-[#409CFF]'
                     : 'text-starlight-muted hover:text-starlight'
                 }`}
               >
@@ -330,7 +330,7 @@ export function InspectorPanel({
         <button
           type="button"
           onClick={onOpenCatalog}
-          className="mt-4 rounded-lg bg-sky-500/15 px-4 py-2 text-xs font-medium text-sky-300 ring-1 ring-sky-400/30 transition-colors hover:bg-sky-500/25"
+          className="mt-4 rounded-lg bg-[#0A84FF]/15 px-4 py-2 text-xs font-medium text-[#409CFF] transition-colors hover:bg-[#0A84FF]/25"
         >
           {lang === 'zh' ? '浏览天体目录' : 'Browse catalog'}
         </button>
@@ -408,17 +408,17 @@ export function InspectorPanel({
             {obj.id !== 'earth' && (
               <div className="mt-2 flex flex-wrap items-center gap-x-1.5 gap-y-1 text-xs font-medium">
                 {selectedSnapshot.visibilityKind === 'visible' ? (
-                  <span className="flex items-center gap-1 text-emerald-400">
+                  <span className="flex items-center gap-1 text-[#30D158]">
                     <Eye className="h-3.5 w-3.5" />
                     <span>{selectedSnapshot.visibilityLabel}</span>
                   </span>
                 ) : selectedSnapshot.visibilityKind === 'sun_up' ? (
-                  <span className="flex items-center gap-1 text-amber-400">
+                  <span className="flex items-center gap-1 text-[#FF9F0A]">
                     <Sun className="h-3.5 w-3.5" />
                     <span>{selectedSnapshot.visibilityLabel}</span>
                   </span>
                 ) : selectedSnapshot.visibilityKind === 'daylight_glare' ? (
-                  <span className="flex items-center gap-1 text-amber-300">
+                  <span className="flex items-center gap-1 text-[#FF9F0A]">
                     <Sparkles className="h-3.5 w-3.5" />
                     <span>{selectedSnapshot.visibilityLabel}</span>
                   </span>
@@ -431,7 +431,7 @@ export function InspectorPanel({
                 {orbitalState?.isApparentRetrograde && (
                   <>
                     <span className="text-starlight-dim">·</span>
-                    <span className="font-mono text-[11px] text-amber-300">
+                    <span className="font-mono text-[11px] text-[#FF9F0A]">
                       {lang === 'zh' ? '视逆行' : 'Retrograde'}
                     </span>
                   </>
@@ -460,7 +460,7 @@ export function InspectorPanel({
               <button
                 type="button"
                 onClick={() => onFocusIn3D(obj.id)}
-                className="flex flex-1 items-center justify-center gap-1.5 rounded-lg bg-sky-500/15 px-3 py-2 text-xs font-medium text-sky-300 ring-1 ring-sky-400/30 transition-colors hover:bg-sky-500/25 whitespace-nowrap"
+                className="flex flex-1 items-center justify-center gap-1.5 rounded-lg bg-[#0A84FF]/15 px-3 py-2 text-xs font-medium text-[#409CFF] transition-colors hover:bg-[#0A84FF]/25 whitespace-nowrap"
               >
                 <Globe className="h-3.5 w-3.5" />
                 <span>{lang === 'zh' ? '3D 抵近追踪' : 'Focus in 3D'}</span>
@@ -469,9 +469,9 @@ export function InspectorPanel({
                 <button
                   type="button"
                   onClick={onCenterInSky}
-                  className="flex flex-1 items-center justify-center gap-1.5 rounded-lg bg-[#121827] px-3 py-2 text-xs font-medium text-starlight ring-1 ring-white/[0.1] transition-colors hover:bg-[#192236] whitespace-nowrap"
+                  className="flex flex-1 items-center justify-center gap-1.5 rounded-lg bg-[#2C2C2E] px-3 py-2 text-xs font-medium text-starlight ring-1 ring-white/[0.1] transition-colors hover:bg-[#3A3A3C] whitespace-nowrap"
                 >
-                  <Compass className="h-3.5 w-3.5 text-sky-400" />
+                  <Compass className="h-3.5 w-3.5 text-[#409CFF]" />
                   <span>{lang === 'zh' ? '星穹定位' : 'Sky view'}</span>
                 </button>
               )}
@@ -482,7 +482,7 @@ export function InspectorPanel({
                 <button
                   type="button"
                   onClick={onCenterInSky}
-                  className="flex flex-1 items-center justify-center gap-1.5 rounded-lg bg-sky-500/15 px-3 py-2 text-xs font-medium text-sky-300 ring-1 ring-sky-400/30 transition-colors hover:bg-sky-500/25 whitespace-nowrap"
+                  className="flex flex-1 items-center justify-center gap-1.5 rounded-lg bg-[#0A84FF]/15 px-3 py-2 text-xs font-medium text-[#409CFF] transition-colors hover:bg-[#0A84FF]/25 whitespace-nowrap"
                 >
                   <Compass className="h-3.5 w-3.5" />
                   <span>{lang === 'zh' ? '居中追踪' : 'Center in sky'}</span>
@@ -492,9 +492,9 @@ export function InspectorPanel({
                 <button
                   type="button"
                   onClick={() => onFocusIn3D(obj.id)}
-                  className="flex flex-1 items-center justify-center gap-1.5 rounded-lg bg-[#121827] px-3 py-2 text-xs font-medium text-starlight ring-1 ring-white/[0.1] transition-colors hover:bg-[#192236] whitespace-nowrap"
+                  className="flex flex-1 items-center justify-center gap-1.5 rounded-lg bg-[#2C2C2E] px-3 py-2 text-xs font-medium text-starlight ring-1 ring-white/[0.1] transition-colors hover:bg-[#3A3A3C] whitespace-nowrap"
                 >
-                  <Orbit className="h-3.5 w-3.5 text-amber-400" />
+                  <Orbit className="h-3.5 w-3.5 text-[#FF9F0A]" />
                   <span>{lang === 'zh' ? '3D 轨道' : '3D Orbit'}</span>
                 </button>
               )}
@@ -502,9 +502,9 @@ export function InspectorPanel({
                 <button
                   type="button"
                   onClick={() => onViewInCosmicScale(obj.id)}
-                  className="flex flex-1 items-center justify-center gap-1.5 rounded-lg bg-[#121827] px-3 py-2 text-xs font-medium text-starlight ring-1 ring-white/[0.1] transition-colors hover:bg-[#192236] whitespace-nowrap"
+                  className="flex flex-1 items-center justify-center gap-1.5 rounded-lg bg-[#2C2C2E] px-3 py-2 text-xs font-medium text-starlight ring-1 ring-white/[0.1] transition-colors hover:bg-[#3A3A3C] whitespace-nowrap"
                 >
-                  <Orbit className="h-3.5 w-3.5 text-amber-400" />
+                  <Orbit className="h-3.5 w-3.5 text-[#FF9F0A]" />
                   <span>{lang === 'zh' ? '真实尺度' : 'Cosmic scale'}</span>
                 </button>
               )}
@@ -520,7 +520,7 @@ export function InspectorPanel({
             <span className="text-xs font-medium text-starlight-muted">
               {lang === 'zh' ? '开普勒轨道力学' : 'Orbital mechanics'}
             </span>
-            <span className="font-mono text-[10px] uppercase tracking-wider text-sky-300/90">
+            <span className="font-mono text-[10px] text-[#409CFF]/90">
               {orbitalState.trajectoryType === 'hyperbolic'
                 ? lang === 'zh'
                   ? '双曲线逃逸'
@@ -538,12 +538,12 @@ export function InspectorPanel({
           </div>
 
           {/* Live Vis-Viva Orbital Speed + Perihelion/Aphelion Gauge */}
-          <div className="mt-3 rounded-lg bg-[#080C15] p-3 ring-1 ring-white/[0.06]">
+          <div className="mt-3 rounded-lg bg-[#1C1C1E] p-3 ring-1 ring-white/[0.06]">
             <div className="flex items-baseline justify-between">
               <span className="text-[11px] text-starlight-dim">
                 {lang === 'zh' ? '瞬时公转速度 (活力公式)' : 'Live orbital speed (vis-viva)'}
               </span>
-              <span className="font-mono text-base font-semibold text-sky-300 tabular-nums">
+              <span className="font-mono text-base font-semibold text-[#409CFF] tabular-nums">
                 {orbitalState.speedKmS.toFixed(2)} km/s
               </span>
             </div>
@@ -552,7 +552,7 @@ export function InspectorPanel({
               <div className="mt-2">
                 <div className="h-1.5 w-full overflow-hidden rounded-full bg-white/[0.08]">
                   <div
-                    className="h-full rounded-full bg-gradient-to-r from-amber-400/75 via-sky-400 to-cyan-300 transition-all duration-150"
+                    className="h-full rounded-full bg-gradient-to-r from-[#FF9F0A]/75 via-[#0A84FF] to-[#64D2FF] transition-all duration-150"
                     style={{ width: `${Math.max(4, Math.round(speedRatio * 100))}%` }}
                   />
                 </div>
@@ -597,7 +597,7 @@ export function InspectorPanel({
               <div className="text-starlight">
                 {orbitalState.inclinationDeg.toFixed(2)}°
                 {orbitalState.inclinationDeg > 90 && (
-                  <span className="ml-1 text-[10px] text-amber-300">
+                  <span className="ml-1 text-[10px] text-[#FF9F0A]">
                     {lang === 'zh' ? '逆行' : 'Retro'}
                   </span>
                 )}
@@ -635,7 +635,7 @@ export function InspectorPanel({
                   ? `${(Math.abs(orbitalState.rotationPeriodHours) / 24).toFixed(1)}d`
                   : `${Math.abs(orbitalState.rotationPeriodHours).toFixed(1)}h`}
                 {orbitalState.isRetrogradeRotation && (
-                  <span className="ml-1 text-[10px] text-amber-300">↺</span>
+                  <span className="ml-1 text-[10px] text-[#FF9F0A]">↺</span>
                 )}
               </div>
             </div>
@@ -665,7 +665,7 @@ export function InspectorPanel({
                 </div>
                 <div
                   className={
-                    orbitalState.isApparentRetrograde ? 'text-amber-300' : 'text-starlight'
+                    orbitalState.isApparentRetrograde ? 'text-[#FF9F0A]' : 'text-starlight'
                   }
                 >
                   {orbitalState.eclipticLonRateDegDay >= 0 ? '+' : ''}
@@ -740,7 +740,7 @@ export function InspectorPanel({
                   ? lang === 'zh' ? '地心距' : 'Geocentric dist'
                   : lang === 'zh' ? '距观测天体中心' : 'Distance from observer world center'}
               </div>
-              <div className="mt-0.5 font-mono text-xs font-medium text-sky-300 tabular-nums">
+              <div className="mt-0.5 font-mono text-xs font-medium text-[#409CFF] tabular-nums">
                 {selectedSnapshot.distanceText}
               </div>
             </div>
@@ -788,7 +788,7 @@ export function InspectorPanel({
             </span>
           </div>
 
-          <div className="mt-3 overflow-hidden rounded-lg bg-[#080C15] p-2 ring-1 ring-white/[0.06]">
+          <div className="mt-3 overflow-hidden rounded-lg bg-[#1C1C1E] p-2 ring-1 ring-white/[0.06]">
             <svg
               viewBox={`0 0 ${chartW} ${chartH}`}
               className="h-[92px] w-full cursor-crosshair"
@@ -852,7 +852,7 @@ export function InspectorPanel({
               type="button"
               disabled={!rts.rise}
               onClick={() => rts.rise && onJumpToTime(rts.rise)}
-              className="rounded-md bg-[#0D1321] px-2.5 py-2 text-left transition-colors hover:bg-[#141D31] disabled:cursor-default disabled:opacity-50"
+              className="rounded-md bg-[#2C2C2E] px-2.5 py-2 text-left transition-colors hover:bg-[#3A3A3C] disabled:cursor-default disabled:opacity-50"
             >
               <div className="text-[10px] text-starlight-dim">{lang === 'zh' ? '升起' : 'Rise'}</div>
               <div className="mt-0.5 font-medium text-starlight">{riseStr}</div>
@@ -861,16 +861,16 @@ export function InspectorPanel({
               type="button"
               disabled={!rts.transit}
               onClick={() => rts.transit && onJumpToTime(rts.transit)}
-              className="rounded-md bg-[#0D1321] px-2.5 py-2 text-left transition-colors hover:bg-[#141D31] disabled:cursor-default disabled:opacity-50"
+              className="rounded-md bg-[#2C2C2E] px-2.5 py-2 text-left transition-colors hover:bg-[#3A3A3C] disabled:cursor-default disabled:opacity-50"
             >
               <div className="text-[10px] text-starlight-dim">{lang === 'zh' ? '中天' : 'Transit'}</div>
-              <div className="mt-0.5 font-medium text-sky-300">{transitStr}</div>
+              <div className="mt-0.5 font-medium text-[#409CFF]">{transitStr}</div>
             </button>
             <button
               type="button"
               disabled={!rts.set}
               onClick={() => rts.set && onJumpToTime(rts.set)}
-              className="rounded-md bg-[#0D1321] px-2.5 py-2 text-left transition-colors hover:bg-[#141D31] disabled:cursor-default disabled:opacity-50"
+              className="rounded-md bg-[#2C2C2E] px-2.5 py-2 text-left transition-colors hover:bg-[#3A3A3C] disabled:cursor-default disabled:opacity-50"
             >
               <div className="text-[10px] text-starlight-dim">{lang === 'zh' ? '落下' : 'Set'}</div>
               <div className="mt-0.5 font-medium text-starlight">{setStr}</div>
@@ -915,7 +915,7 @@ export function InspectorPanel({
               <span className="font-sans text-starlight-dim">
                 {lang === 'zh' ? '天文晨昏 (−18°)' : 'Astro (−18°)'}
               </span>
-              <span className="text-sky-300">
+              <span className="text-[#409CFF]">
                 {fmtTime(twilight.astroDawn)} / {fmtTime(twilight.astroDusk)}
               </span>
             </div>
@@ -941,12 +941,12 @@ export function InspectorPanel({
               <button
                 type="button"
                 onClick={() => onJumpToTime(upcomingEvents.nextSolarEclipse!.date)}
-                className="flex w-full items-center justify-between rounded-md bg-[#0D1321] px-2.5 py-1.5 text-left transition-colors hover:bg-[#141D31]"
+                className="flex w-full items-center justify-between rounded-md bg-[#2C2C2E] px-2.5 py-1.5 text-left transition-colors hover:bg-[#3A3A3C]"
               >
                 <span className="text-[11px] text-starlight-muted">
                   {lang === 'zh' ? '下次日食' : 'Next solar eclipse'} ({upcomingEvents.nextSolarEclipse.kind})
                 </span>
-                <span className="font-mono text-[11px] text-amber-300 tabular-nums">
+                <span className="font-mono text-[11px] text-[#FF9F0A] tabular-nums">
                   {formatDateInZone(upcomingEvents.nextSolarEclipse.date, fromPlace, fromWeather)}
                 </span>
               </button>
@@ -956,12 +956,12 @@ export function InspectorPanel({
               <button
                 type="button"
                 onClick={() => onJumpToTime(upcomingEvents.nextLunarEclipse!.date)}
-                className="flex w-full items-center justify-between rounded-md bg-[#0D1321] px-2.5 py-1.5 text-left transition-colors hover:bg-[#141D31]"
+                className="flex w-full items-center justify-between rounded-md bg-[#2C2C2E] px-2.5 py-1.5 text-left transition-colors hover:bg-[#3A3A3C]"
               >
                 <span className="text-[11px] text-starlight-muted">
                   {lang === 'zh' ? '下次月食' : 'Next lunar eclipse'} ({upcomingEvents.nextLunarEclipse.kind})
                 </span>
-                <span className="font-mono text-[11px] text-sky-300 tabular-nums">
+                <span className="font-mono text-[11px] text-[#409CFF] tabular-nums">
                   {formatDateInZone(upcomingEvents.nextLunarEclipse.date, fromPlace, fromWeather)}
                 </span>
               </button>

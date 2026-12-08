@@ -177,8 +177,8 @@ export function generatePostcardDataUrl(input: PostcardInput): string {
 
   // Eyebrow
   ctx.textAlign = 'left';
-  ctx.fillStyle = '#38BDF8';
-  ctx.font = '500 20px "IBM Plex Mono", monospace';
+  ctx.fillStyle = '#0A84FF';
+  ctx.font = '500 20px -apple-system, BlinkMacSystemFont, "SF Pro Text", Inter, "Segoe UI", "PingFang SC", sans-serif';
   ctx.fillText(
     mode === 'sky'
       ? lang === 'zh'
@@ -193,7 +193,7 @@ export function generatePostcardDataUrl(input: PostcardInput): string {
 
   // Main Headline
   ctx.fillStyle = '#E8EEF7';
-  ctx.font = '600 54px "Plus Jakarta Sans", sans-serif';
+  ctx.font = '600 54px -apple-system, BlinkMacSystemFont, "SF Pro Text", Inter, "Segoe UI", "PingFang SC", sans-serif';
   const headline =
     mode === 'sky' && selectedSnapshot
       ? `${lang === 'zh' ? selectedSnapshot.obj.nameZh : selectedSnapshot.obj.nameEn} · ${fromName}`
@@ -202,7 +202,7 @@ export function generatePostcardDataUrl(input: PostcardInput): string {
 
   // Coordinates & timestamp line
   ctx.fillStyle = '#94A3B8';
-  ctx.font = '400 23px "IBM Plex Mono", monospace';
+  ctx.font = '400 23px -apple-system, BlinkMacSystemFont, "SF Pro Text", Inter, "Segoe UI", "PingFang SC", sans-serif';
   const subLine =
     mode === 'sky'
       ? `${formatCoordShort(from.lat, from.lon)}  ·  ${dateLabel}  ${timeLabel}  ·  FOV ${Math.round(fovDeg)}°`
@@ -256,10 +256,10 @@ export function generatePostcardDataUrl(input: PostcardInput): string {
   metrics.forEach((m, idx) => {
     const x = pad + idx * colW;
     ctx.fillStyle = '#64748B';
-    ctx.font = '500 18px "IBM Plex Mono", monospace';
+    ctx.font = '500 18px -apple-system, BlinkMacSystemFont, "SF Pro Text", Inter, "Segoe UI", "PingFang SC", sans-serif';
     ctx.fillText(m.label, x, ruleY + 46);
     ctx.fillStyle = '#E8EEF7';
-    ctx.font = '500 32px "IBM Plex Mono", monospace';
+    ctx.font = '500 32px -apple-system, BlinkMacSystemFont, "SF Pro Text", Inter, "Segoe UI", "PingFang SC", sans-serif';
     ctx.fillText(m.val, x, ruleY + 94);
   });
 
@@ -275,12 +275,12 @@ export function generatePostcardDataUrl(input: PostcardInput): string {
       : 'The distance is real. We are still in the same frame.');
 
   ctx.fillStyle = '#CBD5E1';
-  ctx.font = 'italic 400 30px "DM Sans", sans-serif';
+  ctx.font = 'italic 400 30px -apple-system, BlinkMacSystemFont, "SF Pro Text", Inter, "Segoe UI", "PingFang SC", sans-serif';
   ctx.fillText(`“${noteText}”`, pad, H - 152);
 
   // Quiet footer attribution
   ctx.fillStyle = '#475569';
-  ctx.font = '400 17px "IBM Plex Mono", monospace';
+  ctx.font = '400 17px -apple-system, BlinkMacSystemFont, "SF Pro Text", Inter, "Segoe UI", "PingFang SC", sans-serif';
   ctx.fillText(
     'J2000 Ephemeris · Haversine Geodesic · Esri World Imagery · Open-Meteo',
     pad,
@@ -288,7 +288,7 @@ export function generatePostcardDataUrl(input: PostcardInput): string {
   );
 
   ctx.textAlign = 'right';
-  ctx.fillStyle = '#38BDF8';
+  ctx.fillStyle = '#0A84FF';
   ctx.fillText(observationDate.toISOString().slice(0, 16).replace('T', ' ') + ' UTC', W - pad, H - 74);
 
   return canvas.toDataURL('image/png');

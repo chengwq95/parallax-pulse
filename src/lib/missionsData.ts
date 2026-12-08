@@ -72,7 +72,7 @@ export const SPACE_MISSIONS: SpaceMissionDef[] = [
       { year: '1990', labelEn: 'Captured Pale Blue Dot portrait at 40.5 AU', labelZh: '在 40.5 AU 回望拍摄“暗淡蓝点”' },
       { year: '2012', labelEn: 'Crossed the heliopause into interstellar space', labelZh: '穿越日球层顶进入星际空间' },
     ],
-    color: '#60C5FF',
+    color: '#0A84FF',
     interstellarRef: {
       epochIso: '2026-01-01T00:00:00Z',
       distAUAtEpoch: 169.4,
@@ -116,7 +116,7 @@ export const SPACE_MISSIONS: SpaceMissionDef[] = [
       { year: '1989', labelEn: 'Neptune & Triton closest approach', labelZh: '飞掠海王星与海卫一' },
       { year: '2018', labelEn: 'Entered interstellar medium', labelZh: '穿越日球层顶进入星际空间' },
     ],
-    color: '#9A8CFF',
+    color: '#7D7AFF',
     interstellarRef: {
       epochIso: '2026-01-01T00:00:00Z',
       distAUAtEpoch: 141.3,
@@ -159,7 +159,7 @@ export const SPACE_MISSIONS: SpaceMissionDef[] = [
       { year: '2015', labelEn: 'Pluto & Charon historic flyby', labelZh: '历史性飞掠冥王星与卡戎' },
       { year: '2019', labelEn: '486958 Arrokoth flyby at 43.4 AU', labelZh: '在 43.4 AU 飞掠柯伊伯带天体“天空”' },
     ],
-    color: '#F4BD79',
+    color: '#FF9F0A',
     interstellarRef: {
       epochIso: '2026-01-01T00:00:00Z',
       distAUAtEpoch: 63.8,
@@ -234,7 +234,7 @@ export const SPACE_MISSIONS: SpaceMissionDef[] = [
       { year: '2000', labelEn: 'Expedition 1 began continuous human presence', labelZh: '远征 1 号开启人类持续太空驻留' },
       { year: '2011', labelEn: 'Core orbital assembly completed', labelZh: '主体舱段在轨组装完成' },
     ],
-    color: '#38BDF8',
+    color: '#0A84FF',
   },
   {
     id: 'hubble',

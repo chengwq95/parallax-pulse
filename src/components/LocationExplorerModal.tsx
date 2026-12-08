@@ -608,7 +608,7 @@ export function LocationExplorerModal({
     { key: 'darkSkyPlaces', en: 'International Dark Sky Places', zh: '国际暗夜保护区 (IDA)', color: '#34D399', noteEn: `${DARK_SKY_PLACES.length} certified sites`, noteZh: `${DARK_SKY_PLACES.length} 处认证保护区` },
     { key: 'eclipses', en: 'Solar & Lunar Eclipse Visibility', zh: '日食 / 月食可见区', color: '#EF4444', noteEn: 'Active or next global eclipse', noteZh: '当前或最近全球食相' },
     { key: 'subsolarSublunar', en: 'Subsolar & Sublunar Points', zh: '太阳直射点与月球天顶点', color: '#E2E8F0', noteEn: 'Exact zenith coordinates', noteZh: '实时天顶经纬度' },
-    { key: 'graticule', en: 'Lat / Lon Gridlines', zh: '自适应经纬网格', color: '#38BDF8', noteEn: 'Adaptive zoom graticule', noteZh: '随缩放精度自适应' },
+    { key: 'graticule', en: 'Lat / Lon Gridlines', zh: '自适应经纬网格', color: '#0A84FF', noteEn: 'Adaptive zoom graticule', noteZh: '随缩放精度自适应' },
   ];
 
   const renderSavedRow = (item: PlacePoint, idx: number) => {
@@ -617,7 +617,7 @@ export function LocationExplorerModal({
     return (
       <div
         key={`${key}-${idx}`}
-        className="flex items-center justify-between gap-2 rounded-lg border border-white/[0.06] bg-[#0D1322] px-3 py-2 transition-colors hover:border-white/[0.16] hover:bg-[#131C30]"
+        className="flex items-center justify-between gap-2 rounded-lg border border-white/[0.06] bg-[#1C1C1E] px-3 py-2 transition-colors hover:border-white/[0.16] hover:bg-[#3A3A3C]"
       >
         <button
           type="button"
@@ -636,11 +636,11 @@ export function LocationExplorerModal({
           type="button"
           onClick={() => toggleFavorite(item)}
           className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-md transition-colors ${
-            isFav ? 'text-amber-400 hover:bg-amber-500/10' : 'text-starlight-dim hover:text-starlight'
+            isFav ? 'text-[#FF9F0A] hover:bg-[#FF9F0A]/10' : 'text-starlight-dim hover:text-starlight'
           }`}
           aria-label={isFav ? 'Remove favourite' : 'Add favourite'}
         >
-          <Star className={`h-3.5 w-3.5 ${isFav ? 'fill-amber-400' : ''}`} />
+          <Star className={`h-3.5 w-3.5 ${isFav ? 'fill-[#FF9F0A]' : ''}`} />
         </button>
       </div>
     );
@@ -648,7 +648,7 @@ export function LocationExplorerModal({
 
   return (
     <div
-      className={`fixed inset-0 z-50 flex items-center justify-center bg-[#04060B]/85 backdrop-blur-sm ${
+      className={`fixed inset-0 z-50 flex items-center justify-center bg-black/55 backdrop-blur-md ${
         isFullscreen ? 'p-0' : 'p-0 sm:p-4 lg:p-6'
       }`}
       role="dialog"
@@ -659,16 +659,16 @@ export function LocationExplorerModal({
       }}
     >
       <div
-        className={`flex flex-col overflow-hidden border border-white/[0.1] bg-[#090D16] text-starlight shadow-2xl transition-all duration-200 ${
+        className={`flex flex-col overflow-hidden border border-white/[0.1] bg-[#2C2C2E] text-starlight shadow-2xl transition-all duration-200 ${
           isFullscreen
             ? 'h-[100dvh] w-screen rounded-none border-0'
-            : 'h-[94dvh] w-full max-w-[1320px] rounded-none sm:h-[88dvh] sm:rounded-2xl'
+            : 'h-[94dvh] w-full max-w-[1320px] rounded-none sm:h-[88dvh] sm:rounded-[22px]'
         }`}
       >
         {/* Top Compact Instrument Header */}
-        <div className="flex h-13 shrink-0 items-center justify-between gap-4 border-b border-white/[0.08] bg-[#0B0F1A] px-4 sm:px-5">
+        <div className="flex h-13 shrink-0 items-center justify-between gap-4 border-b border-white/[0.08] bg-[#2C2C2E] px-4 sm:px-5">
           <div className="flex min-w-0 items-center gap-3">
-            <Globe className="h-4 w-4 shrink-0 text-sky-400" />
+            <Globe className="h-4 w-4 shrink-0 text-[#409CFF]" />
             <div className="min-w-0">
               <h2 className="truncate font-display text-sm font-semibold tracking-tight text-starlight sm:text-[15px]">
                 {editing === 'from'
@@ -694,7 +694,7 @@ export function LocationExplorerModal({
             <button
               type="button"
               onClick={() => setIsFullscreen((v) => !v)}
-              className="flex h-8 items-center gap-1.5 rounded-lg border border-white/[0.1] bg-[#101727] px-2.5 text-xs font-medium text-starlight-muted transition-colors hover:text-starlight whitespace-nowrap"
+              className="flex h-8 items-center gap-1.5 rounded-lg border border-white/[0.1] bg-[#1C1C1E] px-2.5 text-xs font-medium text-starlight-muted transition-colors hover:text-starlight whitespace-nowrap"
               title={isFullscreen ? 'Exit fullscreen map' : 'Expand fullscreen map'}
             >
               {isFullscreen ? <Minimize2 className="h-3.5 w-3.5" /> : <Maximize2 className="h-3.5 w-3.5" />}
@@ -722,7 +722,7 @@ export function LocationExplorerModal({
         {/* Main Split Workspace: Dominant Interactive Map Viewport + Precision Location Info Rail */}
         <div className="flex min-h-0 flex-1 flex-col overflow-hidden lg:flex-row">
           {/* LEFT / DOMINANT: GENUINE INTERACTIVE GEOSPATIAL MAP VIEWPORT */}
-          <div className="relative min-h-[46dvh] flex-1 overflow-hidden bg-[#050811] lg:min-h-0">
+          <div className="relative min-h-[46dvh] flex-1 overflow-hidden bg-[#2C2C2E] lg:min-h-0">
             <PrecisionWorldMap
               ref={mapHandleRef}
               lang={lang}
@@ -742,7 +742,7 @@ export function LocationExplorerModal({
             {/* FLOATING TOP-LEFT: PROMINENT GLOBAL SEARCH & AUTOCOMPLETE BAR */}
             <div className="pointer-events-none absolute left-3 right-14 top-3 z-[500] max-w-md sm:left-4 sm:top-4">
               <div className="pointer-events-auto relative">
-                <div className="flex items-center rounded-xl border border-white/[0.14] bg-[#080C17]/95 shadow-xl focus-within:border-sky-400/70">
+                <div className="flex items-center rounded-xl border border-white/[0.14] glass shadow-xl focus-within:border-[#0A84FF]/70">
                   <Search className="ml-3.5 h-4 w-4 shrink-0 text-starlight-dim" />
                   <input
                     ref={searchInputRef}
@@ -788,12 +788,12 @@ export function LocationExplorerModal({
 
                 {/* Real-time Autocomplete Suggestions Dropdown */}
                 {searchOpen && (query.trim().length >= 2 || recents.length > 0 || favorites.length > 0) && (
-                  <div className="mt-1.5 max-h-72 overflow-y-auto rounded-xl border border-white/[0.12] bg-[#080C17]/98 py-1.5 shadow-2xl">
+                  <div className="mt-1.5 max-h-72 overflow-y-auto rounded-xl border border-white/[0.1] glass py-1.5 shadow-2xl">
                     {query.trim().length < 2 ? (
                       <div className="space-y-1 px-2 py-1">
                         {favorites.length > 0 && (
                           <>
-                            <div className="px-2 py-1 text-[10px] font-medium text-amber-300">
+                            <div className="px-2 py-1 text-[10px] font-medium text-[#FF9F0A]">
                               {lang === 'zh' ? '收藏地点' : 'Favourites'}
                             </div>
                             {favorites.slice(0, 3).map((item, idx) => (
@@ -839,12 +839,12 @@ export function LocationExplorerModal({
                     ) : (
                       <div className="px-1.5">
                         {searching && (
-                          <div className="px-2.5 py-2 text-[11px] text-sky-300">
+                          <div className="px-2.5 py-2 text-[11px] text-[#409CFF]">
                             {lang === 'zh' ? '正在检索全球地理数据库…' : 'Searching global geocoder…'}
                           </div>
                         )}
                         {searchError && combinedSuggestions.length === 0 && (
-                          <div className="px-2.5 py-2 text-[11px] text-amber-300">
+                          <div className="px-2.5 py-2 text-[11px] text-[#FF9F0A]">
                             {lang === 'zh'
                               ? '在线地理检索暂时受限，可直接输入经纬度或点击地图选点。'
                               : 'Online geocoder temporarily unavailable. Enter coordinates or click the map.'}
@@ -891,7 +891,7 @@ export function LocationExplorerModal({
               </div>
 
               {geoError && (
-                <div className="pointer-events-auto mt-2 rounded-lg border border-amber-400/30 bg-[#1B1509]/95 px-3 py-2 text-[11px] text-amber-200">
+                <div className="pointer-events-auto mt-2 rounded-lg border border-[#FF9F0A]/30 glass px-3 py-2 text-[11px] text-[#FF9F0A]">
                   {geoError}
                 </div>
               )}
@@ -899,7 +899,7 @@ export function LocationExplorerModal({
 
             {/* FLOATING TOP-RIGHT: ZOOM, RECENTER, RESET & GPS NAVIGATION STACK */}
             <div className="absolute right-3 top-3 z-[490] flex flex-col gap-1.5 sm:right-4 sm:top-4">
-              <div className="flex flex-col overflow-hidden rounded-xl border border-white/[0.12] bg-[#080C17]/95 shadow-lg">
+              <div className="flex flex-col overflow-hidden rounded-xl border border-white/[0.1] glass shadow-lg">
                 <button
                   type="button"
                   onClick={() => mapHandleRef.current?.zoomIn()}
@@ -920,12 +920,12 @@ export function LocationExplorerModal({
                 </button>
               </div>
 
-              <div className="flex flex-col overflow-hidden rounded-xl border border-white/[0.12] bg-[#080C17]/95 shadow-lg">
+              <div className="flex flex-col overflow-hidden rounded-xl border border-white/[0.1] glass shadow-lg">
                 <button
                   type="button"
                   onClick={handleGeolocate}
                   disabled={locating}
-                  className="flex h-9 w-9 items-center justify-center border-b border-white/[0.08] text-sky-400 transition-colors hover:bg-sky-500/15 disabled:opacity-50"
+                  className="flex h-9 w-9 items-center justify-center border-b border-white/[0.08] text-[#409CFF] transition-colors hover:bg-[#0A84FF]/15 disabled:opacity-50"
                   title={t.useMyLocation}
                   aria-label={t.useMyLocation}
                 >
@@ -956,7 +956,7 @@ export function LocationExplorerModal({
             <div className="absolute bottom-9 left-3 z-[490] flex flex-col items-start gap-2 sm:bottom-10 sm:left-4">
               {/* Map Style Popover */}
               {styleMenuOpen && (
-                <div className="w-60 rounded-xl border border-white/[0.12] bg-[#080C17]/96 p-2.5 shadow-2xl">
+                <div className="w-60 rounded-xl border border-white/[0.1] glass p-2.5 shadow-2xl">
                   <div className="mb-2 flex items-center justify-between px-1">
                     <span className="text-[11px] font-semibold text-starlight">
                       {lang === 'zh' ? '地图底图风格' : 'Base Map Style'}
@@ -978,8 +978,8 @@ export function LocationExplorerModal({
                         onClick={() => setMapStyle(st.id)}
                         className={`rounded-lg border px-2.5 py-2 text-left text-xs font-medium transition-colors whitespace-nowrap ${
                           mapStyle === st.id
-                            ? 'border-sky-400/60 bg-sky-500/15 text-sky-300'
-                            : 'border-white/[0.06] bg-[#0E1526] text-starlight-muted hover:border-white/[0.14] hover:text-starlight'
+                            ? 'border-[#0A84FF]/60 bg-[#0A84FF]/15 text-[#409CFF]'
+                            : 'border-white/[0.06] bg-[#1C1C1E] text-starlight-muted hover:border-white/[0.14] hover:text-starlight'
                         }`}
                       >
                         {lang === 'zh' ? st.zh : st.en}
@@ -991,7 +991,7 @@ export function LocationExplorerModal({
 
               {/* Astronomy Overlays Popover */}
               {layersMenuOpen && (
-                <div className="max-h-[52dvh] w-72 overflow-y-auto rounded-xl border border-white/[0.12] bg-[#080C17]/96 p-3 shadow-2xl">
+                <div className="max-h-[52dvh] w-72 overflow-y-auto rounded-xl border border-white/[0.1] glass p-3 shadow-2xl">
                   <div className="mb-2 flex items-center justify-between">
                     <span className="text-[11px] font-semibold text-starlight">
                       {lang === 'zh' ? '天文观测图层（随模拟时间联动）' : 'Astronomy Map Layers (Time-Synced)'}
@@ -1017,8 +1017,8 @@ export function LocationExplorerModal({
                           }
                           className={`flex w-full items-center justify-between gap-2 rounded-lg border px-2.5 py-1.5 text-left transition-colors ${
                             active
-                              ? 'border-sky-400/40 bg-sky-500/12'
-                              : 'border-white/[0.05] bg-[#0D1322] hover:border-white/[0.12]'
+                              ? 'border-[#0A84FF]/40 bg-[#0A84FF]/12'
+                              : 'border-white/[0.05] bg-[#1C1C1E] hover:border-white/[0.1]'
                           }`}
                         >
                           <div className="min-w-0 flex-1">
@@ -1041,7 +1041,7 @@ export function LocationExplorerModal({
                           </div>
                           <span
                             className={`shrink-0 font-mono text-[10px] ${
-                              active ? 'text-sky-300' : 'text-starlight-dim'
+                              active ? 'text-[#409CFF]' : 'text-starlight-dim'
                             }`}
                           >
                             {active ? 'ON' : 'OFF'}
@@ -1055,7 +1055,7 @@ export function LocationExplorerModal({
                     <div className="mt-2.5 border-t border-white/[0.08] pt-2 font-mono text-[10px] text-starlight-muted space-y-1">
                       {eclipseData.solar && (
                         <div>
-                          <span className="text-yellow-300">Solar ({eclipseData.solar.kind}): </span>
+                          <span className="text-[#FFD60A]">Solar ({eclipseData.solar.kind}): </span>
                           <span>
                             {eclipseData.solar.peakDate.toISOString().slice(0, 16).replace('T', ' ')} UTC
                             {eclipseData.solar.isActiveAtSimTime ? ' · Active' : ' · Next'}
@@ -1064,7 +1064,7 @@ export function LocationExplorerModal({
                       )}
                       {eclipseData.lunar && (
                         <div>
-                          <span className="text-rose-300">Lunar ({eclipseData.lunar.kind}): </span>
+                          <span className="text-[#FF453A]">Lunar ({eclipseData.lunar.kind}): </span>
                           <span>
                             {eclipseData.lunar.peakDate.toISOString().slice(0, 16).replace('T', ' ')} UTC
                             {eclipseData.lunar.isActiveAtSimTime ? ' · Active' : ' · Next'}
@@ -1086,11 +1086,11 @@ export function LocationExplorerModal({
                   }}
                   className={`flex h-9 items-center gap-1.5 rounded-xl border px-3 text-xs font-medium shadow-lg transition-colors whitespace-nowrap ${
                     styleMenuOpen
-                      ? 'border-sky-400/60 bg-[#0D1A2F] text-sky-300'
-                      : 'border-white/[0.12] bg-[#080C17]/95 text-starlight hover:border-white/[0.22]'
+                      ? 'border-[#0A84FF]/60 bg-[#1C1C1E] text-[#409CFF]'
+                      : 'border-white/[0.1] glass text-starlight hover:border-white/[0.22]'
                   }`}
                 >
-                  <MapIcon className="h-3.5 w-3.5 text-sky-400" />
+                  <MapIcon className="h-3.5 w-3.5 text-[#409CFF]" />
                   <span>
                     {lang === 'zh'
                       ? MAP_STYLES.find((s) => s.id === mapStyle)?.zh
@@ -1106,18 +1106,18 @@ export function LocationExplorerModal({
                   }}
                   className={`flex h-9 items-center gap-1.5 rounded-xl border px-3 text-xs font-medium shadow-lg transition-colors whitespace-nowrap ${
                     layersMenuOpen
-                      ? 'border-sky-400/60 bg-[#0D1A2F] text-sky-300'
-                      : 'border-white/[0.12] bg-[#080C17]/95 text-starlight hover:border-white/[0.22]'
+                      ? 'border-[#0A84FF]/60 bg-[#1C1C1E] text-[#409CFF]'
+                      : 'border-white/[0.1] glass text-starlight hover:border-white/[0.22]'
                   }`}
                 >
-                  <Layers className="h-3.5 w-3.5 text-amber-400" />
+                  <Layers className="h-3.5 w-3.5 text-[#FF9F0A]" />
                   <span>{lang === 'zh' ? '天文图层' : 'Astro Layers'}</span>
                 </button>
               </div>
             </div>
 
             {/* FLOATING BOTTOM-CENTER: LIVE CURSOR COORDINATES & ZOOM TELEMETRY */}
-            <div className="pointer-events-none absolute bottom-2 left-1/2 z-[480] hidden -translate-x-1/2 rounded-lg border border-white/[0.1] bg-[#070A12]/90 px-3 py-1 font-mono text-[10px] text-starlight-muted tabular-nums sm:block">
+            <div className="pointer-events-none absolute bottom-2 left-1/2 z-[480] hidden -translate-x-1/2 rounded-lg border border-white/[0.1] glass px-3 py-1 font-mono text-[10px] text-starlight-muted tabular-nums sm:block">
               {hoverCoord ? (
                 <>
                   {Math.abs(hoverCoord.lat).toFixed(6)}°{hoverCoord.lat >= 0 ? 'N' : 'S'},{' '}
@@ -1130,7 +1130,7 @@ export function LocationExplorerModal({
           </div>
 
           {/* RIGHT RAIL: REFINED PRECISION LOCATION INFORMATION & QUICK ACCESS PANEL */}
-          <aside className="flex max-h-[46dvh] w-full shrink-0 flex-col border-t border-white/[0.08] bg-[#0B0F1A] lg:max-h-none lg:w-[388px] lg:border-l lg:border-t-0">
+          <aside className="flex max-h-[46dvh] w-full shrink-0 flex-col border-t border-white/[0.08] bg-[#2C2C2E] lg:max-h-none lg:w-[388px] lg:border-l lg:border-t-0">
             {/* Rail Navigation Tabs */}
             <div className="flex shrink-0 items-center gap-1 border-b border-white/[0.08] px-3 py-2">
               {(
@@ -1152,7 +1152,7 @@ export function LocationExplorerModal({
                   onClick={() => setRailTab(tabItem.id)}
                   className={`rounded-md px-2.5 py-1.5 text-xs font-medium transition-colors whitespace-nowrap ${
                     railTab === tabItem.id
-                      ? 'bg-[#162035] text-sky-300'
+                      ? 'bg-[#3A3A3C] text-[#409CFF]'
                       : 'text-starlight-muted hover:text-starlight'
                   }`}
                 >
@@ -1168,9 +1168,9 @@ export function LocationExplorerModal({
                   {/* Location Header */}
                   <div className="flex items-start justify-between gap-2">
                     <div className="min-w-0 flex-1">
-                      <div className="flex items-center gap-1.5 text-xs text-sky-400">
+                      <div className="flex items-center gap-1.5 text-xs text-[#409CFF]">
                         <MapPin className="h-3.5 w-3.5 shrink-0" />
-                        <span className="truncate font-mono text-[10px] uppercase tracking-wider">
+                        <span className="truncate font-mono text-[10px]">
                           {resolvingPin
                             ? lang === 'zh'
                               ? '正在解析地理与高程数据…'
@@ -1203,13 +1203,13 @@ export function LocationExplorerModal({
                       onClick={() => toggleFavorite(activePlace)}
                       className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border transition-colors ${
                         isActiveFav
-                          ? 'border-amber-400/40 bg-amber-500/10 text-amber-400'
-                          : 'border-white/[0.08] bg-[#0F1524] text-starlight-muted hover:text-starlight'
+                          ? 'border-[#FF9F0A]/40 bg-[#FF9F0A]/10 text-[#FF9F0A]'
+                          : 'border-white/[0.08] bg-[#1C1C1E] text-starlight-muted hover:text-starlight'
                       }`}
                       title={isActiveFav ? 'Remove from favourites' : 'Save to favourites'}
                       aria-label={isActiveFav ? 'Remove from favourites' : 'Save to favourites'}
                     >
-                      <Star className={`h-4 w-4 ${isActiveFav ? 'fill-amber-400' : ''}`} />
+                      <Star className={`h-4 w-4 ${isActiveFav ? 'fill-[#FF9F0A]' : ''}`} />
                     </button>
                   </div>
 
@@ -1227,7 +1227,7 @@ export function LocationExplorerModal({
                           setCoordLatInput(pinCoord.lat.toFixed(6));
                           setCoordLonInput(pinCoord.lon.toFixed(6));
                         }}
-                        className="flex items-center gap-1 text-[11px] font-medium text-sky-400 hover:text-sky-300"
+                        className="flex items-center gap-1 text-[11px] font-medium text-[#409CFF] hover:text-[#409CFF]"
                       >
                         <Compass className="h-3 w-3" />
                         <span>
@@ -1255,7 +1255,7 @@ export function LocationExplorerModal({
                               step="any"
                               value={coordLatInput}
                               onChange={(e) => setCoordLatInput(e.target.value)}
-                              className="mt-1 h-9 w-full rounded-lg border border-white/[0.12] bg-[#070A12] px-2.5 font-mono text-xs text-starlight focus:border-sky-400/60 focus:outline-none"
+                              className="mt-1 h-9 w-full rounded-[10px] bg-[#2C2C2E] px-2.5 font-mono text-xs text-starlight focus:border-[#0A84FF]/60 focus:outline-none"
                               required
                             />
                           </div>
@@ -1269,7 +1269,7 @@ export function LocationExplorerModal({
                               step="any"
                               value={coordLonInput}
                               onChange={(e) => setCoordLonInput(e.target.value)}
-                              className="mt-1 h-9 w-full rounded-lg border border-white/[0.12] bg-[#070A12] px-2.5 font-mono text-xs text-starlight focus:border-sky-400/60 focus:outline-none"
+                              className="mt-1 h-9 w-full rounded-[10px] bg-[#2C2C2E] px-2.5 font-mono text-xs text-starlight focus:border-[#0A84FF]/60 focus:outline-none"
                               required
                             />
                           </div>
@@ -1279,12 +1279,12 @@ export function LocationExplorerModal({
                           value={coordLabelInput}
                           onChange={(e) => setCoordLabelInput(e.target.value)}
                           placeholder={lang === 'zh' ? '自定义地点名称（选填）' : 'Optional custom label'}
-                          className="h-9 w-full rounded-lg border border-white/[0.12] bg-[#070A12] px-2.5 text-xs text-starlight placeholder:text-starlight-dim focus:border-sky-400/60 focus:outline-none"
+                          className="h-9 w-full rounded-[10px] bg-[#2C2C2E] px-2.5 text-xs text-starlight placeholder:text-starlight-dim focus:border-[#0A84FF]/60 focus:outline-none"
                         />
-                        {coordErr && <p className="text-[11px] text-rose-400">{coordErr}</p>}
+                        {coordErr && <p className="text-[11px] text-[#FF453A]">{coordErr}</p>}
                         <button
                           type="submit"
-                          className="w-full rounded-lg bg-sky-500/20 py-2 text-xs font-semibold text-sky-300 ring-1 ring-sky-400/40 hover:bg-sky-500/30"
+                          className="w-full rounded-lg bg-[#0A84FF]/20 py-2 text-xs font-semibold text-[#409CFF] hover:bg-[#0A84FF]/30"
                         >
                           {lang === 'zh' ? '定位至此坐标' : 'Jump Pin to Coordinates'}
                         </button>
@@ -1365,7 +1365,7 @@ export function LocationExplorerModal({
                     <div className="grid grid-cols-2 gap-x-4 gap-y-2 font-mono text-xs tabular-nums">
                       <div className="flex items-center justify-between">
                         <span className="flex items-center gap-1 text-starlight-dim">
-                          <Sunrise className="h-3 w-3 text-amber-400" />
+                          <Sunrise className="h-3 w-3 text-[#FF9F0A]" />
                           {lang === 'zh' ? '日出' : 'Sunrise'}
                         </span>
                         <span className="text-starlight">
@@ -1374,7 +1374,7 @@ export function LocationExplorerModal({
                       </div>
                       <div className="flex items-center justify-between">
                         <span className="flex items-center gap-1 text-starlight-dim">
-                          <Sunset className="h-3 w-3 text-amber-400" />
+                          <Sunset className="h-3 w-3 text-[#FF9F0A]" />
                           {lang === 'zh' ? '日落' : 'Sunset'}
                         </span>
                         <span className="text-starlight">
@@ -1414,18 +1414,18 @@ export function LocationExplorerModal({
                         </span>
                       </div>
                       <div className="flex items-center justify-between text-[11px]">
-                        <span className="text-sky-300/90">
+                        <span className="text-[#409CFF]/90">
                           {lang === 'zh' ? '天文曙光' : 'Astro dawn'}
                         </span>
-                        <span className="text-sky-200">
+                        <span className="text-[#409CFF]">
                           {formatClockFromDate(twilight.astroDawn, activePlace)}
                         </span>
                       </div>
                       <div className="flex items-center justify-between text-[11px]">
-                        <span className="text-sky-300/90">
+                        <span className="text-[#409CFF]/90">
                           {lang === 'zh' ? '天文暮光' : 'Astro dusk'}
                         </span>
-                        <span className="text-sky-200">
+                        <span className="text-[#409CFF]">
                           {formatClockFromDate(twilight.astroDusk, activePlace)}
                         </span>
                       </div>
@@ -1440,7 +1440,7 @@ export function LocationExplorerModal({
                       </span>
                       <span
                         className={`font-mono text-[11px] font-semibold ${
-                          darkness.isCertifiedSite ? 'text-emerald-400' : 'text-starlight-muted'
+                          darkness.isCertifiedSite ? 'text-[#30D158]' : 'text-starlight-muted'
                         }`}
                       >
                         {darkness.bortleRange}
@@ -1456,7 +1456,7 @@ export function LocationExplorerModal({
                 </div>
 
                 {/* Primary Confirmation Footer CTA */}
-                <div className="shrink-0 border-t border-white/[0.08] bg-[#090D16] p-4">
+                <div className="shrink-0 border-t border-white/[0.08] bg-[#2C2C2E] p-4">
                   <button
                     type="button"
                     onClick={() => {
@@ -1465,7 +1465,7 @@ export function LocationExplorerModal({
                       onSelect(activePlace, pendingMetadata);
                       onClose();
                     }}
-                    className="flex h-10 w-full items-center justify-center gap-2 rounded-xl bg-sky-500 px-4 text-xs font-semibold text-[#04070E] transition-colors hover:bg-sky-400 disabled:opacity-60"
+                    className="flex h-10 w-full items-center justify-center gap-2 rounded-xl bg-[#0A84FF] px-4 text-xs font-semibold text-white transition-colors hover:bg-[#0A84FF] disabled:opacity-60"
                   >
                     <Sparkles className="h-3.5 w-3.5" />
                     <span>
@@ -1486,7 +1486,7 @@ export function LocationExplorerModal({
             {railTab === 'darksky' && (
               <div className="flex-1 space-y-5 overflow-y-auto p-4">
                 <div>
-                  <div className="mb-2 flex items-center justify-between text-xs font-medium text-amber-300">
+                  <div className="mb-2 flex items-center justify-between text-xs font-medium text-[#FF9F0A]">
                     <span>
                       {lang === 'zh'
                         ? `专业暗夜天文台 (${DARK_SKY_OBSERVATORIES.length})`
@@ -1499,7 +1499,7 @@ export function LocationExplorerModal({
                         key={obs.id}
                         type="button"
                         onClick={() => handleSelectObservatory(obs)}
-                        className="flex w-full items-start justify-between gap-2 rounded-lg border border-white/[0.06] bg-[#0D1322] px-3 py-2 text-left transition-colors hover:border-amber-400/40 hover:bg-[#141D32]"
+                        className="flex w-full items-start justify-between gap-2 rounded-lg border border-white/[0.06] bg-[#1C1C1E] px-3 py-2 text-left transition-colors hover:border-[#FF9F0A]/40 hover:bg-[#3A3A3C]"
                       >
                         <div className="min-w-0">
                           <div className="truncate text-xs font-medium text-starlight">
@@ -1510,7 +1510,7 @@ export function LocationExplorerModal({
                             {lang === 'zh' ? obs.noteZh : obs.noteEn}
                           </div>
                         </div>
-                        <span className="shrink-0 font-mono text-[10px] text-amber-300/90 tabular-nums">
+                        <span className="shrink-0 font-mono text-[10px] text-[#FF9F0A]/90 tabular-nums">
                           {obs.elevationM.toLocaleString()}m
                         </span>
                       </button>
@@ -1519,7 +1519,7 @@ export function LocationExplorerModal({
                 </div>
 
                 <div>
-                  <div className="mb-2 text-xs font-medium text-emerald-400">
+                  <div className="mb-2 text-xs font-medium text-[#30D158]">
                     {lang === 'zh'
                       ? `国际暗夜保护区 · IDA (${DARK_SKY_PLACES.length})`
                       : `International Dark Sky Places (${DARK_SKY_PLACES.length})`}
@@ -1530,7 +1530,7 @@ export function LocationExplorerModal({
                         key={ida.id}
                         type="button"
                         onClick={() => handleSelectDarkSkyPlace(ida)}
-                        className="flex w-full items-start justify-between gap-2 rounded-lg border border-white/[0.06] bg-[#0D1322] px-3 py-2 text-left transition-colors hover:border-emerald-400/40 hover:bg-[#141D32]"
+                        className="flex w-full items-start justify-between gap-2 rounded-lg border border-white/[0.06] bg-[#1C1C1E] px-3 py-2 text-left transition-colors hover:border-[#30D158]/40 hover:bg-[#3A3A3C]"
                       >
                         <div className="min-w-0">
                           <div className="truncate text-xs font-medium text-starlight">
@@ -1541,7 +1541,7 @@ export function LocationExplorerModal({
                             {ida.certifiedYear})
                           </div>
                         </div>
-                        <span className="shrink-0 font-mono text-[10px] text-emerald-400/90 tabular-nums">
+                        <span className="shrink-0 font-mono text-[10px] text-[#30D158]/90 tabular-nums">
                           {ida.elevationM}m
                         </span>
                       </button>
@@ -1555,12 +1555,12 @@ export function LocationExplorerModal({
             {railTab === 'saved' && (
               <div className="flex-1 space-y-5 overflow-y-auto p-4">
                 <div>
-                  <div className="mb-2 flex items-center gap-1.5 text-xs font-medium text-amber-300">
-                    <Star className="h-3.5 w-3.5 fill-amber-400" />
+                  <div className="mb-2 flex items-center gap-1.5 text-xs font-medium text-[#FF9F0A]">
+                    <Star className="h-3.5 w-3.5 fill-[#FF9F0A]" />
                     <span>{lang === 'zh' ? '收藏地点' : 'Favourite locations'}</span>
                   </div>
                   {favorites.length === 0 ? (
-                    <p className="rounded-lg border border-white/[0.06] bg-[#0D1322] p-3 text-xs text-starlight-muted">
+                    <p className="rounded-lg border border-white/[0.06] bg-[#1C1C1E] p-3 text-xs text-starlight-muted">
                       {lang === 'zh'
                         ? '暂无收藏。选定任意地点后点击星标即可收藏。'
                         : 'No favourites yet. Click the star beside any pinned location to save it.'}
@@ -1578,7 +1578,7 @@ export function LocationExplorerModal({
                     <span>{lang === 'zh' ? '最近访问' : 'Recently selected'}</span>
                   </div>
                   {recents.length === 0 ? (
-                    <p className="rounded-lg border border-white/[0.06] bg-[#0D1322] p-3 text-xs text-starlight-muted">
+                    <p className="rounded-lg border border-white/[0.06] bg-[#1C1C1E] p-3 text-xs text-starlight-muted">
                       {lang === 'zh' ? '暂无最近访问记录。' : 'Your recently visited locations will appear here.'}
                     </p>
                   ) : (
@@ -1612,7 +1612,7 @@ export function LocationExplorerModal({
                         });
                         onClose();
                       }}
-                      className="w-full rounded-lg border border-white/[0.08] bg-[#0D1322] px-3 py-2 text-left text-xs font-medium text-starlight hover:border-sky-400/40"
+                      className="w-full rounded-lg border border-white/[0.08] bg-[#1C1C1E] px-3 py-2 text-left text-xs font-medium text-starlight hover:border-[#0A84FF]/40"
                     >
                       {t.sameBlockPreset}
                     </button>
@@ -1630,7 +1630,7 @@ export function LocationExplorerModal({
                         });
                         onClose();
                       }}
-                      className="w-full rounded-lg border border-white/[0.08] bg-[#0D1322] px-3 py-2 text-left text-xs font-medium text-starlight hover:border-sky-400/40"
+                      className="w-full rounded-lg border border-white/[0.08] bg-[#1C1C1E] px-3 py-2 text-left text-xs font-medium text-starlight hover:border-[#0A84FF]/40"
                     >
                       {t.sameCityPreset}
                     </button>
@@ -1647,7 +1647,7 @@ export function LocationExplorerModal({
                         });
                         onClose();
                       }}
-                      className="w-full rounded-lg border border-white/[0.08] bg-[#0D1322] px-3 py-2 text-left text-xs font-medium text-starlight hover:border-sky-400/40"
+                      className="w-full rounded-lg border border-white/[0.08] bg-[#1C1C1E] px-3 py-2 text-left text-xs font-medium text-starlight hover:border-[#0A84FF]/40"
                     >
                       {t.antipodePreset}
                     </button>
@@ -1669,12 +1669,12 @@ export function LocationExplorerModal({
                             onSelect(celestialToPlace(ct.id));
                             onClose();
                           }}
-                          className="rounded-lg border border-white/[0.08] bg-[#0D1322] px-3 py-2 text-left transition-colors hover:border-amber-400/40 hover:bg-[#141D32]"
+                          className="rounded-lg border border-white/[0.08] bg-[#1C1C1E] px-3 py-2 text-left transition-colors hover:border-[#FF9F0A]/40 hover:bg-[#3A3A3C]"
                         >
                           <div className="truncate text-xs font-medium text-starlight">
                             {lang === 'zh' ? ct.nameZh : ct.nameEn}
                           </div>
-                          <div className="mt-0.5 font-mono text-[10px] text-amber-300/90 tabular-nums">
+                          <div className="mt-0.5 font-mono text-[10px] text-[#FF9F0A]/90 tabular-nums">
                             {formatDistance(dKm, lang)}
                           </div>
                         </button>
@@ -1706,15 +1706,15 @@ export function LocationExplorerModal({
                       key={world.id}
                       className={`rounded-xl border p-3 ${
                         isCurrentWorld
-                          ? 'border-[#60C5FF]/45 bg-[#60C5FF]/[0.06]'
-                          : 'border-white/[0.08] bg-[#0D1322]'
+                          ? 'border-[#0A84FF]/45 bg-[#0A84FF]/[0.06]'
+                          : 'border-white/[0.08] bg-[#1C1C1E]'
                       }`}
                     >
                       <div className="flex items-baseline justify-between gap-2">
                         <span className="font-display text-xs font-semibold text-starlight">
                           {lang === 'zh' ? world.nameZh : world.nameEn}
                         </span>
-                        <span className="font-mono text-[10px] text-[#F4BD79] tabular-nums">
+                        <span className="font-mono text-[10px] text-[#FF9F0A] tabular-nums">
                           {world.gravityMs2 > 0 ? `${world.gravityMs2} m/s²` : 'Microgravity'}
                         </span>
                       </div>
@@ -1730,7 +1730,7 @@ export function LocationExplorerModal({
                               onSelectOffWorld(world.id, site);
                               onClose();
                             }}
-                            className="w-full rounded-lg border border-white/[0.07] bg-[#080C17] px-3 py-2 text-left transition-colors hover:border-[#60C5FF]/50 hover:bg-[#10182A]"
+                            className="w-full rounded-lg border border-white/[0.07] bg-[#2C2C2E] px-3 py-2 text-left transition-colors hover:border-[#0A84FF]/50 hover:bg-[#1C1C1E]"
                           >
                             <div className="flex items-baseline justify-between gap-2">
                               <span className="text-xs font-medium text-starlight">

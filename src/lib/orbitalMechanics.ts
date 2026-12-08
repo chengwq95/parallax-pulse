@@ -269,7 +269,7 @@ export const SOLAR_SYSTEM_BODIES: OrbitalElementSet[] = [
     ephemerisSource: 'vsop87_jpl',
     astronomyBody: Astronomy.Body.Earth,
     color: '#60A5FA',
-    accentColor: '#38BDF8',
+    accentColor: '#0A84FF',
     a: 1.00000261,
     e: 0.01671123,
     i: 0.00001531,
@@ -570,7 +570,7 @@ export const SOLAR_SYSTEM_BODIES: OrbitalElementSet[] = [
     kind: 'comet',
     ephemerisSource: 'jpl_sbdb_kepler',
     color: '#7DD3FC',
-    accentColor: '#38BDF8',
+    accentColor: '#0A84FF',
     // NASA JPL SBDB J2000 elements (1986 perihelion passage Tp = JD 2446467.395 = 1986-02-05.9 UTC)
     a: 17.834144,
     e: 0.9671429,

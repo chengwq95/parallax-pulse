@@ -43,7 +43,7 @@ export const COSMIC_SCALE_TIERS: CosmicScaleTier[] = [
       { nameEn: 'Earth Equatorial Diameter', nameZh: '地球赤道直径', metric: '12,756 km' },
     ],
     canvasAltitudeKm: 12,
-    accentColor: '#60C5FF',
+    accentColor: '#0A84FF',
   },
   {
     id: 'earth-moon',
@@ -89,7 +89,7 @@ export const COSMIC_SCALE_TIERS: CosmicScaleTier[] = [
       { nameEn: '1 Ceres', nameZh: '谷神星', metric: '2.77 AU' },
     ],
     canvasAltitudeKm: 320_000_000,
-    accentColor: '#F4BD79',
+    accentColor: '#FF9F0A',
   },
   {
     id: 'outer-solar-kuiper',
@@ -112,7 +112,7 @@ export const COSMIC_SCALE_TIERS: CosmicScaleTier[] = [
       { nameEn: 'Voyager 1 (2026)', nameZh: '旅行者 1 号（2026）', metric: '~169 AU' },
     ],
     canvasAltitudeKm: 28_000_000_000,
-    accentColor: '#60C5FF',
+    accentColor: '#0A84FF',
   },
   {
     id: 'nearby-stars',
@@ -134,7 +134,7 @@ export const COSMIC_SCALE_TIERS: CosmicScaleTier[] = [
       { nameEn: 'Sirius A/B', nameZh: '天狼星双星', metric: '8.60 ly' },
       { nameEn: 'TRAPPIST-1 System', nameZh: 'TRAPPIST-1 行星系', metric: '40.66 ly' },
     ],
-    accentColor: '#9A8CFF',
+    accentColor: '#7D7AFF',
   },
   {
     id: 'milky-way',
@@ -156,7 +156,7 @@ export const COSMIC_SCALE_TIERS: CosmicScaleTier[] = [
       { nameEn: 'Sagittarius A* (Galactic Center)', nameZh: '银心黑洞人马座 A*', metric: '26,670 ly' },
       { nameEn: 'Galactic Disk Diameter', nameZh: '银盘直径', metric: '~105,700 ly' },
     ],
-    accentColor: '#60C5FF',
+    accentColor: '#0A84FF',
   },
   {
     id: 'local-group',
@@ -178,7 +178,7 @@ export const COSMIC_SCALE_TIERS: CosmicScaleTier[] = [
       { nameEn: 'Andromeda Galaxy (M31)', nameZh: '仙女座大星系 M31', metric: '2.54 Mly' },
       { nameEn: 'Triangulum Galaxy (M33)', nameZh: '三角座星系 M33', metric: '2.73 Mly' },
     ],
-    accentColor: '#9A8CFF',
+    accentColor: '#7D7AFF',
   },
   {
     id: 'virgo-laniakea',
@@ -200,7 +200,7 @@ export const COSMIC_SCALE_TIERS: CosmicScaleTier[] = [
       { nameEn: 'Coma Cluster', nameZh: '后发座星系团', metric: '321 Mly' },
       { nameEn: 'Laniakea Basin Span', nameZh: '拉尼亚凯亚流域跨度', metric: '~520 Mly' },
     ],
-    accentColor: '#F4BD79',
+    accentColor: '#FF9F0A',
   },
   {
     id: 'observable-universe',
@@ -224,6 +224,6 @@ export const COSMIC_SCALE_TIERS: CosmicScaleTier[] = [
       { nameEn: 'JADES-GS-z14-0 (JWST)', nameZh: '极早期星系 z=14.32', metric: '33.8 Bly comoving' },
       { nameEn: 'Particle Horizon Diameter', nameZh: '可观测宇宙直径', metric: '93.0 Bly' },
     ],
-    accentColor: '#9A8CFF',
+    accentColor: '#7D7AFF',
   },
 ];

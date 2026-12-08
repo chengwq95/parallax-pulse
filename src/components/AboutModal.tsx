@@ -24,7 +24,7 @@ export function AboutModal({ open, lang, onClose }: AboutModalProps) {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-end justify-center bg-[#04060B]/80 p-0 backdrop-blur-sm sm:items-center sm:p-6"
+      className="fixed inset-0 z-50 flex items-end justify-center bg-black/55 backdrop-blur-md p-0 backdrop-blur-sm sm:items-center sm:p-6"
       role="dialog"
       aria-modal="true"
       aria-label={t.aboutTitle}
@@ -32,7 +32,7 @@ export function AboutModal({ open, lang, onClose }: AboutModalProps) {
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="max-h-[86dvh] w-full max-w-xl overflow-y-auto rounded-t-2xl border border-white/[0.1] bg-[#0B0F1A] p-6 text-starlight shadow-2xl sm:rounded-2xl">
+      <div className="max-h-[86dvh] w-full max-w-xl overflow-y-auto rounded-t-[22px] border border-white/[0.1] bg-[#2C2C2E] p-6 text-starlight shadow-2xl sm:rounded-[22px]">
         <div className="flex items-center justify-between border-b border-white/[0.08] pb-4">
           <h2 className="font-display text-lg font-semibold tracking-tight text-starlight">
             {lang === 'zh' ? '天文算法与公开数据源' : 'Ephemeris, Scale & Sources'}

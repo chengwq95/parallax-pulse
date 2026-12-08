@@ -470,7 +470,7 @@ export class StarTrailOffscreenBuffer {
     if (!selObj || selObj.category === 'star' || selObj.category === 'constellation') return null;
     const eqSel = getObjectEquatorial(selObj, date);
     const selDecRad = eqSel.decDeg * D2R;
-    const color = selObj.id === 'sun' ? '#F59E0B' : '#38BDF8';
+    const color = selObj.id === 'sun' ? '#F59E0B' : '#0A84FF';
     const baseAlpha = selObj.id === 'sun' ? 0.94 : 0.88;
     return {
       src: {
@@ -509,7 +509,7 @@ export class StarTrailOffscreenBuffer {
       const isSelected = src.id !== null && selectedObjectId === src.id;
       active.push({
         src,
-        color: isSelected ? '#38BDF8' : src.color,
+        color: isSelected ? '#0A84FF' : src.color,
         baseAlpha: isSelected ? 0.92 : src.baseAlpha,
         baseWidth: isSelected ? 2.1 : src.baseWidth,
         glowBloom: src.glowBloom || isSelected,
@@ -1615,7 +1615,7 @@ export function renderSkyDome(params: SkyRenderParams): SkyRenderOutput {
         ctx.lineTo(poleProj.x, poleProj.y + 8);
         ctx.stroke();
 
-        ctx.font = '500 9.5px "IBM Plex Mono", monospace';
+        ctx.font = '500 9.5px -apple-system, BlinkMacSystemFont, "SF Pro Text", Inter, "Segoe UI", "PingFang SC", sans-serif';
         ctx.fillStyle = 'rgba(125, 211, 252, 0.85)';
         ctx.textAlign = 'center';
         const poleLabel =
@@ -1735,16 +1735,16 @@ export function renderSkyDome(params: SkyRenderParams): SkyRenderOutput {
         });
         if (layers.labels) {
           ctx.font = isSelected
-            ? '600 11px "Plus Jakarta Sans", sans-serif'
-            : '500 10px "Plus Jakarta Sans", sans-serif';
+            ? '600 11px -apple-system, BlinkMacSystemFont, "SF Pro Text", Inter, "Segoe UI", "PingFang SC", sans-serif'
+            : '500 10px -apple-system, BlinkMacSystemFont, "SF Pro Text", Inter, "Segoe UI", "PingFang SC", sans-serif';
           ctx.fillStyle = isSelected
-            ? `rgba(125, 211, 252, ${0.95 * starVisibility})`
+            ? `rgba(64, 156, 255, ${0.95 * starVisibility})`
             : showConstArt
-            ? `rgba(244, 189, 121, ${0.72 * starVisibility})`
-            : `rgba(148, 163, 184, ${0.55 * starVisibility})`;
+            ? `rgba(255, 179, 64, ${0.72 * starVisibility})`
+            : `rgba(152, 152, 157, ${0.6 * starVisibility})`;
           ctx.textAlign = 'center';
           ctx.fillText(
-            (lang === 'zh' ? c.nameZh : c.nameEn).toUpperCase(),
+            lang === 'zh' ? c.nameZh : c.nameEn,
             cp.x,
             cp.y
           );
@@ -1820,8 +1820,8 @@ export function renderSkyDome(params: SkyRenderParams): SkyRenderOutput {
 
         if (layers.labels) {
           const angDeg = ((angRad * 2) * 180) / Math.PI;
-          ctx.font = '600 11px "IBM Plex Mono", monospace';
-          ctx.fillStyle = '#60C5FF';
+          ctx.font = '600 11px -apple-system, BlinkMacSystemFont, "SF Pro Text", Inter, "Segoe UI", "PingFang SC", sans-serif';
+          ctx.fillStyle = '#0A84FF';
           ctx.textAlign = 'center';
           ctx.fillText(
             `${lang === 'zh' ? '地球' : 'Earth'}${angDeg >= 0.15 ? ` · ${angDeg.toFixed(2)}°` : ''}`,
@@ -1912,7 +1912,7 @@ export function renderSkyDome(params: SkyRenderParams): SkyRenderOutput {
 
       hitTargets.push({ id: obj.id, x: p.x, y: p.y, radius: Math.max(20, sunR + 8), name });
       if (layers.labels || isSelected || isHovered) {
-        ctx.font = '500 11px "IBM Plex Mono", monospace';
+        ctx.font = '500 11px -apple-system, BlinkMacSystemFont, "SF Pro Text", Inter, "Segoe UI", "PingFang SC", sans-serif';
         ctx.fillStyle = '#FEF3C7';
         ctx.textAlign = 'center';
         ctx.fillText(
@@ -1963,7 +1963,7 @@ export function renderSkyDome(params: SkyRenderParams): SkyRenderOutput {
 
       hitTargets.push({ id: obj.id, x: p.x, y: p.y, radius: Math.max(18, mr + 8), name });
       if (layers.labels || isSelected || isHovered) {
-        ctx.font = '500 11px "IBM Plex Mono", monospace';
+        ctx.font = '500 11px -apple-system, BlinkMacSystemFont, "SF Pro Text", Inter, "Segoe UI", "PingFang SC", sans-serif';
         ctx.fillStyle = 'rgba(241, 245, 249, 0.92)';
         ctx.textAlign = 'center';
         ctx.fillText(
@@ -2065,8 +2065,8 @@ export function renderSkyDome(params: SkyRenderParams): SkyRenderOutput {
 
         if (layers.labels || isSelected || isHovered) {
           const angDeg = ((angRad * 2) * 180) / Math.PI;
-          ctx.font = '600 11px "IBM Plex Mono", monospace';
-          ctx.fillStyle = isSelected ? '#60C5FF' : '#F4BD79';
+          ctx.font = '600 11px -apple-system, BlinkMacSystemFont, "SF Pro Text", Inter, "Segoe UI", "PingFang SC", sans-serif';
+          ctx.fillStyle = isSelected ? '#0A84FF' : '#FF9F0A';
           ctx.textAlign = 'center';
           ctx.fillText(`${name} · ${angDeg.toFixed(1)}°`, p.x, p.y + belowLabelOffset(giantR + 18, isSelected));
         }
@@ -2121,8 +2121,8 @@ export function renderSkyDome(params: SkyRenderParams): SkyRenderOutput {
       }
 
       if (layers.labels || isSelected || isHovered) {
-        ctx.font = isSelected ? '600 11px "IBM Plex Mono", monospace' : '500 10.5px "IBM Plex Mono", monospace';
-        ctx.fillStyle = isSelected ? '#60C5FF' : 'rgba(241, 245, 249, 0.9)';
+        ctx.font = isSelected ? '600 11px -apple-system, BlinkMacSystemFont, "SF Pro Text", Inter, "Segoe UI", "PingFang SC", sans-serif' : '500 10.5px -apple-system, BlinkMacSystemFont, "SF Pro Text", Inter, "Segoe UI", "PingFang SC", sans-serif';
+        ctx.fillStyle = isSelected ? '#0A84FF' : 'rgba(241, 245, 249, 0.9)';
         ctx.textAlign = 'center';
         ctx.fillText(name, p.x, p.y + belowLabelOffset(pr + 14, isSelected));
       }
@@ -2170,8 +2170,8 @@ export function renderSkyDome(params: SkyRenderParams): SkyRenderOutput {
       ctx.fill();
 
       if ((layers.labels && (mag < 1.1 || fovDeg < 68)) || isSelected || isHovered) {
-        ctx.font = isSelected ? '600 11px "DM Sans", sans-serif' : '500 10px "DM Sans", sans-serif';
-        ctx.fillStyle = isSelected ? '#38BDF8' : 'rgba(226, 232, 240, 0.82)';
+        ctx.font = isSelected ? '600 11px -apple-system, BlinkMacSystemFont, "SF Pro Text", Inter, "Segoe UI", "PingFang SC", sans-serif' : '500 10px -apple-system, BlinkMacSystemFont, "SF Pro Text", Inter, "Segoe UI", "PingFang SC", sans-serif';
+        ctx.fillStyle = isSelected ? '#0A84FF' : 'rgba(226, 232, 240, 0.82)';
         ctx.textAlign = 'left';
         ctx.fillText(name, p.x + sr + 6, p.y + 3);
       }
@@ -2204,7 +2204,7 @@ export function renderSkyDome(params: SkyRenderParams): SkyRenderOutput {
         ctx.ellipse(0, 0, rx, ry, 0, 0, Math.PI * 2);
         ctx.fill();
 
-        ctx.strokeStyle = isSelected ? '#38BDF8' : 'rgba(165, 180, 252, 0.62)';
+        ctx.strokeStyle = isSelected ? '#0A84FF' : 'rgba(165, 180, 252, 0.62)';
         ctx.lineWidth = 1;
         ctx.beginPath();
         ctx.ellipse(0, 0, rx * 0.85, ry * 0.85, 0, 0, Math.PI * 2);
@@ -2214,14 +2214,14 @@ export function renderSkyDome(params: SkyRenderParams): SkyRenderOutput {
         const nr = clamp(11 * (65 / fovDeg), 8, 22);
         const ng = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, nr * 1.45);
         ng.addColorStop(0, `${obj.color}88`);
-        ng.addColorStop(0.55, `${obj.accentColor || '#38BDF8'}33`);
+        ng.addColorStop(0.55, `${obj.accentColor || '#0A84FF'}33`);
         ng.addColorStop(1, 'rgba(0,0,0,0)');
         ctx.fillStyle = ng;
         ctx.beginPath();
         ctx.arc(p.x, p.y, nr * 1.45, 0, Math.PI * 2);
         ctx.fill();
 
-        ctx.strokeStyle = isSelected ? '#38BDF8' : `${obj.color}99`;
+        ctx.strokeStyle = isSelected ? '#0A84FF' : `${obj.color}99`;
         ctx.lineWidth = 0.9;
         ctx.setLineDash([2, 2]);
         ctx.strokeRect(p.x - nr * 0.6, p.y - nr * 0.6, nr * 1.2, nr * 1.2);
@@ -2229,7 +2229,7 @@ export function renderSkyDome(params: SkyRenderParams): SkyRenderOutput {
       } else if (obj.category === 'exoplanet') {
         // Exoplanet host star: diamond orbital marker
         const dr = clamp(8.5 * (65 / fovDeg), 6.5, 15);
-        ctx.strokeStyle = isSelected ? '#60C5FF' : 'rgba(96, 197, 255, 0.78)';
+        ctx.strokeStyle = isSelected ? '#0A84FF' : 'rgba(96, 197, 255, 0.78)';
         ctx.lineWidth = 1.0;
         ctx.beginPath();
         ctx.moveTo(p.x, p.y - dr);
@@ -2253,7 +2253,7 @@ export function renderSkyDome(params: SkyRenderParams): SkyRenderOutput {
         ctx.beginPath();
         ctx.arc(p.x, p.y, er * 1.6, 0, Math.PI * 2);
         ctx.fill();
-        ctx.strokeStyle = isSelected ? '#60C5FF' : '#9A8CFF';
+        ctx.strokeStyle = isSelected ? '#0A84FF' : '#7D7AFF';
         ctx.lineWidth = 1.1;
         ctx.beginPath();
         ctx.arc(p.x, p.y, er * 0.65, 0, Math.PI * 2);
@@ -2261,7 +2261,7 @@ export function renderSkyDome(params: SkyRenderParams): SkyRenderOutput {
       } else {
         // Cluster: dotted circle + mini star pinpoints
         const cr = clamp(9.5 * (65 / fovDeg), 7, 18);
-        ctx.strokeStyle = isSelected ? '#60C5FF' : 'rgba(253, 224, 71, 0.62)';
+        ctx.strokeStyle = isSelected ? '#0A84FF' : 'rgba(253, 224, 71, 0.62)';
         ctx.lineWidth = 0.9;
         ctx.setLineDash([2, 3]);
         ctx.beginPath();
@@ -2280,8 +2280,8 @@ export function renderSkyDome(params: SkyRenderParams): SkyRenderOutput {
       }
 
       if (layers.labels || isSelected || isHovered) {
-        ctx.font = isSelected ? '600 10.5px "IBM Plex Mono", monospace' : '500 9.5px "IBM Plex Mono", monospace';
-        ctx.fillStyle = isSelected ? '#60C5FF' : 'rgba(196, 210, 232, 0.78)';
+        ctx.font = isSelected ? '600 10.5px -apple-system, BlinkMacSystemFont, "SF Pro Text", Inter, "Segoe UI", "PingFang SC", sans-serif' : '500 9.5px -apple-system, BlinkMacSystemFont, "SF Pro Text", Inter, "Segoe UI", "PingFang SC", sans-serif';
+        ctx.fillStyle = isSelected ? '#0A84FF' : 'rgba(196, 210, 232, 0.78)';
         ctx.textAlign = 'left';
         ctx.fillText(obj.designation.split('·')[0].trim() + ' ' + name, p.x + 12, p.y + 3);
       }
@@ -2405,9 +2405,9 @@ export function renderSkyDome(params: SkyRenderParams): SkyRenderOutput {
     ctx.stroke();
 
     ctx.font = card.major
-      ? '600 11px "IBM Plex Mono", monospace'
-      : '500 9.5px "IBM Plex Mono", monospace';
-    ctx.fillStyle = card.major ? '#38BDF8' : 'rgba(148, 163, 184, 0.72)';
+      ? '600 11px -apple-system, BlinkMacSystemFont, "SF Pro Text", Inter, "Segoe UI", "PingFang SC", sans-serif'
+      : '500 9.5px -apple-system, BlinkMacSystemFont, "SF Pro Text", Inter, "Segoe UI", "PingFang SC", sans-serif';
+    ctx.fillStyle = card.major ? '#0A84FF' : 'rgba(148, 163, 184, 0.72)';
     ctx.textAlign = 'center';
     ctx.fillText(card.label, cp.x, cp.y + 18);
   }
@@ -2420,7 +2420,7 @@ export function renderSkyDome(params: SkyRenderParams): SkyRenderOutput {
       const r = 18 * pulse;
       const br = 6;
       ctx.save();
-      ctx.strokeStyle = '#38BDF8';
+      ctx.strokeStyle = '#0A84FF';
       ctx.lineWidth = 1.4;
       const { x, y } = selectedScreen;
       // 4 calibrated corner reticle brackets
@@ -2453,7 +2453,7 @@ export function renderSkyDome(params: SkyRenderParams): SkyRenderOutput {
       ctx.save();
       ctx.translate(ex, ey);
       ctx.rotate(ang);
-      ctx.fillStyle = '#38BDF8';
+      ctx.fillStyle = '#0A84FF';
       ctx.beginPath();
       ctx.moveTo(8, 0);
       ctx.lineTo(-4, -5);

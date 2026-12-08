@@ -370,7 +370,7 @@ function drawRegistrationPin(
   ctx.globalAlpha = dimmed ? 0.52 : 1;
 
   // Crisp engraved target ring + center point
-  ctx.strokeStyle = 'rgba(244, 241, 234, 0.92)';
+  ctx.strokeStyle = 'rgba(245, 245, 247, 0.92)';
   ctx.lineWidth = 2.5;
   ctx.beginPath();
   ctx.arc(x, y, compact ? 5.5 : 7, 0, Math.PI * 2);
@@ -382,7 +382,7 @@ function drawRegistrationPin(
   ctx.fill();
 
   // Short engraved crosshair ticks
-  ctx.strokeStyle = 'rgba(244, 241, 234, 0.72)';
+  ctx.strokeStyle = 'rgba(245, 245, 247, 0.72)';
   ctx.lineWidth = 1;
   const rIn = compact ? 7 : 9;
   const rOut = compact ? 10 : 13;
@@ -398,7 +398,7 @@ function drawRegistrationPin(
   ctx.stroke();
 
   if (label) {
-    ctx.font = '500 11px "Plus Jakarta Sans", -apple-system, sans-serif';
+    ctx.font = '500 11px -apple-system, BlinkMacSystemFont, "SF Pro Text", Inter, "Segoe UI", "PingFang SC", sans-serif';
     const tw = ctx.measureText(label).width;
     const padX = 7;
     const boxW = tw + padX * 2;
@@ -410,7 +410,7 @@ function drawRegistrationPin(
     const bx = x + offsetX;
     const by = y - boxH / 2;
 
-    ctx.fillStyle = 'rgba(18, 22, 30, 0.84)';
+    ctx.fillStyle = 'rgba(28, 28, 30, 0.86)';
     ctx.strokeStyle = color;
     ctx.lineWidth = 1;
     ctx.beginPath();
@@ -418,7 +418,7 @@ function drawRegistrationPin(
     ctx.fill();
     ctx.stroke();
 
-    ctx.fillStyle = '#F4F1EA';
+    ctx.fillStyle = '#F5F5F7';
     ctx.textBaseline = 'middle';
     ctx.textAlign = 'left';
     ctx.fillText(label, bx + padX, y + 0.5);
@@ -452,7 +452,7 @@ function drawOutOfFrameArrow(
   const py = clamp(height / 2 + dy * t, 46, height - 46);
 
   ctx.save();
-  ctx.font = '500 11px "IBM Plex Mono", monospace';
+  ctx.font = '500 11px -apple-system, BlinkMacSystemFont, "SF Pro Text", Inter, "Segoe UI", "PingFang SC", sans-serif';
   const tw = ctx.measureText(label).width;
   const boxW = tw + 26;
   const boxH = 24;
@@ -466,8 +466,8 @@ function drawOutOfFrameArrow(
     by = clamp(by, 12, height - boxH - 12);
   }
 
-  ctx.fillStyle = 'rgba(14, 19, 27, 0.86)';
-  ctx.strokeStyle = 'rgba(244, 241, 234, 0.28)';
+  ctx.fillStyle = 'rgba(28, 28, 30, 0.86)';
+  ctx.strokeStyle = 'rgba(245, 245, 247, 0.28)';
   ctx.lineWidth = 1;
   ctx.beginPath();
   ctx.roundRect(bx, by, boxW, boxH, 4);
@@ -480,7 +480,7 @@ function drawOutOfFrameArrow(
   ctx.arc(bx + 10, by + boxH / 2, 3, 0, Math.PI * 2);
   ctx.fill();
 
-  ctx.fillStyle = '#F4F1EA';
+  ctx.fillStyle = '#F5F5F7';
   ctx.textBaseline = 'middle';
   ctx.textAlign = 'left';
   ctx.fillText(label, bx + 18, by + boxH / 2 + 0.5);
@@ -491,7 +491,7 @@ function drawOutOfFrameArrow(
   if (tipX > 8 && tipX < width - 8 && tipY > 8 && tipY < height - 8) {
     ctx.translate(tipX, tipY);
     ctx.rotate(rad);
-    ctx.strokeStyle = '#F4F1EA';
+    ctx.strokeStyle = '#F5F5F7';
     ctx.lineWidth = 1.5;
     ctx.beginPath();
     ctx.moveTo(-5, -4);
@@ -792,7 +792,7 @@ export function renderAperture(params: RenderParams): FrameState {
       // Draw crisp geodesic line on map when both points are nearby or approaching frame
       const arcPts = greatCircleArc(from.lat, from.lon, to.lat, to.lon, 40);
       ctx.save();
-      ctx.strokeStyle = 'rgba(244, 241, 234, 0.72)';
+      ctx.strokeStyle = 'rgba(245, 245, 247, 0.72)';
       ctx.lineWidth = 1.5;
       ctx.setLineDash([4, 5]);
       ctx.beginPath();
@@ -861,7 +861,7 @@ export function renderAperture(params: RenderParams): FrameState {
       ctx.beginPath();
       ctx.arc(cx, cy, rDraw, 0, Math.PI * 2);
       ctx.clip();
-      ctx.strokeStyle = 'rgba(244, 241, 234, 0.11)';
+      ctx.strokeStyle = 'rgba(245, 245, 247, 0.11)';
       ctx.lineWidth = 0.75;
 
       // Latitude parallels every 30 deg
@@ -918,10 +918,10 @@ export function renderAperture(params: RenderParams): FrameState {
         ctx.lineTo(p1.x, p1.y);
         if (p0.visible && p1.visible) {
           ctx.setLineDash([]);
-          ctx.strokeStyle = 'rgba(244, 241, 234, 0.88)';
+          ctx.strokeStyle = 'rgba(245, 245, 247, 0.88)';
         } else {
           ctx.setLineDash([3, 4]);
-          ctx.strokeStyle = 'rgba(244, 241, 234, 0.25)';
+          ctx.strokeStyle = 'rgba(245, 245, 247, 0.25)';
         }
         ctx.stroke();
       }
@@ -1007,7 +1007,7 @@ export function renderAperture(params: RenderParams): FrameState {
     // Draw Moon's real-radius orbital circle around Earth
     const moonOrbitPx = moon.distanceKm / kmPerPx;
     if (moonOrbitPx > 10 && moonOrbitPx < Math.max(width, height) * 2.5) {
-      ctx.strokeStyle = 'rgba(244, 241, 234, 0.14)';
+      ctx.strokeStyle = 'rgba(245, 245, 247, 0.14)';
       ctx.lineWidth = 1;
       ctx.setLineDash([3, 5]);
       ctx.beginPath();
@@ -1041,7 +1041,7 @@ export function renderAperture(params: RenderParams): FrameState {
         const isTarget = isCelestialTo && to.celestialId === pl.key;
         drawOrbit(
           pl,
-          isTarget ? 'rgba(216, 178, 108, 0.48)' : 'rgba(244, 241, 234, 0.11)',
+          isTarget ? 'rgba(216, 178, 108, 0.48)' : 'rgba(245, 245, 247, 0.11)',
           isTarget ? 1.25 : 0.85
         );
       }
@@ -1069,7 +1069,7 @@ export function renderAperture(params: RenderParams): FrameState {
       ctx.arc(sunPt.x, sunPt.y, sunR, 0, Math.PI * 2);
       ctx.fill();
 
-      ctx.font = '500 10px "IBM Plex Mono", monospace';
+      ctx.font = '500 10px -apple-system, BlinkMacSystemFont, "SF Pro Text", Inter, "Segoe UI", "PingFang SC", sans-serif';
       ctx.fillStyle = 'rgba(244, 224, 178, 0.78)';
       ctx.textAlign = 'center';
       ctx.fillText(lang === 'zh' ? '太阳' : 'Sun', sunPt.x, sunPt.y + sunR + 14);
@@ -1106,7 +1106,7 @@ export function renderAperture(params: RenderParams): FrameState {
       ctx.restore();
 
       const phasePct = Math.round(moon.phaseFraction * 100);
-      ctx.font = '500 10px "IBM Plex Mono", monospace';
+      ctx.font = '500 10px -apple-system, BlinkMacSystemFont, "SF Pro Text", Inter, "Segoe UI", "PingFang SC", sans-serif';
       ctx.fillStyle = 'rgba(235, 232, 222, 0.8)';
       ctx.textAlign = 'center';
       ctx.fillText(
@@ -1150,8 +1150,8 @@ export function renderAperture(params: RenderParams): FrameState {
         }
 
         if (isTarget || distFromEarthPx > 42) {
-          ctx.font = '500 10px "IBM Plex Mono", monospace';
-          ctx.fillStyle = isTarget ? '#F4F1EA' : 'rgba(232, 228, 218, 0.65)';
+          ctx.font = '500 10px -apple-system, BlinkMacSystemFont, "SF Pro Text", Inter, "Segoe UI", "PingFang SC", sans-serif';
+          ctx.fillStyle = isTarget ? '#F5F5F7' : 'rgba(232, 228, 218, 0.65)';
           ctx.textAlign = 'center';
           ctx.fillText(lang === 'zh' ? pl.nameZh : pl.nameEn, sp.x, sp.y + pr + 14);
         }
@@ -1175,7 +1175,7 @@ export function renderAperture(params: RenderParams): FrameState {
         ctx.lineTo(vp.x, vp.y + 5);
         ctx.stroke();
 
-        ctx.font = '500 10px "IBM Plex Mono", monospace';
+        ctx.font = '500 10px -apple-system, BlinkMacSystemFont, "SF Pro Text", Inter, "Segoe UI", "PingFang SC", sans-serif';
         ctx.fillStyle = 'rgba(224, 232, 248, 0.85)';
         ctx.textAlign = 'center';
         ctx.fillText(
@@ -1207,8 +1207,8 @@ export function renderAperture(params: RenderParams): FrameState {
       ctx.fill();
 
       // Label Earth (and when both people are on Earth, show both merged into one speck!)
-      ctx.font = '500 10px "IBM Plex Mono", monospace';
-      ctx.fillStyle = '#F4F1EA';
+      ctx.font = '500 10px -apple-system, BlinkMacSystemFont, "SF Pro Text", Inter, "Segoe UI", "PingFang SC", sans-serif';
+      ctx.fillStyle = '#F5F5F7';
       ctx.textAlign = 'center';
       const earthLabel = isCelestialTo
         ? `${lang === 'zh' ? '地球' : 'Earth'} · ${placeDisplayName(from, lang)}`
@@ -1224,7 +1224,7 @@ export function renderAperture(params: RenderParams): FrameState {
     // Dashed measurement line between Earth and celestial target
     if (isCelestialTo && solarTargetScreen) {
       ctx.save();
-      ctx.strokeStyle = 'rgba(244, 241, 234, 0.34)';
+      ctx.strokeStyle = 'rgba(245, 245, 247, 0.34)';
       ctx.lineWidth = 1;
       ctx.setLineDash([3, 5]);
       ctx.beginPath();
@@ -1272,7 +1272,7 @@ export function renderAperture(params: RenderParams): FrameState {
         ctx,
         pinFromScreen.x,
         pinFromScreen.y,
-        '#C24124',
+        '#FF453A',
         labelFrom,
         alignFromRight,
         false,
@@ -1287,7 +1287,7 @@ export function renderAperture(params: RenderParams): FrameState {
           ctx,
           pinToScreen.x,
           pinToScreen.y,
-          '#2E6CC4',
+          '#0A84FF',
           labelTo,
           alignToRight,
           !pinToScreen.visible,
@@ -1298,7 +1298,7 @@ export function renderAperture(params: RenderParams): FrameState {
         const bearing = initialBearingDeg(from.lat, from.lon, to.lat, to.lon);
         const dir = compassLabel(bearing, lang);
         const arrowText = `${labelTo} · ${formatDistance(distanceKm, lang)} ${dir}`;
-        drawOutOfFrameArrow(ctx, width, height, bearing, arrowText, '#2E6CC4', reservedRects);
+        drawOutOfFrameArrow(ctx, width, height, bearing, arrowText, '#0A84FF', reservedRects);
       }
     } else if (!forExport) {
       // Celestial target out of frame while still near Earth
@@ -1308,18 +1308,18 @@ export function renderAperture(params: RenderParams): FrameState {
         height,
         66,
         `${placeDisplayName(to, lang)} · ${formatDistance(distanceKm, lang)}`,
-        '#D8B26C',
+        '#FF9F0A',
         reservedRects
       );
     }
   } else if (isCelestialTo && solarTargetScreen) {
     // Deep-space celestial pair: draw crisp pins on Earth and target
-    drawRegistrationPin(ctx, pinFromScreen.x, pinFromScreen.y, '#C24124', '', false, false, true);
+    drawRegistrationPin(ctx, pinFromScreen.x, pinFromScreen.y, '#FF453A', '', false, false, true);
     drawRegistrationPin(
       ctx,
       solarTargetScreen.x,
       solarTargetScreen.y,
-      '#2E6CC4',
+      '#0A84FF',
       '',
       false,
       false,
@@ -1334,7 +1334,7 @@ export function renderAperture(params: RenderParams): FrameState {
   ctx.strokeStyle =
     detentPulse > 0.02
       ? `rgba(218, 182, 112, ${0.42 + detentPulse * 0.58})`
-      : 'rgba(244, 241, 234, 0.28)';
+      : 'rgba(245, 245, 247, 0.28)';
   ctx.lineWidth = detentPulse > 0.02 ? 1.5 : 1;
 
   // Four optical plate registration ticks

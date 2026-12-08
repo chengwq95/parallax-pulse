@@ -42,7 +42,7 @@ export function CelestialThumbnail({
           width={size}
           height={size}
           viewBox="0 0 64 64"
-          className={`shrink-0 rounded-lg bg-[#080C16] ring-1 ring-white/[0.08] ${className}`}
+          className={`shrink-0 rounded-lg bg-[#1C1C1E] ring-1 ring-white/[0.08] ${className}`}
           aria-hidden="true"
         >
           {fig.edges.map(([a, b], idx) => (
@@ -76,7 +76,7 @@ export function CelestialThumbnail({
       width={size}
       height={size}
       viewBox="0 0 64 64"
-      className={`shrink-0 rounded-lg bg-[#080C16] ring-1 ring-white/[0.08] ${className}`}
+      className={`shrink-0 rounded-lg bg-[#1C1C1E] ring-1 ring-white/[0.08] ${className}`}
       aria-hidden="true"
     >
       <defs>
@@ -241,7 +241,7 @@ export function CelestialThumbnail({
       {obj.category === 'nebula' && (
         <>
           <circle cx="28" cy="30" r="14" fill={obj.color} fillOpacity="0.34" />
-          <circle cx="37" cy="34" r="12" fill={obj.accentColor || '#38BDF8'} fillOpacity="0.32" />
+          <circle cx="37" cy="34" r="12" fill={obj.accentColor || '#0A84FF'} fillOpacity="0.32" />
           {obj.id === 'm57' ? (
             <>
               <ellipse cx="32" cy="32" rx="13" ry="10" fill="none" stroke="#2DD4BF" strokeWidth="3.2" strokeOpacity="0.78" />
@@ -299,7 +299,7 @@ export function CelestialThumbnail({
       {obj.category === 'exotic' && (
         <>
           <ellipse cx="32" cy="32" rx="24" ry="7.5" transform="rotate(-18 32 32)" fill="none" stroke={obj.color} strokeOpacity="0.72" strokeWidth="3" />
-          <circle cx="32" cy="32" r="11" fill="none" stroke={obj.accentColor || '#9A8CFF'} strokeOpacity="0.65" strokeWidth="2.2" />
+          <circle cx="32" cy="32" r="11" fill="none" stroke={obj.accentColor || '#7D7AFF'} strokeOpacity="0.65" strokeWidth="2.2" />
           <circle cx="32" cy="32" r="8.2" fill="#05070D" />
           {obj.id === 'crab-pulsar' && (
             <>

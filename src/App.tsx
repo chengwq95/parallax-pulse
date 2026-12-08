@@ -157,7 +157,7 @@ function DeferredWorkspace({ open, lang, children }: { open: boolean; lang: Lang
 
   return (
     <Suspense fallback={
-      <div role="status" className="fixed inset-0 z-50 grid place-items-center bg-[#04060B]/85 text-sm text-starlight">
+      <div role="status" className="fixed inset-0 z-50 grid place-items-center bg-black/55 backdrop-blur-md text-sm text-starlight">
         {lang === 'zh' ? '正在加载…' : 'Loading…'}
       </div>
     }>
@@ -173,7 +173,7 @@ const GLOBE_ARROW_DRAG_DEGREES: Partial<Record<string, [number, number]>> = {
   ArrowUp: [0, -10],
   ArrowDown: [0, 10],
 };
-const UTILITY_ITEM_CLASS = 'flex min-h-11 min-w-0 items-center gap-1.5 rounded-lg bg-white/[0.04] px-2 text-left text-xs text-starlight-muted hover:bg-white/[0.08] hover:text-starlight aria-pressed:text-sky-200 [&>svg]:size-4 [&>svg]:shrink-0 [&>svg]:text-sky-300';
+const UTILITY_ITEM_CLASS = 'flex min-h-11 min-w-0 items-center gap-1.5 rounded-lg bg-white/[0.04] px-2 text-left text-xs text-starlight-muted hover:bg-white/[0.08] hover:text-starlight aria-pressed:text-[#409CFF] [&>svg]:size-4 [&>svg]:shrink-0 [&>svg]:text-[#409CFF]';
 
 type SkyPointer = { x: number; y: number };
 
@@ -1646,86 +1646,85 @@ export default function App() {
     <div className="flex h-[100dvh] w-full flex-col overflow-hidden bg-obsidian text-starlight">
       {/* 1. CLEAN 3-ZONE TOP BAR CONTRACT (hidden in Full-Screen Exploration Mode) */}
       {!fullscreenMode && (
-        <header className="flex h-14 shrink-0 items-center justify-between gap-3 border-b border-white/[0.08] bg-[#070B14] px-3 sm:px-5 lg:gap-8">
+        <header className="relative z-40 grid h-[52px] shrink-0 grid-cols-[1fr_auto] items-center gap-3 border-b border-white/[0.08] bg-[#161617]/80 px-3 backdrop-blur-2xl backdrop-saturate-150 sm:px-5 lg:grid-cols-[1fr_auto_1fr] lg:gap-6">
           {/* Zone 1: Single-line Brand Wordmark */}
           <button
             type="button"
             onClick={() => setViewMode('sky')}
-            className="flex shrink-0 items-center gap-2 whitespace-nowrap font-display text-base font-semibold tracking-tight text-starlight"
+            className="flex shrink-0 items-center gap-2 justify-self-start whitespace-nowrap font-display text-[15px] font-semibold text-starlight"
           >
-            <img src="/favicon.svg?v=2" alt="" className="size-6 rounded-md" width="24" height="24" />
+            <img src="/favicon.svg?v=2" alt="" className="size-[22px] rounded-[6px]" width="22" height="22" />
             {APP_NAME}
           </button>
 
-          {/* Zone 2: 5 Concise Single-Line Primary Destinations */}
+          {/* View switcher (segmented control) and panel buttons */}
           <nav
             aria-label="Primary observatory navigation"
-            className="hidden items-center gap-6 text-[13px] font-medium lg:flex"
+            className="hidden items-center gap-3 text-[13px] font-medium lg:flex"
           >
-            <button
-              type="button"
-              onClick={() => setViewMode('sky')}
-              className={`relative py-3.5 transition-colors whitespace-nowrap shrink-0 ${
-                viewMode === 'sky'
-                  ? 'text-starlight after:absolute after:inset-x-0 after:bottom-0 after:h-[2px] after:bg-[#60C5FF]'
-                  : 'text-starlight-muted hover:text-starlight'
-              }`}
-            >
-              {lang === 'zh' ? '星穹' : 'Sky'}
-            </button>
-            <button
-              type="button"
-              onPointerEnter={preloadSolarSystem}
-              onFocus={preloadSolarSystem}
-              onClick={() => {
-                setViewMode('solar3d');
-                if (playbackSpeed < 86400 && !isPlaying) {
-                  setPlaybackSpeed(86400);
-                }
-              }}
-              className={`relative py-3.5 transition-colors whitespace-nowrap shrink-0 ${
-                viewMode === 'solar3d'
-                  ? 'text-starlight after:absolute after:inset-x-0 after:bottom-0 after:h-[2px] after:bg-[#60C5FF]'
-                  : 'text-starlight-muted hover:text-starlight'
-              }`}
-            >
-              {lang === 'zh' ? '太阳系' : 'Solar System'}
-            </button>
-            <button
-              type="button"
-              onClick={() => setViewMode('scale')}
-              className={`relative py-3.5 transition-colors whitespace-nowrap shrink-0 ${
-                viewMode === 'scale'
-                  ? 'text-starlight after:absolute after:inset-x-0 after:bottom-0 after:h-[2px] after:bg-[#60C5FF]'
-                  : 'text-starlight-muted hover:text-starlight'
-              }`}
-            >
-              {lang === 'zh' ? '宇宙尺度' : 'Universe'}
-            </button>
+            <div role="group" aria-label={lang === 'zh' ? '视图' : 'View'} className="flex items-center gap-0.5 rounded-[9px] bg-[#767680]/[0.24] p-0.5">
+              <button
+                type="button"
+                onClick={() => setViewMode('sky')}
+                aria-pressed={viewMode === 'sky'}
+                className={`relative h-7 shrink-0 whitespace-nowrap rounded-[7px] px-4 transition-colors ${
+                  viewMode === 'sky' ? 'bg-[#636366] text-white shadow-[0_1px_3px_rgba(0,0,0,0.35)]' : 'text-starlight hover:text-white'
+                }`}
+              >
+                {lang === 'zh' ? '星穹' : 'Sky'}
+              </button>
+              <button
+                type="button"
+                onPointerEnter={preloadSolarSystem}
+                onFocus={preloadSolarSystem}
+                onClick={() => {
+                  setViewMode('solar3d');
+                  if (playbackSpeed < 86400 && !isPlaying) {
+                    setPlaybackSpeed(86400);
+                  }
+                }}
+                aria-pressed={viewMode === 'solar3d'}
+                className={`relative h-7 shrink-0 whitespace-nowrap rounded-[7px] px-4 transition-colors ${
+                  viewMode === 'solar3d' ? 'bg-[#636366] text-white shadow-[0_1px_3px_rgba(0,0,0,0.35)]' : 'text-starlight hover:text-white'
+                }`}
+              >
+                {lang === 'zh' ? '太阳系' : 'Solar System'}
+              </button>
+              <button
+                type="button"
+                onClick={() => setViewMode('scale')}
+                aria-pressed={viewMode === 'scale'}
+                className={`relative h-7 shrink-0 whitespace-nowrap rounded-[7px] px-4 transition-colors ${
+                  viewMode === 'scale' ? 'bg-[#636366] text-white shadow-[0_1px_3px_rgba(0,0,0,0.35)]' : 'text-starlight hover:text-white'
+                }`}
+              >
+                {lang === 'zh' ? '宇宙尺度' : 'Universe'}
+              </button>
+            </div>
             <button
               type="button"
               onClick={() => setExploreTab('planner')}
-              className="py-3.5 text-starlight-muted transition-colors hover:text-starlight whitespace-nowrap shrink-0"
+              className="h-7 shrink-0 whitespace-nowrap rounded-[7px] px-3 text-starlight-muted transition-colors hover:bg-white/[0.07] hover:text-starlight"
             >
               {lang === 'zh' ? '探索工作台' : 'Explore'}
             </button>
             <button
               type="button"
               onClick={() => setCatalogOpen(true)}
-              className="py-3.5 text-starlight-muted transition-colors hover:text-starlight whitespace-nowrap shrink-0"
+              className="h-7 shrink-0 whitespace-nowrap rounded-[7px] px-3 text-starlight-muted transition-colors hover:bg-white/[0.07] hover:text-starlight"
             >
               {lang === 'zh' ? '天体百科' : 'Atlas'}
             </button>
           </nav>
 
           {/* Search and the optional desktop inspector */}
-          <div className="flex items-center gap-2 shrink-0">
+          <div className="flex shrink-0 items-center gap-2 justify-self-end">
             <button
               type="button"
               aria-expanded={desktopInspectorOpen}
               aria-controls={desktopInspectorOpen ? 'desktop-inspector' : undefined}
               onClick={() => setDesktopInspectorOpen((open) => !open)}
-              className="hidden h-9 items-center gap-1.5 rounded-lg px-2.5 text-xs font-medium text-starlight-muted hover:bg-white/[0.05] aria-expanded:bg-sky-400/10 aria-expanded:text-sky-200 lg:flex"
+              className="hidden h-7 items-center gap-1.5 rounded-[7px] px-2.5 text-[13px] font-medium text-starlight-muted hover:bg-white/[0.07] hover:text-starlight aria-expanded:bg-white/[0.1] aria-expanded:text-starlight lg:flex"
             >
               <PanelRight className="h-4 w-4" />
               {lang === 'zh' ? '数据' : 'Data'}
@@ -1733,11 +1732,11 @@ export default function App() {
             <button
               type="button"
               onClick={() => setCommandPaletteOpen(true)}
-              className="flex h-11 shrink-0 items-center gap-2 whitespace-nowrap rounded-lg bg-[#60C5FF] px-3 text-xs font-semibold text-[#05070D] transition-opacity hover:opacity-90 lg:h-9"
+              className="flex h-9 shrink-0 items-center gap-2 whitespace-nowrap rounded-[9px] bg-[#767680]/[0.24] px-2.5 text-[13px] text-starlight-muted transition-colors hover:bg-[#767680]/[0.32] lg:h-7 lg:w-52"
             >
               <Search className="h-3.5 w-3.5" />
-              <span>{lang === 'zh' ? '全局搜索' : 'Search'}</span>
-              <kbd className="hidden rounded bg-[#05070D]/15 px-1.5 py-0.5 font-mono text-[10px] font-medium sm:inline">
+              <span className="flex-1 text-left">{lang === 'zh' ? '搜索' : 'Search'}</span>
+              <kbd className="hidden font-sans text-xs text-starlight-dim sm:inline">
                 ⌘K
               </kbd>
             </button>
@@ -1747,14 +1746,14 @@ export default function App() {
 
       {/* Mobile view navigation */}
       {!fullscreenMode && (
-        <div className="flex shrink-0 items-center justify-between gap-1 border-b border-white/[0.08] bg-[#0B0F1A] px-3 py-1 lg:hidden">
-          <nav aria-label={lang === 'zh' ? '观测视图' : 'Observatory views'} className="flex min-w-0 items-center gap-0.5">
+        <div className="flex shrink-0 items-center justify-between gap-2 border-b border-white/[0.08] bg-[#161617] px-3 py-1.5 lg:hidden">
+          <nav aria-label={lang === 'zh' ? '观测视图' : 'Observatory views'} className="flex min-w-0 flex-1 items-center gap-0.5 rounded-[9px] bg-[#767680]/[0.24] p-0.5">
             <button
               type="button"
               aria-pressed={viewMode === 'sky'}
               onClick={() => setViewMode('sky')}
-              className={`min-h-11 shrink-0 whitespace-nowrap rounded-md px-2 text-xs font-medium ${
-                viewMode === 'sky' ? 'bg-[#60C5FF]/20 text-[#60C5FF]' : 'text-starlight-muted'
+              className={`h-9 min-w-0 flex-1 whitespace-nowrap rounded-[7px] px-2 text-[13px] font-medium ${
+                viewMode === 'sky' ? 'bg-[#636366] text-white shadow-[0_1px_3px_rgba(0,0,0,0.35)]' : 'text-starlight'
               }`}
             >
               {lang === 'zh' ? '星穹' : 'Sky'}
@@ -1765,8 +1764,8 @@ export default function App() {
               onPointerEnter={preloadSolarSystem}
               onFocus={preloadSolarSystem}
               onClick={() => setViewMode('solar3d')}
-              className={`min-h-11 shrink-0 whitespace-nowrap rounded-md px-2 text-xs font-medium ${
-                viewMode === 'solar3d' ? 'bg-[#60C5FF]/20 text-[#60C5FF]' : 'text-starlight-muted'
+              className={`h-9 min-w-0 flex-1 whitespace-nowrap rounded-[7px] px-2 text-[13px] font-medium ${
+                viewMode === 'solar3d' ? 'bg-[#636366] text-white shadow-[0_1px_3px_rgba(0,0,0,0.35)]' : 'text-starlight'
               }`}
             >
               {lang === 'zh' ? '太阳系' : 'Solar'}
@@ -1775,25 +1774,25 @@ export default function App() {
               type="button"
               aria-pressed={viewMode === 'scale'}
               onClick={() => setViewMode('scale')}
-              className={`min-h-11 shrink-0 whitespace-nowrap rounded-md px-2 text-xs font-medium ${
-                viewMode === 'scale' ? 'bg-[#60C5FF]/20 text-[#60C5FF]' : 'text-starlight-muted'
+              className={`h-9 min-w-0 flex-1 whitespace-nowrap rounded-[7px] px-2 text-[13px] font-medium ${
+                viewMode === 'scale' ? 'bg-[#636366] text-white shadow-[0_1px_3px_rgba(0,0,0,0.35)]' : 'text-starlight'
               }`}
             >
               {lang === 'zh' ? '宇宙' : 'Universe'}
             </button>
-            <button
-              type="button"
-              onClick={() => setExploreTab('planner')}
-              className="min-h-11 shrink-0 whitespace-nowrap rounded-md px-2 text-xs font-medium text-starlight-muted"
-            >
-              {lang === 'zh' ? '探索' : 'Explore'}
-            </button>
           </nav>
+          <button
+            type="button"
+            onClick={() => setExploreTab('planner')}
+            className="h-10 shrink-0 whitespace-nowrap rounded-[9px] px-2 text-[13px] font-medium text-[#409CFF]"
+          >
+            {lang === 'zh' ? '探索' : 'Explore'}
+          </button>
           <button
             type="button"
             onClick={() => setMobileInspectorOpen(true)}
             aria-haspopup="dialog"
-            className="flex h-11 shrink-0 items-center gap-1 rounded-md bg-[#131B2E] px-2.5 text-xs font-medium text-[#60C5FF]"
+            className="flex h-10 shrink-0 items-center gap-1 rounded-[9px] px-2 text-[13px] font-medium text-[#409CFF]"
           >
             <PanelRight className="h-3.5 w-3.5" />
             <span>{lang === 'zh' ? '数据' : 'Data'}</span>
@@ -1862,13 +1861,13 @@ export default function App() {
             {/* Shutter exposure flash */}
             {shutterFlash && (
               <div
-                className="pointer-events-none absolute inset-0 bg-sky-100/70 transition-opacity duration-150"
+                className="pointer-events-none absolute inset-0 bg-white/70 transition-opacity duration-150"
                 aria-hidden="true"
               />
             )}
 
             {viewMode === 'scale' && (
-              <div data-canvas-reserve className="pointer-events-none absolute left-3 top-3 z-20 max-w-[calc(100%-9rem)] rounded-xl border border-white/[0.12] bg-[#090E1B]/92 px-3 py-2 shadow-lg sm:left-4">
+              <div data-canvas-reserve className="pointer-events-none absolute left-3 top-3 z-20 max-w-[calc(100%-9rem)] rounded-xl border border-white/[0.1] glass px-3 py-2 shadow-lg sm:left-4">
                 <h1 className="font-display text-base font-semibold leading-tight tracking-tight text-starlight sm:text-lg">
                   {FAR_ENOUGH_NAME}
                 </h1>
@@ -1876,7 +1875,7 @@ export default function App() {
                   {globeCanRotate ? t.dragToRotateGlobe : t.scaleExperience}
                 </p>
                 {frameState.mapOverview && (
-                  <p className="mt-1 text-[10px] text-sky-200">{lang === 'zh' ? '概览底图' : 'Overview map'}</p>
+                  <p className="mt-1 text-[10px] text-[#409CFF]">{lang === 'zh' ? '概览底图' : 'Overview map'}</p>
                 )}
               </div>
             )}
@@ -1896,8 +1895,8 @@ export default function App() {
                       aria-expanded={worldMenuOpen}
                       className={`flex min-h-11 items-center gap-1.5 rounded-lg border px-2 font-mono text-[11px] font-medium transition-colors ${
                         observerWorldId !== 'earth'
-                          ? 'border-[#9A8CFF]/50 bg-[#9A8CFF]/15 text-[#9A8CFF]'
-                          : 'border-white/[0.12] bg-[#0D1422]/90 text-[#60C5FF] hover:border-[#60C5FF]/40'
+                          ? 'border-[#5E5CE6]/50 bg-[#5E5CE6]/15 text-[#7D7AFF]'
+                          : 'border-white/[0.1] glass text-[#409CFF] hover:border-[#0A84FF]/40'
                       }`}
                       title={lang === 'zh' ? '切换观测星球（月球/火星/木卫二/土卫六/L2）' : 'Observe From Anywhere'}
                     >
@@ -1911,8 +1910,8 @@ export default function App() {
                     </button>
 
                     {worldMenuOpen && (
-                      <div className="absolute left-0 top-full z-40 mt-1 max-h-[min(40dvh,18rem)] w-56 overflow-y-auto rounded-xl border border-white/[0.12] bg-[#0D1422] p-1.5 shadow-2xl">
-                        <div className="px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider text-starlight-dim">
+                      <div className="absolute left-0 top-full z-40 mt-1 max-h-[min(40dvh,18rem)] w-56 overflow-y-auto rounded-xl border border-white/[0.1] bg-[#2C2C2E] p-1.5 shadow-2xl">
+                        <div className="px-2.5 py-1 font-mono text-[10px] text-starlight-dim">
                           {lang === 'zh' ? '切换观测星球' : 'Observe From Anywhere'}
                         </div>
                         {OBSERVER_WORLDS.map((w) => {
@@ -1924,7 +1923,7 @@ export default function App() {
                               onClick={() => handleSelectObserverWorld(w.id)}
                               className={`flex min-h-11 w-full items-center justify-between rounded-lg px-2.5 text-left text-xs transition-colors lg:min-h-8 ${
                                 active
-                                  ? 'bg-[#60C5FF]/15 text-[#60C5FF]'
+                                  ? 'bg-[#0A84FF] text-white'
                                   : 'text-starlight-muted hover:bg-white/[0.05] hover:text-starlight'
                               }`}
                             >
@@ -1949,10 +1948,10 @@ export default function App() {
                 <button
                   type="button"
                   onClick={() => setLocationModalSlot('from')}
-                  className="flex min-h-11 min-w-0 max-w-full items-center gap-1.5 rounded-lg bg-[#090E1B]/90 px-2.5 font-display font-semibold text-starlight transition-colors hover:text-[#60C5FF] lg:min-h-9"
+                  className="flex min-h-11 min-w-0 max-w-full items-center gap-1.5 rounded-lg glass px-2.5 font-display font-semibold text-starlight transition-colors hover:text-[#409CFF] lg:min-h-9"
                   title={placeDisplayName(displaySite.place, lang)}
                 >
-                  <MapPin className="h-3.5 w-3.5 shrink-0 text-[#60C5FF]" />
+                  <MapPin className="h-3.5 w-3.5 shrink-0 text-[#409CFF]" />
                   <span className="truncate">
                     {placeDisplayName(displaySite.place, lang)}
                   </span>
@@ -1974,7 +1973,7 @@ export default function App() {
                       <button
                         type="button"
                         onClick={handleSkipToTonight}
-                        className="flex min-h-11 items-center gap-1 rounded-lg bg-[#60C5FF]/20 px-2 text-[11px] lg:min-h-9 font-medium text-[#60C5FF] ring-1 ring-[#60C5FF]/35 transition-colors hover:bg-[#60C5FF]/30"
+                        className="flex min-h-11 items-center gap-1 rounded-lg bg-[#0A84FF]/20 px-2 text-[11px] lg:min-h-9 font-medium text-[#409CFF] transition-colors hover:bg-[#0A84FF]/30"
                       >
                         <Moon className="h-3 w-3" />
                         <span>{lang === 'zh' ? '今夜' : 'Tonight'}</span>
@@ -1992,7 +1991,7 @@ export default function App() {
                       {skyTelemetry.alt >= 0 ? '+' : ''}
                       {skyTelemetry.alt.toFixed(1)}° · FOV {Math.round(skyTelemetry.fov)}°
                       {(layers.equatorialGrid || layers.altAzGrid) && skyTelemetry.trailSpanMin > 0 && (
-                        <span className="sky-trail-readout text-[#60C5FF]/90">
+                        <span className="sky-trail-readout text-[#409CFF]/90">
                           {' '}
                           · {lang === 'zh' ? '星轨' : 'Trails'}{' '}
                           {skyTelemetry.trailSpanMin >= 60
@@ -2005,7 +2004,7 @@ export default function App() {
                     </div>
                   )}
                   {observerWorldId !== 'earth' && (
-                    <div className="text-[10px] text-[#9A8CFF]/90">
+                    <div className="text-[10px] text-[#7D7AFF]/90">
                       {lang === 'zh'
                         ? getWorldProfile(observerWorldId).environmentDisclosureZh
                         : getWorldProfile(observerWorldId).environmentDisclosureEn}
@@ -2031,13 +2030,13 @@ export default function App() {
                     ·
                   </span>
                   {solarScaleMode === 'visual' ? (
-                    <span className="text-[#F4BD79]">
+                    <span className="text-[#FF9F0A]">
                       {lang === 'zh'
                         ? '视觉增强（距离压缩 · 天体放大）'
                         : 'Visual Scale (compressed distances · enlarged bodies)'}
                     </span>
                   ) : (
-                    <span className="text-emerald-400">
+                    <span className="text-[#30D158]">
                       {lang === 'zh'
                         ? '真实 1:1 物理尺度（严格 AU 距离与真实直径 · 空心准星标注亚像素天体）'
                         : 'True 1:1 Physical Scale (exact AU & diameters · hollow reticles mark sub-pixel bodies)'}
@@ -2046,7 +2045,7 @@ export default function App() {
                   <span className="text-starlight-dim" aria-hidden="true">
                     ·
                   </span>
-                  <span className="text-[#60C5FF]">
+                  <span className="text-[#409CFF]">
                     {lang === 'zh'
                       ? DISPLAY_MODE_PROFILES[renderQuality.displayMode].labelZh
                       : DISPLAY_MODE_PROFILES[renderQuality.displayMode].labelEn}
@@ -2087,7 +2086,7 @@ export default function App() {
                   setWorldMenuOpen(false);
                   setUtilitiesOpen((open) => !open);
                 }}
-                className="flex h-11 items-center gap-1.5 rounded-lg border border-white/[0.12] bg-[#0D1422]/95 px-2.5 text-xs text-starlight-muted hover:text-starlight aria-expanded:border-sky-400/40 aria-expanded:text-sky-200 lg:h-9"
+                className="flex h-11 items-center gap-1.5 rounded-lg border border-white/[0.1] glass px-2.5 text-xs text-starlight-muted hover:text-starlight aria-expanded:border-[#0A84FF]/40 aria-expanded:text-[#409CFF] lg:h-9"
               >
                 <SlidersHorizontal className="h-3.5 w-3.5" />
                 {lang === 'zh' ? '工具' : 'Tools'}
@@ -2098,7 +2097,7 @@ export default function App() {
                   setUtilitiesOpen(false);
                   setFullscreenMode((full) => !full);
                 }}
-                className="grid h-11 w-11 place-items-center rounded-lg border border-white/[0.12] bg-[#0D1422]/95 text-starlight-muted hover:text-sky-200 lg:h-9 lg:w-9"
+                className="grid h-11 w-11 place-items-center rounded-lg border border-white/[0.1] glass text-starlight-muted hover:text-[#409CFF] lg:h-9 lg:w-9"
                 aria-label={fullscreenMode
                   ? lang === 'zh' ? '退出全屏' : 'Exit fullscreen'
                   : lang === 'zh' ? '全屏探索' : 'Fullscreen exploration'}
@@ -2109,7 +2108,7 @@ export default function App() {
               <div
                 id="observatory-tools"
                 hidden={!utilitiesOpen}
-                className="absolute right-0 top-full mt-2 max-h-[min(46dvh,17rem)] w-[min(18.5rem,calc(100vw-1.5rem))] overflow-y-auto overscroll-contain rounded-xl border border-white/[0.12] bg-[#0D1422] p-2 shadow-xl"
+                className="absolute right-0 top-full mt-2 max-h-[min(46dvh,17rem)] w-[min(18.5rem,calc(100vw-1.5rem))] overflow-y-auto overscroll-contain rounded-xl border border-white/[0.1] bg-[#2C2C2E] p-2 shadow-xl"
               >
                 <div className="grid grid-cols-2 gap-1.5">
                   <button
@@ -2235,9 +2234,9 @@ export default function App() {
                 </div>
               </div>
               {sharePopover && (
-                <div className="absolute right-0 top-full z-40 mt-2 w-80 max-w-[calc(100vw-2rem)] rounded-xl border border-white/[0.12] bg-[#0D1422] p-3 shadow-2xl">
+                <div className="absolute right-0 top-full z-40 mt-2 w-80 max-w-[calc(100vw-2rem)] rounded-xl border border-white/[0.1] bg-[#2C2C2E] p-3 shadow-2xl">
                   <div className="mb-2 flex items-center justify-between gap-2">
-                    <span className="font-mono text-[10px] uppercase tracking-wider text-[#60C5FF]">
+                    <span className="font-mono text-[10px] text-[#409CFF]">
                       {sharePopover.copied
                         ? lang === 'zh'
                           ? '观测视图链接已复制'
@@ -2262,7 +2261,7 @@ export default function App() {
                       value={sharePopover.url}
                       onFocus={(e) => e.currentTarget.select()}
                       aria-label="Shareable observatory link"
-                      className="min-w-0 flex-1 rounded-lg border border-white/[0.1] bg-[#070B14] px-2.5 py-1.5 font-mono text-[11px] text-starlight outline-none focus:border-[#60C5FF]/50"
+                      className="min-w-0 flex-1 rounded-lg border border-white/[0.1] bg-[#1C1C1E] px-2.5 py-1.5 font-mono text-[11px] text-starlight outline-none focus:border-[#0A84FF]/50"
                     />
                     <button
                       type="button"
@@ -2270,7 +2269,7 @@ export default function App() {
                         const ok = await copyTextToClipboard(sharePopover.url);
                         setSharePopover((prev) => (prev ? { ...prev, copied: ok } : null));
                       }}
-                      className="h-11 shrink-0 rounded-lg bg-[#60C5FF]/20 lg:h-8 px-2.5 py-1.5 text-[11px] font-medium text-[#60C5FF] ring-1 ring-[#60C5FF]/35 transition-colors hover:bg-[#60C5FF]/30 whitespace-nowrap"
+                      className="h-11 shrink-0 rounded-lg bg-[#0A84FF]/20 lg:h-8 px-2.5 py-1.5 text-[11px] font-medium text-[#409CFF] transition-colors hover:bg-[#0A84FF]/30 whitespace-nowrap"
                     >
                       {lang === 'zh' ? '复制' : 'Copy'}
                     </button>
@@ -2281,10 +2280,10 @@ export default function App() {
 
             {/* GUIDED CINEMATIC UNIVERSE TOUR FLOATING NARRATION BAR */}
             {activeTour && (
-              <div className="pointer-events-auto absolute left-1/2 top-16 z-30 w-[min(560px,calc(100%-2rem))] -translate-x-1/2 rounded-xl border border-[#60C5FF]/35 bg-[#0D1422]/96 px-4 py-3 shadow-2xl">
+              <div className="pointer-events-auto absolute left-1/2 top-16 z-30 w-[min(560px,calc(100%-2rem))] -translate-x-1/2 rounded-xl border border-[#0A84FF]/35 glass px-4 py-3 shadow-2xl">
                 <div className="flex items-start justify-between gap-3">
                   <div className="min-w-0">
-                    <div className="font-mono text-[10px] uppercase tracking-wider text-[#60C5FF]">
+                    <div className="font-mono text-[10px] text-[#409CFF]">
                       {lang === 'zh' ? activeTour.tour.titleZh : activeTour.tour.titleEn} ·{' '}
                       {activeTour.stopIdx + 1}/{activeTour.tour.stops.length}
                     </div>
@@ -2308,7 +2307,7 @@ export default function App() {
                         setActiveTour((prev) => (prev ? { ...prev, stopIdx: prevIdx } : null));
                         applyTourStop(activeTour.tour, prevIdx);
                       }}
-                      className="flex h-7 w-7 items-center justify-center rounded-md border border-white/[0.1] bg-[#080D18] text-starlight disabled:opacity-30"
+                      className="flex h-7 w-7 items-center justify-center rounded-md border border-white/[0.1] bg-[#1C1C1E] text-starlight disabled:opacity-30"
                       aria-label="Previous tour stop"
                     >
                       <ChevronLeft className="h-3.5 w-3.5" />
@@ -2318,7 +2317,7 @@ export default function App() {
                       onClick={() =>
                         setActiveTour((prev) => (prev ? { ...prev, paused: !prev.paused } : null))
                       }
-                      className="flex h-7 w-7 items-center justify-center rounded-md border border-white/[0.1] bg-[#080D18] text-[#60C5FF]"
+                      className="flex h-7 w-7 items-center justify-center rounded-md border border-white/[0.1] bg-[#1C1C1E] text-[#409CFF]"
                       aria-label={activeTour.paused ? 'Resume tour' : 'Pause tour'}
                     >
                       {activeTour.paused ? <Play className="h-3.5 w-3.5" /> : <Pause className="h-3.5 w-3.5" />}
@@ -2334,7 +2333,7 @@ export default function App() {
                         setActiveTour((prev) => (prev ? { ...prev, stopIdx: nextIdx } : null));
                         applyTourStop(activeTour.tour, nextIdx);
                       }}
-                      className="flex h-7 w-7 items-center justify-center rounded-md border border-white/[0.1] bg-[#080D18] text-starlight disabled:opacity-30"
+                      className="flex h-7 w-7 items-center justify-center rounded-md border border-white/[0.1] bg-[#1C1C1E] text-starlight disabled:opacity-30"
                       aria-label="Next tour stop"
                     >
                       <ChevronRight className="h-3.5 w-3.5" />
@@ -2390,7 +2389,7 @@ export default function App() {
           {viewMode === 'scale' && (
             <section
               aria-label={FAR_ENOUGH_NAME}
-              className="far-enough-dock col-start-1 row-start-2 min-w-0 border-t border-white/[0.08] bg-[#0A0E18] px-3 py-2.5"
+              className="far-enough-dock col-start-1 row-start-2 min-w-0 border-t border-white/[0.08] bg-[#1C1C1E] px-3 py-2.5"
             >
               <div className="mx-auto grid w-full max-w-xl gap-2">
                 <div className="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2">
@@ -2399,9 +2398,9 @@ export default function App() {
                     onClick={() => setLocationModalSlot('from')}
                     aria-haspopup="dialog"
                     title={placeDisplayName(fromPlace, lang)}
-                    className="flex min-h-11 min-w-0 items-center gap-2 rounded-lg border border-white/[0.1] bg-[#131A2B] px-2.5 py-1.5 text-left hover:border-sky-400/40"
+                    className="flex min-h-11 min-w-0 items-center gap-2 rounded-[10px] bg-[#2C2C2E] px-2.5 py-1.5 text-left hover:bg-[#3A3A3C]"
                   >
-                    <MapPin className="h-4 w-4 shrink-0 text-sky-300" />
+                    <MapPin className="h-4 w-4 shrink-0 text-[#409CFF]" />
                     <span className="min-w-0">
                       <span className="block text-[10px] text-starlight-muted">{t.scaleOrigin}</span>
                       <span className="block truncate text-xs font-semibold text-starlight">{placeDisplayName(fromPlace, lang)}</span>
@@ -2413,7 +2412,7 @@ export default function App() {
                     onClick={() => setLocationModalSlot('to')}
                     aria-haspopup="dialog"
                     title={placeDisplayName(toPlace, lang)}
-                    className="flex min-h-11 min-w-0 items-center gap-2 rounded-lg border border-white/[0.1] bg-[#131A2B] px-2.5 py-1.5 text-left hover:border-amber-400/40"
+                    className="flex min-h-11 min-w-0 items-center gap-2 rounded-[10px] bg-[#2C2C2E] px-2.5 py-1.5 text-left hover:bg-[#3A3A3C]"
                   >
                     {toPlace.kind === 'celestial'
                       ? <Crosshair className="h-4 w-4 shrink-0 text-solar" />
@@ -2445,7 +2444,7 @@ export default function App() {
                     aria-valuetext={formatDistance(altitudeKm, lang)}
                     className="obs-slider h-7 min-w-0 flex-1"
                   />
-                  <span aria-live="polite" className={scaleBothInFrame ? 'shrink-0 text-emerald-300' : 'shrink-0 text-starlight-muted'}>
+                  <span aria-live="polite" className={scaleBothInFrame ? 'shrink-0 text-[#30D158]' : 'shrink-0 text-starlight-muted'}>
                     {scaleBothInFrame ? t.bothInFrame : t.outOfFrame}
                   </span>
                 </div>
@@ -2456,7 +2455,7 @@ export default function App() {
                     onClick={snapToStreet}
                     aria-label={t.closeUp}
                     title={t.closeUp}
-                    className="grid h-11 place-items-center rounded-lg border border-white/[0.1] bg-[#131A2B] text-starlight-muted hover:text-starlight"
+                    className="grid h-11 place-items-center rounded-[10px] bg-[#2C2C2E] text-starlight-muted hover:text-starlight"
                   >
                     <RotateCcw className="h-4 w-4" />
                   </button>
@@ -2482,7 +2481,7 @@ export default function App() {
                       if (holdInputRef.current !== 'pointer') stopHold();
                     }}
                     className={`flex min-h-11 touch-none select-none items-center justify-center gap-1.5 rounded-lg px-2 text-xs font-semibold transition-colors ${
-                      inDetentHold ? 'bg-amber-300 text-[#07090F]' : 'bg-sky-400 text-[#04070E] hover:bg-sky-300'
+                      inDetentHold ? 'bg-[#FF9F0A] text-white' : 'bg-[#0A84FF] text-white hover:bg-[#0A84FF]'
                     }`}
                   >
                     <Compass className="hidden h-4 w-4 shrink-0 sm:inline" />
@@ -2502,7 +2501,7 @@ export default function App() {
                     <button
                       type="button"
                       onClick={handleOpenCapture}
-                      className="flex min-h-11 items-center justify-center gap-1.5 rounded-lg bg-amber-300/15 px-2 text-xs font-semibold text-amber-200 ring-1 ring-inset ring-amber-300/35 hover:bg-amber-300/25"
+                      className="flex min-h-11 items-center justify-center gap-1.5 rounded-lg bg-[#FF9F0A]/15 px-2 text-xs font-semibold text-[#FF9F0A] hover:bg-[#FF9F0A]/25"
                     >
                       <Camera className="hidden h-3.5 w-3.5 shrink-0 sm:inline" />
                       {t.makePostcard}
@@ -2511,7 +2510,7 @@ export default function App() {
                     <button
                       type="button"
                       onClick={snapToFit}
-                      className="min-h-11 rounded-lg border border-white/[0.1] bg-[#131A2B] px-2 text-xs font-medium text-sky-200 hover:bg-[#1B263E]"
+                      className="min-h-11 rounded-[10px] bg-[#2C2C2E] px-2 text-xs font-medium text-[#409CFF] hover:bg-[#1B263E]"
                     >
                       {t.frameBoth}
                     </button>
@@ -2522,25 +2521,25 @@ export default function App() {
           )}
 
           {viewMode === 'solar3d' && (
-            <div className="solar-control-dock col-start-1 row-start-2 z-20 flex min-h-0 max-h-[min(38dvh,20rem)] flex-col items-center gap-2 overflow-hidden border-t border-white/[0.08] bg-[#0A0E18] px-2 py-1.5 lg:pointer-events-none lg:row-start-1 lg:mb-4 lg:max-h-none lg:self-end lg:overflow-visible lg:border-0 lg:bg-transparent lg:px-3 lg:py-0">
-              <div className="pointer-events-auto flex max-w-full shrink-0 flex-wrap items-center justify-center gap-1 lg:order-last lg:rounded-xl lg:border lg:border-white/[0.12] lg:bg-[#090E1B]/95 lg:p-1.5 lg:shadow-xl">
+            <div className="solar-control-dock col-start-1 row-start-2 z-20 flex min-h-0 max-h-[min(38dvh,20rem)] flex-col items-center gap-2 overflow-hidden border-t border-white/[0.08] bg-[#1C1C1E] px-2 py-1.5 lg:pointer-events-none lg:row-start-1 lg:mb-4 lg:max-h-none lg:self-end lg:overflow-visible lg:border-0 lg:bg-transparent lg:px-3 lg:py-0">
+              <div className="pointer-events-auto flex max-w-full shrink-0 flex-wrap items-center justify-center gap-1 lg:order-last lg:rounded-[14px] lg:border lg:border-white/[0.1] lg:glass lg:p-1.5 lg:shadow-[0_10px_30px_rgba(0,0,0,0.45)]">
                 {!solarDockCollapsed && (
                   <>
                     <button
                       type="button"
                       onClick={() => setCatalogOpen(true)}
-                      className="flex h-11 items-center gap-1.5 rounded-lg bg-sky-500/15 px-2.5 text-xs font-medium text-sky-200 hover:bg-sky-500/25 lg:h-8"
+                      className="flex h-11 items-center gap-1.5 rounded-lg bg-[#0A84FF]/15 px-2.5 text-xs font-medium text-[#409CFF] hover:bg-[#0A84FF]/25 lg:h-8"
                     >
                       <Crosshair className="h-3.5 w-3.5" />
                       {lang === 'zh' ? '选天体' : 'Objects'}
                     </button>
-                    <div className="flex items-center gap-0.5 rounded-lg bg-[#131A2B]">
+                    <div className="flex items-center gap-0.5 rounded-[9px] bg-[#767680]/[0.24] p-0.5">
                       <button
                         type="button"
                         onClick={() => setSolarCameraMode('perspective')}
                         aria-pressed={solarCameraMode === 'perspective'}
                         title={lang === 'zh' ? '3D 透视' : '3D perspective'}
-                        className="h-11 min-w-11 rounded-lg px-2 text-xs text-starlight-muted aria-pressed:bg-sky-500/20 aria-pressed:text-sky-200 lg:h-8"
+                        className="h-11 min-w-11 rounded-[7px] px-2 text-xs font-medium text-starlight aria-pressed:bg-[#636366] aria-pressed:text-white aria-pressed:shadow-[0_1px_3px_rgba(0,0,0,0.35)] lg:h-7"
                       >
                         3D
                       </button>
@@ -2548,7 +2547,7 @@ export default function App() {
                         type="button"
                         onClick={() => setSolarCameraMode('topdown')}
                         aria-pressed={solarCameraMode === 'topdown'}
-                        className="h-11 min-w-11 rounded-lg px-2 text-xs text-starlight-muted aria-pressed:bg-sky-500/20 aria-pressed:text-sky-200 lg:h-8"
+                        className="h-11 min-w-11 rounded-[7px] px-2 text-xs font-medium text-starlight aria-pressed:bg-[#636366] aria-pressed:text-white aria-pressed:shadow-[0_1px_3px_rgba(0,0,0,0.35)] lg:h-7"
                       >
                         {lang === 'zh' ? '俯视' : 'Top'}
                       </button>
@@ -2569,7 +2568,7 @@ export default function App() {
                           setSolarAdvancedOpen(false);
                         }
                       }}
-                      className="flex h-11 items-center gap-1.5 rounded-lg bg-[#131A2B] px-2.5 text-xs font-medium text-starlight-muted hover:text-starlight aria-expanded:text-sky-200 lg:h-8"
+                      className="flex h-11 items-center gap-1.5 rounded-lg bg-[#2C2C2E] px-2.5 text-xs font-medium text-starlight-muted hover:text-starlight aria-expanded:text-[#409CFF] lg:h-8"
                     >
                       <SlidersHorizontal className="h-3.5 w-3.5" />
                       {lang === 'zh' ? '高级' : 'Advanced'}
@@ -2584,7 +2583,7 @@ export default function App() {
                   aria-label={solarDockCollapsed
                     ? lang === 'zh' ? '展开控制' : 'Show controls'
                     : lang === 'zh' ? '隐藏控制' : 'Hide controls'}
-                  className="flex h-11 min-w-11 items-center justify-center gap-1.5 rounded-lg bg-[#131A2B] px-2.5 text-xs text-starlight-muted hover:text-starlight lg:h-8"
+                  className="flex h-11 min-w-11 items-center justify-center gap-1.5 rounded-lg bg-[#2C2C2E] px-2.5 text-xs text-starlight-muted hover:text-starlight lg:h-8"
                 >
                   {solarDockCollapsed ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
                   {solarDockCollapsed && <span>{lang === 'zh' ? '展开控制' : 'Show controls'}</span>}
@@ -2595,7 +2594,7 @@ export default function App() {
                 id="solar-advanced-controls"
                 hidden={!solarAdvancedOpen || solarDockCollapsed}
                 aria-label={lang === 'zh' ? '太阳系高级控制' : 'Advanced solar system controls'}
-                className="pointer-events-auto min-h-0 w-full max-w-xl overflow-y-auto overscroll-contain rounded-xl border border-white/[0.12] bg-[#090E1B] p-2 shadow-xl lg:max-h-[min(46dvh,320px)]"
+                className="pointer-events-auto min-h-0 w-full max-w-xl overflow-y-auto overscroll-contain rounded-xl border border-white/[0.1] bg-[#1C1C1E] p-2 shadow-xl lg:max-h-[min(46dvh,320px)]"
                 onKeyDown={(event) => {
                   if (event.key === 'Escape') {
                     event.preventDefault();
@@ -2606,14 +2605,14 @@ export default function App() {
               >
                 <div className="flex flex-wrap items-center gap-2">
                   {/* Scale Mode Toggle */}
-                  <div className="flex max-w-full flex-wrap items-center rounded-xl bg-[#0F1629] p-0.5 ring-1 ring-white/[0.06]">
+                  <div className="flex max-w-full flex-wrap items-center rounded-xl bg-[#2C2C2E] p-0.5 ring-1 ring-white/[0.06]">
                     <button
                       type="button"
                       onClick={() => setSolarScaleMode('visual')}
                       aria-pressed={solarScaleMode === 'visual'}
                       className={`min-h-11 rounded-lg px-2.5 text-xs lg:min-h-8 lg:text-[11px] font-medium transition-colors whitespace-nowrap ${
                         solarScaleMode === 'visual'
-                          ? 'bg-amber-500/20 text-amber-300'
+                          ? 'bg-[#FF9F0A]/20 text-[#FF9F0A]'
                           : 'text-starlight-dim hover:text-starlight'
                       }`}
                     >
@@ -2625,7 +2624,7 @@ export default function App() {
                       aria-pressed={solarScaleMode === 'physical'}
                       className={`min-h-11 rounded-lg px-2.5 text-xs lg:min-h-8 lg:text-[11px] font-medium transition-colors whitespace-nowrap ${
                         solarScaleMode === 'physical'
-                          ? 'bg-emerald-500/20 text-emerald-300'
+                          ? 'bg-[#30D158]/20 text-[#30D158]'
                           : 'text-starlight-dim hover:text-starlight'
                       }`}
                     >
@@ -2634,7 +2633,7 @@ export default function App() {
                   </div>
 
                   {/* Display Mode Switcher */}
-                  <div className="flex max-w-full flex-wrap items-center rounded-xl bg-[#0F1629] p-0.5 ring-1 ring-white/[0.06]">
+                  <div className="flex max-w-full flex-wrap items-center rounded-xl bg-[#2C2C2E] p-0.5 ring-1 ring-white/[0.06]">
                     {(['scientific', 'cinematic', 'surface', 'enhanced'] as RenderDisplayMode[]).map(
                       (mode) => {
                         const profile = DISPLAY_MODE_PROFILES[mode];
@@ -2648,12 +2647,12 @@ export default function App() {
                             className={`min-h-11 rounded-lg px-2 text-xs lg:min-h-8 lg:text-[11px] font-medium transition-colors whitespace-nowrap ${
                               active
                                 ? mode === 'scientific'
-                                  ? 'bg-emerald-500/20 text-emerald-300'
+                                  ? 'bg-[#30D158]/20 text-[#30D158]'
                                   : mode === 'cinematic'
-                                  ? 'bg-[#9A8CFF]/20 text-[#9A8CFF]'
+                                  ? 'bg-[#5E5CE6]/20 text-[#7D7AFF]'
                                   : mode === 'surface'
-                                  ? 'bg-[#60C5FF]/20 text-[#60C5FF]'
-                                  : 'bg-[#F4BD79]/20 text-[#F4BD79]'
+                                  ? 'bg-[#0A84FF]/20 text-[#409CFF]'
+                                  : 'bg-[#FF9F0A]/20 text-[#FF9F0A]'
                                 : 'text-starlight-dim hover:text-starlight'
                             }`}
                             title={lang === 'zh' ? profile.descZh : profile.descEn}
@@ -2665,7 +2664,7 @@ export default function App() {
                     )}
                   </div>
                   {/* Reference Frame Toggle */}
-                  <div className="flex max-w-full flex-wrap items-center rounded-xl bg-[#0F1629] p-0.5 ring-1 ring-white/[0.06]">
+                  <div className="flex max-w-full flex-wrap items-center rounded-xl bg-[#2C2C2E] p-0.5 ring-1 ring-white/[0.06]">
                     {(
                       [
                         { id: 'heliocentric', en: 'Heliocentric', zh: '日心' },
@@ -2680,7 +2679,7 @@ export default function App() {
                         aria-pressed={solarFrameMode === f.id}
                         className={`min-h-11 rounded-lg px-2.5 text-xs lg:min-h-8 lg:text-[11px] font-medium transition-colors whitespace-nowrap ${
                           solarFrameMode === f.id
-                            ? 'bg-sky-500/20 text-sky-300'
+                            ? 'bg-[#0A84FF]/20 text-[#409CFF]'
                             : 'text-starlight-dim hover:text-starlight'
                         }`}
                       >
@@ -2689,7 +2688,7 @@ export default function App() {
                     ))}
                   </div>
                   {/* 3D Layer Toggles */}
-                  <div className="flex max-w-full flex-wrap items-center gap-0.5 rounded-xl bg-[#0F1629] p-0.5 ring-1 ring-white/[0.06]">
+                  <div className="flex max-w-full flex-wrap items-center gap-0.5 rounded-xl bg-[#2C2C2E] p-0.5 ring-1 ring-white/[0.06]">
                     {(
                       [
                         { key: 'orbits', en: 'Orbits', zh: '轨道' },
@@ -2708,7 +2707,7 @@ export default function App() {
                         }
                         className={`min-h-11 rounded-lg px-2 text-xs lg:min-h-8 lg:text-[11px] font-medium transition-colors whitespace-nowrap ${
                           solar3DLayers[item.key]
-                            ? 'bg-sky-500/20 text-sky-300'
+                            ? 'bg-[#0A84FF]/20 text-[#409CFF]'
                             : 'text-starlight-dim hover:text-starlight'
                         }`}
                       >
@@ -2721,7 +2720,7 @@ export default function App() {
                   <button
                     type="button"
                     onClick={() => { requestSolarFocus('observatory'); setSolarAdvancedOpen(false); }}
-                    className="flex min-h-11 items-center gap-1.5 rounded-xl lg:min-h-8 bg-[#0F1629] px-2.5 py-1.5 text-[11px] font-medium text-amber-300 ring-1 ring-amber-400/25 transition-colors hover:bg-amber-500/15 whitespace-nowrap"
+                    className="flex min-h-11 items-center gap-1.5 rounded-xl lg:min-h-8 bg-[#2C2C2E] px-2.5 py-1.5 text-[11px] font-medium text-[#FF9F0A] ring-1 ring-[#FF9F0A]/25 transition-colors hover:bg-[#FF9F0A]/15 whitespace-nowrap"
                     title={lang === 'zh' ? '近距观察 L2 深空望远镜探测器' : 'Inspect L2 Deep Space Observatory Probe'}
                   >
                     <Satellite className="h-3.5 w-3.5" />
@@ -2734,8 +2733,8 @@ export default function App() {
                     onClick={() => { setRenderQualityOpen(true); setSolarAdvancedOpen(false); }}
                     className={`flex min-h-11 items-center gap-1.5 rounded-xl lg:min-h-8 px-2.5 py-1.5 text-[11px] font-medium ring-1 transition-colors whitespace-nowrap ${
                       renderQualityOpen
-                        ? 'bg-[#60C5FF]/20 text-[#60C5FF] ring-[#60C5FF]/40'
-                        : 'bg-[#0F1629] text-starlight-muted ring-white/[0.06] hover:text-starlight'
+                        ? 'bg-[#0A84FF]/20 text-[#409CFF] ring-[#0A84FF]/40'
+                        : 'bg-[#2C2C2E] text-starlight-muted ring-white/[0.06] hover:text-starlight'
                     }`}
                     title={
                       lang === 'zh'
@@ -2753,8 +2752,8 @@ export default function App() {
                     onClick={() => { setSolarDiagnosticsOpen((v) => !v); setSolarAdvancedOpen(false); }}
                     className={`flex min-h-11 items-center gap-1.5 rounded-xl lg:min-h-8 px-2.5 py-1.5 text-[11px] font-medium ring-1 transition-colors whitespace-nowrap ${
                       solarDiagnosticsOpen
-                        ? 'bg-emerald-500/20 text-emerald-300 ring-emerald-400/35'
-                        : 'bg-[#0F1629] text-starlight-muted ring-white/[0.06] hover:text-starlight'
+                        ? 'bg-[#30D158]/20 text-[#30D158] ring-[#30D158]/35'
+                        : 'bg-[#2C2C2E] text-starlight-muted ring-white/[0.06] hover:text-starlight'
                     }`}
                     title={
                       lang === 'zh'
@@ -2772,8 +2771,8 @@ export default function App() {
                     onClick={() => setSolarAutopilot((a) => !a)}
                     className={`flex min-h-11 items-center gap-1.5 rounded-xl lg:min-h-8 px-2.5 py-1.5 text-[11px] font-medium ring-1 transition-colors whitespace-nowrap ${
                       solarAutopilot
-                        ? 'bg-[#9A8CFF]/20 text-[#9A8CFF] ring-[#9A8CFF]/40'
-                        : 'bg-[#0F1629] text-starlight-muted ring-white/[0.06] hover:text-starlight'
+                        ? 'bg-[#5E5CE6]/20 text-[#7D7AFF] ring-[#5E5CE6]/40'
+                        : 'bg-[#2C2C2E] text-starlight-muted ring-white/[0.06] hover:text-starlight'
                     }`}
                     title={lang === 'zh' ? '切换电影级自动环绕巡航' : 'Toggle Cinematic Autopilot Orbit'}
                   >
@@ -2796,7 +2795,7 @@ export default function App() {
                         return prev.length >= 4 ? [...prev.slice(1), item] : [...prev, item];
                       });
                     }}
-                    className="flex h-11 w-11 items-center lg:h-8 lg:w-8 justify-center rounded-xl bg-[#0F1629] text-starlight-muted ring-1 ring-white/[0.06] transition-colors hover:text-[#F4BD79]"
+                    className="flex h-11 w-11 items-center lg:h-8 lg:w-8 justify-center rounded-xl bg-[#2C2C2E] text-starlight-muted ring-1 ring-white/[0.06] transition-colors hover:text-[#FF9F0A]"
                     title={lang === 'zh' ? '保存当前 3D 机位书签' : 'Save 3D Camera Bookmark'}
                     aria-label="Save 3D camera bookmark"
                   >
@@ -2807,7 +2806,7 @@ export default function App() {
                       key={b.id}
                       type="button"
                       onClick={() => solar3DRef.current?.applyCameraBookmark(b.bookmark)}
-                      className="min-h-11 rounded-lg bg-[#0F1629] px-2 font-mono lg:min-h-8 text-[10px] font-medium text-[#F4BD79] ring-1 ring-[#F4BD79]/30 hover:bg-[#F4BD79]/15"
+                      className="min-h-11 rounded-lg bg-[#2C2C2E] px-2 font-mono lg:min-h-8 text-[10px] font-medium text-[#FF9F0A] ring-1 ring-[#FF9F0A]/30 hover:bg-[#FF9F0A]/15"
                       title={lang === 'zh' ? '恢复已保存机位' : 'Restore saved camera bookmark'}
                     >
                       {b.label}
@@ -2817,7 +2816,7 @@ export default function App() {
                   <button
                     type="button"
                     onClick={() => solar3DRef.current?.zoomToFit()}
-                    className="flex h-11 w-11 items-center lg:h-8 lg:w-8 justify-center rounded-xl bg-[#0F1629] text-starlight-muted ring-1 ring-white/[0.06] transition-colors hover:text-[#60C5FF]"
+                    className="flex h-11 w-11 items-center lg:h-8 lg:w-8 justify-center rounded-xl bg-[#2C2C2E] text-starlight-muted ring-1 ring-white/[0.06] transition-colors hover:text-[#409CFF]"
                     title={lang === 'zh' ? '自动缩放至聚焦天体' : 'Zoom to Fit Focused Body'}
                     aria-label="Zoom to fit focused body"
                   >
@@ -2827,7 +2826,7 @@ export default function App() {
                   <button
                     type="button"
                     onClick={() => solar3DRef.current?.resetView()}
-                    className="flex h-11 w-11 items-center lg:h-8 lg:w-8 justify-center rounded-xl bg-[#0F1629] text-starlight-muted ring-1 ring-white/[0.06] transition-colors hover:text-starlight"
+                    className="flex h-11 w-11 items-center lg:h-8 lg:w-8 justify-center rounded-xl bg-[#2C2C2E] text-starlight-muted ring-1 ring-white/[0.06] transition-colors hover:text-starlight"
                     title={lang === 'zh' ? '重置 3D 视角 (R)' : 'Reset 3D camera (R)'}
                     aria-label="Reset 3D camera"
                   >
@@ -2882,7 +2881,7 @@ export default function App() {
         {/* Right Contextual Inspector Rail (Desktop) */}
         {!fullscreenMode && desktopInspectorOpen && (
           <aside id="desktop-inspector" aria-label={lang === 'zh' ? '观测数据' : 'Observation data'}
-            className="hidden w-[356px] shrink-0 border-l border-white/[0.08] bg-[#0B0F1A] lg:flex lg:flex-col">
+            className="hidden w-[356px] shrink-0 border-l border-white/[0.08] bg-[#1C1C1E] lg:flex lg:flex-col">
             <InspectorPanel
               mode={viewMode}
               lang={lang}
@@ -2922,7 +2921,7 @@ export default function App() {
       {mobileInspectorOpen && (
         <div
           ref={mobileInspectorRef}
-          className="fixed inset-0 z-40 flex justify-end bg-[#04060B]/75 backdrop-blur-sm lg:hidden"
+          className="fixed inset-0 z-40 flex justify-end bg-[#000000]/75 backdrop-blur-sm lg:hidden"
           onClick={(e) => {
             if (e.target === e.currentTarget) setMobileInspectorOpen(false);
           }}
@@ -2931,7 +2930,7 @@ export default function App() {
             role="dialog"
             aria-modal="true"
             aria-labelledby="mobile-inspector-title"
-            className="flex h-full w-full max-w-sm flex-col border-l border-white/[0.1] bg-[#0B0F1A]"
+            className="flex h-full w-full max-w-sm flex-col border-l border-white/[0.1] bg-[#1C1C1E]"
           >
             <div className="flex items-center justify-between border-b border-white/[0.08] px-5 py-3.5">
               <span id="mobile-inspector-title" className="font-display text-sm font-semibold text-starlight">

@@ -402,7 +402,7 @@ export function buildDeepSpaceObservatoryProbe(): DisposableAssembly {
     metalness: 0.88,
     roughness: 0.34,
   });
-  const beaconMat = new THREE.MeshBasicMaterial({ color: '#38BDF8' });
+  const beaconMat = new THREE.MeshBasicMaterial({ color: '#0A84FF' });
   mats.push(
     goldMirrorMat,
     carbonStrutMat,
@@ -680,7 +680,7 @@ export function buildSelectionRing3D(): DisposableAssembly {
   }
   const ringGeo = new THREE.BufferGeometry().setFromPoints(ringPts);
   const ringMat = new THREE.LineBasicMaterial({
-    color: '#38BDF8',
+    color: '#0A84FF',
     transparent: true,
     opacity: 0.85,
     depthWrite: false,

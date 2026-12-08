@@ -651,7 +651,7 @@ export const PrecisionWorldMap = forwardRef<PrecisionWorldMapHandle, PrecisionWo
           const maxLon = Math.ceil(bounds.getEast() / step) * step;
 
           ctx.save();
-          ctx.font = '10px "IBM Plex Mono", ui-monospace, monospace';
+          ctx.font = '10px -apple-system, BlinkMacSystemFont, "SF Pro Text", Inter, "Segoe UI", "PingFang SC", sans-serif';
 
           // Meridians (Longitude)
           for (let lon = minLon; lon <= maxLon + step * 0.5; lon += step) {
@@ -722,7 +722,7 @@ export const PrecisionWorldMap = forwardRef<PrecisionWorldMapHandle, PrecisionWo
         if (ov.subsolarSublunar) {
           const subMoon = sublunarExactLatLon(obsDate);
           ctx.save();
-          ctx.font = '600 10px "IBM Plex Mono", ui-monospace, monospace';
+          ctx.font = '600 10px -apple-system, BlinkMacSystemFont, "SF Pro Text", Inter, "Segoe UI", "PingFang SC", sans-serif';
 
           for (const wrapShift of [-360, 0, 360]) {
             // Subsolar point
@@ -908,7 +908,7 @@ export const PrecisionWorldMap = forwardRef<PrecisionWorldMapHandle, PrecisionWo
     }, [overlays, observationDate, lang]);
 
     return (
-      <div className="relative h-full w-full overflow-hidden bg-[#050811]">
+      <div className="relative h-full w-full overflow-hidden bg-[#1C1C1E]">
         {/* Genuine Tile-Based Interactive Leaflet Geospatial Viewport */}
         <div
           ref={containerRef}

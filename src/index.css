@@ -1,25 +1,30 @@
 @import "tailwindcss";
 
 @theme {
-  --font-display: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
-  --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", sans-serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  /* System type: San Francisco on Apple devices, Inter elsewhere. */
+  --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", Inter, "Segoe UI", "PingFang SC", "Hiragino Sans GB", sans-serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", Inter, "Segoe UI", "PingFang SC", "Hiragino Sans GB", sans-serif;
+  /* Figures use the same face with fixed-width digits rather than a code font. */
+  --font-mono: -apple-system, BlinkMacSystemFont, "SF Pro Text", Inter, "Segoe UI", "PingFang SC", sans-serif;
 
-  --color-obsidian: #05070D;
-  --color-obsidian-surface: #0D1422;
-  --color-obsidian-elevated: #131C2E;
-  --color-obsidian-hover: #1B2740;
-  --color-hairline: rgba(148, 163, 184, 0.14);
-  --color-hairline-strong: rgba(148, 163, 184, 0.26);
+  /* Dark-mode system backgrounds */
+  --color-obsidian: #000000;
+  --color-obsidian-surface: #1C1C1E;
+  --color-obsidian-elevated: #2C2C2E;
+  --color-obsidian-hover: #3A3A3C;
+  --color-hairline: rgba(84, 84, 88, 0.42);
+  --color-hairline-strong: rgba(84, 84, 88, 0.72);
 
-  --color-starlight: #EDF3FA;
-  --color-starlight-muted: #9AA8BD;
-  --color-starlight-dim: #66758C;
+  /* Labels */
+  --color-starlight: #F5F5F7;
+  --color-starlight-muted: #98989D;
+  --color-starlight-dim: #6E6E73;
 
-  --color-celestial: #60C5FF;
-  --color-solar: #F4BD79;
-  --color-astral: #9A8CFF;
-  --color-horizon-ok: #34D399;
+  /* Tints */
+  --color-celestial: #0A84FF;
+  --color-solar: #FF9F0A;
+  --color-astral: #7D7AFF;
+  --color-horizon-ok: #30D158;
 }
 
 @layer base {
@@ -33,6 +38,7 @@
     background-color: var(--color-obsidian);
     color: var(--color-starlight);
     font-family: var(--font-sans);
+    letter-spacing: -0.008em;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     overscroll-behavior: none;
@@ -47,8 +53,20 @@
   }
 }
 
-.tabular-nums {
+.tabular-nums,
+.font-mono {
   font-variant-numeric: tabular-nums;
+}
+
+h1, h2, h3, .font-display {
+  letter-spacing: -0.022em;
+}
+
+/* Frosted material for panels that float over the sky. */
+@utility glass {
+  background-color: rgb(30 30 32 / 0.72);
+  -webkit-backdrop-filter: blur(28px) saturate(180%);
+  backdrop-filter: blur(28px) saturate(180%);
 }
 
 /* Subtle calibrated dark scrollbars */
@@ -60,11 +78,11 @@
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(148, 163, 184, 0.2);
+  background: rgba(120, 120, 128, 0.36);
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(148, 163, 184, 0.36);
+  background: rgba(120, 120, 128, 0.6);
 }
 
 /* Range slider precision styling */
@@ -75,24 +93,37 @@ input[type="range"].obs-slider {
   cursor: pointer;
 }
 input[type="range"].obs-slider::-webkit-slider-runnable-track {
-  height: 3px;
+  height: 4px;
   border-radius: 9999px;
-  background: rgba(148, 163, 184, 0.22);
+  background: rgba(120, 120, 128, 0.36);
 }
 input[type="range"].obs-slider::-webkit-slider-thumb {
   -webkit-appearance: none;
   appearance: none;
-  width: 13px;
-  height: 13px;
+  width: 22px;
+  height: 22px;
   border-radius: 9999px;
-  background: #38BDF8;
-  border: 2px solid #07090F;
-  margin-top: -5px;
-  box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.45);
-  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1);
+  background: #FFFFFF;
+  border: 0;
+  margin-top: -9px;
+  box-shadow: 0 0.5px 4px rgba(0, 0, 0, 0.12), 0 6px 13px rgba(0, 0, 0, 0.12), 0 0 0 0.5px rgba(0, 0, 0, 0.04);
+  transition: transform 150ms ease-out;
 }
-input[type="range"].obs-slider::-webkit-slider-thumb:hover {
-  transform: scale(1.18);
+input[type="range"].obs-slider:active::-webkit-slider-thumb {
+  transform: scale(1.08);
+}
+input[type="range"].obs-slider::-moz-range-track {
+  height: 4px;
+  border-radius: 9999px;
+  background: rgba(120, 120, 128, 0.36);
+}
+input[type="range"].obs-slider::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  border: 0;
+  border-radius: 9999px;
+  background: #FFFFFF;
+  box-shadow: 0 0.5px 4px rgba(0, 0, 0, 0.12), 0 6px 13px rgba(0, 0, 0, 0.12);
 }
 
 @media (orientation: landscape) and (max-height: 600px) and (width < 64rem) {

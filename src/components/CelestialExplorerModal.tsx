@@ -174,7 +174,7 @@ export function CelestialExplorerModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-end justify-center bg-[#04060B]/85 sm:items-center sm:p-6"
+      className="fixed inset-0 z-50 flex items-end justify-center bg-black/55 backdrop-blur-md sm:items-center sm:p-6"
       role="dialog"
       aria-modal="true"
       aria-label={lang === 'zh' ? '天体百科与物理对比图集' : 'Celestial Atlas & Comparison'}
@@ -182,7 +182,7 @@ export function CelestialExplorerModal({
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="flex max-h-[90dvh] w-full max-w-5xl flex-col overflow-hidden rounded-t-2xl border border-white/[0.1] bg-[#0D1422] text-starlight shadow-2xl sm:rounded-2xl">
+      <div className="flex max-h-[90dvh] w-full max-w-5xl flex-col overflow-hidden rounded-t-[22px] border border-white/[0.1] bg-[#1C1C1E] text-starlight shadow-2xl sm:rounded-[22px]">
         {/* Header */}
         <div className="flex items-center justify-between border-b border-white/[0.08] px-6 py-4">
           <div>
@@ -200,10 +200,10 @@ export function CelestialExplorerModal({
               <button
                 type="button"
                 onClick={() => setCompareOpen((v) => !v)}
-                className={`flex h-9 items-center gap-1.5 rounded-lg border px-3 text-xs font-medium transition-colors ${
+                className={`flex h-9 items-center gap-1.5 rounded-lg px-3 text-xs font-medium transition-colors ${
                   compareOpen
-                    ? 'border-[#60C5FF]/50 bg-[#60C5FF]/15 text-[#60C5FF]'
-                    : 'border-white/[0.12] bg-[#070B14] text-starlight hover:border-[#60C5FF]/40'
+                    ? 'bg-[#0A84FF]/15 text-[#409CFF]'
+                    : 'bg-[#2C2C2E] text-starlight hover:bg-[#3A3A3C]'
                 }`}
               >
                 <GitCompareArrows className="h-3.5 w-3.5" />
@@ -240,7 +240,7 @@ export function CelestialExplorerModal({
                     ? '搜索天体或星座，如土星、蛇夫座…'
                     : 'Search objects or constellations, such as Saturn or Ophiuchus…'
                 }
-                className="h-10 w-full rounded-lg border border-white/[0.1] bg-[#05070D] pl-10 pr-4 text-sm text-starlight placeholder:text-starlight-dim focus:border-[#60C5FF]/60 focus:outline-none"
+                className="h-10 w-full rounded-[10px] bg-[#767680]/[0.24] pl-10 pr-4 text-sm text-starlight placeholder:text-starlight-muted focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0A84FF]/60"
               />
             </div>
 
@@ -248,10 +248,10 @@ export function CelestialExplorerModal({
               type="button"
               aria-pressed={onlyVisible}
               onClick={() => setOnlyVisible((v) => !v)}
-              className={`flex h-10 items-center justify-center gap-2 rounded-lg border px-3.5 text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${
+              className={`flex h-10 items-center justify-center gap-2 rounded-lg px-3.5 text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${
                 onlyVisible
-                  ? 'border-emerald-400/40 bg-emerald-500/15 text-emerald-300'
-                  : 'border-white/[0.1] bg-[#070B14] text-starlight-muted hover:text-starlight'
+                  ? 'bg-[#30D158]/15 text-[#30D158]'
+                  : 'bg-[#2C2C2E] text-starlight-muted hover:text-starlight'
               }`}
             >
               <Eye className="h-3.5 w-3.5" />
@@ -268,7 +268,7 @@ export function CelestialExplorerModal({
                 onClick={() => setCategory(cat.id)}
                 className={`flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${
                   category === cat.id
-                    ? 'bg-[#60C5FF]/15 text-[#60C5FF] ring-1 ring-[#60C5FF]/35'
+                    ? 'bg-[#636366] text-white shadow-[0_1px_3px_rgba(0,0,0,0.35)]'
                     : 'text-starlight-muted hover:bg-white/[0.05] hover:text-starlight'
                 }`}
               >
@@ -281,7 +281,7 @@ export function CelestialExplorerModal({
 
         {/* Side-by-Side Physical Comparison Workspace */}
         {compareOpen && comparedItems.length >= 2 && (
-          <div className="border-b border-white/[0.08] bg-[#080D18] px-6 py-4">
+          <div className="border-b border-white/[0.08] bg-[#2C2C2E] px-6 py-4">
             <div className="mb-3 flex items-center justify-between">
               <div>
                 <h3 className="font-display text-sm font-semibold text-starlight">
@@ -316,7 +316,7 @@ export function CelestialExplorerModal({
                 return (
                   <div
                     key={obj.id}
-                    className="rounded-xl border border-white/[0.08] bg-[#0D1422] p-3.5"
+                    className="rounded-xl bg-[#2C2C2E] p-3.5"
                   >
                     <div className="flex items-center justify-between gap-2">
                       <div className="flex min-w-0 items-center gap-2.5">
@@ -352,7 +352,7 @@ export function CelestialExplorerModal({
                       </div>
                       <div className="mt-1 h-1.5 w-full overflow-hidden rounded-full bg-white/[0.06]">
                         <div
-                          className="h-full rounded-full bg-gradient-to-r from-[#60C5FF] to-[#9A8CFF]"
+                          className="h-full rounded-full bg-gradient-to-r from-[#0A84FF] to-[#5E5CE6]"
                           style={{ width: `${logPct}%` }}
                         />
                       </div>
@@ -408,10 +408,10 @@ export function CelestialExplorerModal({
                 return (
                   <div
                     key={obj.id}
-                    className={`group flex items-start gap-3 rounded-xl border p-3.5 transition-colors ${
+                    className={`group flex items-start gap-3 rounded-xl p-3.5 transition-colors ${
                       active
-                        ? 'border-[#60C5FF]/50 bg-[#60C5FF]/[0.08]'
-                        : 'border-white/[0.07] bg-[#090F1B] hover:border-white/[0.16] hover:bg-[#10182A]'
+                        ? 'bg-[#0A84FF]/20'
+                        : 'bg-[#2C2C2E] hover:bg-[#3A3A3C]'
                     }`}
                   >
                     <button
@@ -444,7 +444,7 @@ export function CelestialExplorerModal({
                         <div className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-0.5 font-mono text-[11px] tabular-nums">
                           <span
                             className={
-                              snap.visibleAboveHorizon ? 'text-emerald-400' : 'text-starlight-dim'
+                              snap.visibleAboveHorizon ? 'text-[#30D158]' : 'text-starlight-dim'
                             }
                           >
                             {snap.visibleAboveHorizon ? (
@@ -478,10 +478,10 @@ export function CelestialExplorerModal({
                         type="button"
                         onClick={() => toggleFavourite(obj.id)}
                         title={lang === 'zh' ? '收藏天体' : 'Save to favourites'}
-                        className={`flex h-7 w-7 items-center justify-center rounded-md border transition-colors ${
+                        className={`flex h-7 w-7 items-center justify-center rounded-full transition-colors ${
                           isFav
-                            ? 'border-[#F4BD79]/40 bg-[#F4BD79]/15 text-[#F4BD79]'
-                            : 'border-white/[0.08] bg-[#070B14] text-starlight-dim hover:text-starlight'
+                            ? 'bg-[#FF9F0A]/15 text-[#FF9F0A]'
+                            : 'bg-[#3A3A3C] text-starlight-muted hover:text-starlight'
                         }`}
                       >
                         <Star className={`h-3.5 w-3.5 ${isFav ? 'fill-current' : ''}`} />
@@ -491,10 +491,10 @@ export function CelestialExplorerModal({
                         type="button"
                         onClick={() => toggleCompare(obj.id)}
                         title={lang === 'zh' ? '加入物理对比（最多3个）' : 'Add to comparison (up to 3)'}
-                        className={`flex h-7 w-7 items-center justify-center rounded-md border transition-colors ${
+                        className={`flex h-7 w-7 items-center justify-center rounded-full transition-colors ${
                           isCompared
-                            ? 'border-[#9A8CFF]/50 bg-[#9A8CFF]/15 text-[#9A8CFF]'
-                            : 'border-white/[0.08] bg-[#070B14] text-starlight-dim hover:text-starlight'
+                            ? 'bg-[#5E5CE6]/15 text-[#7D7AFF]'
+                            : 'bg-[#3A3A3C] text-starlight-muted hover:text-starlight'
                         }`}
                       >
                         <GitCompareArrows className="h-3.5 w-3.5" />
@@ -508,7 +508,7 @@ export function CelestialExplorerModal({
                             onClose();
                           }}
                           title={lang === 'zh' ? '在宇宙尺度中查看' : 'View in Cosmic Scale'}
-                          className="flex h-7 w-7 items-center justify-center rounded-md border border-white/[0.08] bg-[#070B14] text-[#F4BD79] transition-colors hover:border-[#F4BD79]/40 hover:bg-[#F4BD79]/10"
+                          className="flex h-7 w-7 items-center justify-center rounded-full bg-[#3A3A3C] text-[#FF9F0A] transition-colors hover:bg-[#FF9F0A]/20"
                         >
                           <Orbit className="h-3.5 w-3.5" />
                         </button>
@@ -523,7 +523,7 @@ export function CelestialExplorerModal({
 
         {/* Sticky comparison selection bar when 1+ objects queued */}
         {compareIds.length > 0 && !compareOpen && (
-          <div className="flex items-center justify-between border-t border-white/[0.08] bg-[#080D18] px-6 py-2.5 text-xs">
+          <div className="flex items-center justify-between border-t border-white/[0.08] bg-[#2C2C2E] px-6 py-2.5 text-xs">
             <span className="font-mono text-starlight-muted">
               {lang === 'zh'
                 ? `已选择 ${compareIds.length}/3 个天体进行对比`
@@ -541,7 +541,7 @@ export function CelestialExplorerModal({
                 type="button"
                 disabled={compareIds.length < 2}
                 onClick={() => setCompareOpen(true)}
-                className="rounded-lg bg-[#60C5FF] px-3 py-1.5 font-medium text-[#05070D] transition-opacity disabled:opacity-40"
+                className="rounded-lg bg-[#0A84FF] px-3 py-1.5 font-medium text-white transition-opacity disabled:opacity-40"
               >
                 {lang === 'zh' ? '打开物理对比' : 'Compare Selected'}
               </button>
