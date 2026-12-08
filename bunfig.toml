@@ -1,0 +1,3 @@
+[install]
+# Limit concurrent registry connections to avoid NAT/socket exhaustion on cold container boot
+networkConcurrency = 12

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <radialGradient id="background" cx="34" cy="30" r="40" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#24213F"/>
+      <stop offset="1" stop-color="#080A18"/>
+    </radialGradient>
+    <linearGradient id="aurora" x1="18" y1="46" x2="54" y2="8" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#7256FA"/>
+      <stop offset=".48" stop-color="#8494FF"/>
+      <stop offset="1" stop-color="#59FFEC"/>
+    </linearGradient>
+    <linearGradient id="ember" x1="10" y1="42" x2="46" y2="54" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F84D88"/>
+      <stop offset=".5" stop-color="#FF784A"/>
+      <stop offset="1" stop-color="#FFD481"/>
+    </linearGradient>
+    <mask id="aurora-cut" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64">
+      <circle cx="35.5" cy="27.5" r="21.5" fill="#fff"/>
+      <circle cx="28.5" cy="33" r="19.5" fill="#000"/>
+    </mask>
+    <mask id="ember-cut" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64">
+      <circle cx="28" cy="36.5" r="21.5" fill="#fff"/>
+      <circle cx="35" cy="29.5" r="19" fill="#000"/>
+    </mask>
+  </defs>
+  <rect width="64" height="64" rx="15" fill="url(#background)"/>
+  <circle cx="35.5" cy="27.5" r="21.5" fill="url(#aurora)" mask="url(#aurora-cut)"/>
+  <circle cx="28" cy="36.5" r="21.5" fill="url(#ember)" mask="url(#ember-cut)"/>
+  <path d="M24 41Q34.7 34 40 24" stroke="#C6D6FF" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+  <circle cx="40" cy="24" r="2.7" fill="#E4FCFF"/>
+</svg>
