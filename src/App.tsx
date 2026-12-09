@@ -166,6 +166,9 @@ function DeferredWorkspace({ open, lang, children }: { open: boolean; lang: Lang
   );
 }
 
+/** Developer-only panels (scene diagnostics) appear when the URL carries ?debug=1. */
+const DEBUG_MODE = typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('debug') === '1';
+
 const START_ALTITUDE_KM = 0.24;
 const GLOBE_ARROW_DRAG_DEGREES: Partial<Record<string, [number, number]>> = {
   ArrowLeft: [-10, 0],
@@ -2719,17 +2722,17 @@ export default function App() {
                     title={lang === 'zh' ? '近距观察 L2 深空望远镜探测器' : 'Inspect L2 Deep Space Observatory Probe'}
                   >
                     <Satellite className="h-3.5 w-3.5" />
-                    <span>{lang === 'zh' ? 'L2 探测器' : 'L2 Probe'}</span>
+                    <span>{lang === 'zh' ? '韦布望远镜' : 'JWST'}</span>
                   </button>
 
                   {/* Photorealistic Rendering Quality Panel Toggle */}
                   <button
                     type="button"
                     onClick={() => { setRenderQualityOpen(true); setSolarAdvancedOpen(false); }}
-                    className={`flex min-h-11 items-center gap-1.5 rounded-xl lg:min-h-8 px-2.5 py-1.5 text-[11px] font-medium ring-1 transition-colors whitespace-nowrap ${
+                    className={`flex min-h-11 items-center gap-1.5 rounded-[9px] lg:min-h-8 px-2.5 py-1.5 text-[11px] font-medium transition-colors whitespace-nowrap ${
                       renderQualityOpen
-                        ? 'bg-[#0A84FF]/20 text-[#409CFF] ring-[#0A84FF]/40'
-                        : 'bg-[#2C2C2E] text-starlight-muted ring-white/[0.06] hover:text-starlight'
+                        ? 'bg-[#0A84FF]/20 text-[#409CFF]'
+                        : 'bg-[#2C2C2E] text-starlight hover:bg-[#3A3A3C]'
                     }`}
                     title={
                       lang === 'zh'
@@ -2738,36 +2741,38 @@ export default function App() {
                     }
                   >
                     <SlidersHorizontal className="h-3.5 w-3.5" />
-                    <span>{lang === 'zh' ? '画质' : 'Render'}</span>
+                    <span>{lang === 'zh' ? '显示' : 'Display'}</span>
                   </button>
 
-                  {/* Optional Astronomical Diagnostics Mode */}
-                  <button
-                    type="button"
-                    onClick={() => { setSolarDiagnosticsOpen((v) => !v); setSolarAdvancedOpen(false); }}
-                    className={`flex min-h-11 items-center gap-1.5 rounded-xl lg:min-h-8 px-2.5 py-1.5 text-[11px] font-medium ring-1 transition-colors whitespace-nowrap ${
-                      solarDiagnosticsOpen
-                        ? 'bg-[#30D158]/20 text-[#30D158] ring-[#30D158]/35'
-                        : 'bg-[#2C2C2E] text-starlight-muted ring-white/[0.06] hover:text-starlight'
-                    }`}
-                    title={
-                      lang === 'zh'
-                        ? '切换场景完整性与星历坐标诊断面板'
-                        : 'Toggle Astronomical Scene & Ephemeris Diagnostics'
-                    }
-                  >
-                    <ShieldCheck className="h-3.5 w-3.5" />
-                    <span>{lang === 'zh' ? '诊断' : 'Diagnostics'}</span>
-                  </button>
+                  {/* Scene diagnostics: a developer check, shown only with ?debug=1 */}
+                  {DEBUG_MODE && (
+                    <button
+                      type="button"
+                      onClick={() => { setSolarDiagnosticsOpen((v) => !v); setSolarAdvancedOpen(false); }}
+                      className={`flex min-h-11 items-center gap-1.5 rounded-[9px] lg:min-h-8 px-2.5 py-1.5 text-[11px] font-medium transition-colors whitespace-nowrap ${
+                        solarDiagnosticsOpen
+                          ? 'bg-[#0A84FF]/20 text-[#409CFF]'
+                          : 'bg-[#2C2C2E] text-starlight hover:bg-[#3A3A3C]'
+                      }`}
+                      title={
+                        lang === 'zh'
+                          ? '切换场景完整性与星历坐标诊断面板'
+                          : 'Toggle Astronomical Scene & Ephemeris Diagnostics'
+                      }
+                    >
+                      <ShieldCheck className="h-3.5 w-3.5" />
+                      <span>{lang === 'zh' ? '诊断' : 'Diagnostics'}</span>
+                    </button>
+                  )}
 
                   {/* Cinematic Autopilot Orbit */}
                   <button
                     type="button"
                     onClick={() => setSolarAutopilot((a) => !a)}
-                    className={`flex min-h-11 items-center gap-1.5 rounded-xl lg:min-h-8 px-2.5 py-1.5 text-[11px] font-medium ring-1 transition-colors whitespace-nowrap ${
+                    className={`flex min-h-11 items-center gap-1.5 rounded-[9px] lg:min-h-8 px-2.5 py-1.5 text-[11px] font-medium transition-colors whitespace-nowrap ${
                       solarAutopilot
-                        ? 'bg-[#5E5CE6]/20 text-[#8E8CFF] ring-[#5E5CE6]/40'
-                        : 'bg-[#2C2C2E] text-starlight-muted ring-white/[0.06] hover:text-starlight'
+                        ? 'bg-[#0A84FF]/20 text-[#409CFF]'
+                        : 'bg-[#2C2C2E] text-starlight hover:bg-[#3A3A3C]'
                     }`}
                     title={lang === 'zh' ? '切换电影级自动环绕巡航' : 'Toggle Cinematic Autopilot Orbit'}
                   >
@@ -2790,7 +2795,7 @@ export default function App() {
                         return prev.length >= 4 ? [...prev.slice(1), item] : [...prev, item];
                       });
                     }}
-                    className="flex h-11 w-11 items-center lg:h-8 lg:w-8 justify-center rounded-xl bg-[#2C2C2E] text-starlight-muted ring-1 ring-white/[0.06] transition-colors hover:text-[#FF9F0A]"
+                    className="flex h-11 w-11 items-center lg:h-8 lg:w-8 justify-center rounded-[9px] bg-[#2C2C2E] text-starlight-muted transition-colors hover:text-[#FF9F0A]"
                     title={lang === 'zh' ? '保存当前 3D 机位书签' : 'Save 3D Camera Bookmark'}
                     aria-label="Save 3D camera bookmark"
                   >
@@ -2801,7 +2806,7 @@ export default function App() {
                       key={b.id}
                       type="button"
                       onClick={() => solar3DRef.current?.applyCameraBookmark(b.bookmark)}
-                      className="min-h-11 rounded-lg bg-[#2C2C2E] px-2 font-mono lg:min-h-8 text-[11px] font-medium text-[#FF9F0A] ring-1 ring-[#FF9F0A]/30 hover:bg-[#FF9F0A]/15"
+                      className="min-h-11 rounded-lg bg-[#2C2C2E] px-2 font-mono lg:min-h-8 text-[11px] font-medium text-[#FF9F0A] hover:bg-[#FF9F0A]/15"
                       title={lang === 'zh' ? '恢复已保存机位' : 'Restore saved camera bookmark'}
                     >
                       {b.label}
@@ -2811,7 +2816,7 @@ export default function App() {
                   <button
                     type="button"
                     onClick={() => solar3DRef.current?.zoomToFit()}
-                    className="flex h-11 w-11 items-center lg:h-8 lg:w-8 justify-center rounded-xl bg-[#2C2C2E] text-starlight-muted ring-1 ring-white/[0.06] transition-colors hover:text-[#409CFF]"
+                    className="flex h-11 w-11 items-center lg:h-8 lg:w-8 justify-center rounded-[9px] bg-[#2C2C2E] text-starlight-muted transition-colors hover:text-[#409CFF]"
                     title={lang === 'zh' ? '自动缩放至聚焦天体' : 'Zoom to Fit Focused Body'}
                     aria-label="Zoom to fit focused body"
                   >
@@ -2821,7 +2826,7 @@ export default function App() {
                   <button
                     type="button"
                     onClick={() => solar3DRef.current?.resetView()}
-                    className="flex h-11 w-11 items-center lg:h-8 lg:w-8 justify-center rounded-xl bg-[#2C2C2E] text-starlight-muted ring-1 ring-white/[0.06] transition-colors hover:text-starlight"
+                    className="flex h-11 w-11 items-center lg:h-8 lg:w-8 justify-center rounded-[9px] bg-[#2C2C2E] text-starlight-muted transition-colors hover:text-starlight"
                     title={lang === 'zh' ? '重置 3D 视角 (R)' : 'Reset 3D camera (R)'}
                     aria-label="Reset 3D camera"
                   >

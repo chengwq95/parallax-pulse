@@ -163,7 +163,18 @@ interface SolarSystem3DViewportProps {
 // =========================================================================
 
 const PHYSICAL_AU_TO_UNITS = 12.0; // Exact linear unit scale: 1 AU = 12.0 scene units in True 1:1 Physical Scale
-const SUN_EARTH_L2_OFFSET_AU = 1_500_000 / AU_KM; // ~0.010027 AU anti-solar from Earth
+const SUN_EARTH_L2_OFFSET_KM = 1_500_000;
+const SUN_EARTH_L2_OFFSET_AU = SUN_EARTH_L2_OFFSET_KM / AU_KM; // ~0.010027 AU anti-solar from Earth
+// JWST does not sit at L2 but loops around it. NASA describes the halo orbit
+// as roughly 832,000 x 250,000 km, taking about six months per loop. It is
+// drawn as an ellipse of that size, perpendicular to the Sun-Earth line, with
+// the long axis in the ecliptic.
+const JWST_HALO_SEMI_AXIS_IN_PLANE_KM = 832_000 / 2;
+const JWST_HALO_SEMI_AXIS_OUT_OF_PLANE_KM = 250_000 / 2;
+const JWST_HALO_PERIOD_DAYS = 180;
+// In Visual Scale the L2 distance is enlarged so the craft clears Earth's
+// enlarged globe; the halo is scaled by the same factor.
+const VISUAL_L2_OFFSET_UNITS = 1.08;
 const _vA = new THREE.Vector3();
 const _vB = new THREE.Vector3();
 const _vC = new THREE.Vector3();
@@ -173,6 +184,8 @@ const _vEarthPos = new THREE.Vector3();
 const _vProj = new THREE.Vector3();
 const _vSunWorld = new THREE.Vector3();
 const _vL2Dir = new THREE.Vector3();
+const _vL2Lateral = new THREE.Vector3();
+const _vEclipticNorth = new THREE.Vector3(0, 1, 0);
 const _ndcVec2 = new THREE.Vector2();
 const _upY = new THREE.Vector3(0, 1, 0);
 const _quat = new THREE.Quaternion();
@@ -460,8 +473,8 @@ export const SolarSystem3DViewport = forwardRef<SolarSystem3DHandle, SolarSystem
       });
       list.push({
         id: 'observatory',
-        nameEn: 'L2 Probe',
-        nameZh: 'L2 探测器',
+        nameEn: 'JWST (L2)',
+        nameZh: '韦布望远镜（L2）',
         kind: 'spacecraft',
         isSmall: true,
       });
@@ -2301,14 +2314,17 @@ export const SolarSystem3DViewport = forwardRef<SolarSystem3DHandle, SolarSystem
           );
           if (_vL2Dir.lengthSq() > 1e-6) {
             _vL2Dir.normalize();
-            const l2Offset = isPhysical ? SUN_EARTH_L2_OFFSET_AU * PHYSICAL_AU_TO_UNITS : 1.08;
-            const haloPhase = daysSinceJ2000 * 0.035;
+            const l2Offset = isPhysical ? SUN_EARTH_L2_OFFSET_AU * PHYSICAL_AU_TO_UNITS : VISUAL_L2_OFFSET_UNITS;
+            const unitsPerKm = l2Offset / SUN_EARTH_L2_OFFSET_KM;
+            const haloPhase = (2 * Math.PI * daysSinceJ2000) / JWST_HALO_PERIOD_DAYS;
+            const haloInPlane = Math.cos(haloPhase) * JWST_HALO_SEMI_AXIS_IN_PLANE_KM * unitsPerKm;
+            const haloOutOfPlane = Math.sin(haloPhase) * JWST_HALO_SEMI_AXIS_OUT_OF_PLANE_KM * unitsPerKm;
+            // Sideways in the ecliptic, perpendicular to the Sun-Earth line.
+            _vL2Lateral.crossVectors(_vEclipticNorth, _vL2Dir).normalize();
             observatoryRoot.position.set(
-              earthPosWorld.x + _vL2Dir.x * l2Offset,
-              earthPosWorld.y +
-                _vL2Dir.y * l2Offset +
-                Math.sin(haloPhase) * (isPhysical ? 0.008 : 0.14),
-              earthPosWorld.z + _vL2Dir.z * l2Offset
+              earthPosWorld.x + _vL2Dir.x * l2Offset + _vL2Lateral.x * haloInPlane,
+              earthPosWorld.y + _vL2Dir.y * l2Offset + haloOutOfPlane,
+              earthPosWorld.z + _vL2Dir.z * l2Offset + _vL2Lateral.z * haloInPlane
             );
             if (earthHelio) {
               const eLen = Math.max(1e-6, Math.hypot(earthHelio.x, earthHelio.y, earthHelio.z));
@@ -2667,7 +2683,7 @@ export const SolarSystem3DViewport = forwardRef<SolarSystem3DHandle, SolarSystem
                 ? observatoryRoot.visible
                   ? 'Inspection mesh (21m craft enlarged for focus)'
                   : 'True 1:1 L2 coordinate marker (21m craft sub-atomic)'
-                : 'Visual inspection model at Sun-Earth L2',
+                : 'Sun-Earth L2 distance and halo enlarged about 27x to clear Earth\'s enlarged globe',
             });
           }
 
@@ -2840,7 +2856,11 @@ export const SolarSystem3DViewport = forwardRef<SolarSystem3DHandle, SolarSystem
               marker.kind === 'spacecraft' || marker.kind === 'reference'
                 ? focusedNonCatalogId === marker.id
                 : selectedObjectId === marker.id;
-            const displayName = lang === 'zh' ? marker.nameZh : marker.nameEn;
+            const baseName = lang === 'zh' ? marker.nameZh : marker.nameEn;
+            // In Visual Scale the L2 distance is drawn enlarged; say so where people look.
+            const displayName = marker.id === 'observatory' && scaleMode !== 'physical'
+              ? `${baseName} ${lang === 'zh' ? '· 距离已放大' : '· distance enlarged'}`
+              : baseName;
 
             const handleMarkerClick = () => {
               if (marker.kind === 'celestial' || marker.id === 'moon') {
