@@ -101,6 +101,10 @@ function labelBox(l: QueuedLabel, side: LabelSide, textW: number): { rect: Label
   return { rect: { x: left - 2, y: y - ascent - 1, w: textW + 4, h: ascent + descent + 2 }, x, y, align };
 }
 
+/** The side each label used last time, so labels do not hop sides while the sky moves. */
+const lastLabelSide = new Map<string, LabelSide>();
+const LABEL_STAY_TOLERANCE = 2;
+
 function placeQueuedLabels(
   ctx: CanvasRenderingContext2D,
   labels: QueuedLabel[],
@@ -126,20 +130,33 @@ function placeQueuedLabels(
   for (const { l, i } of ordered) {
     ctx.font = l.font;
     const textW = ctx.measureText(l.text).width;
-    const sides = l.fixed ? [l.preferred] : LABEL_ORDER[l.preferred];
+    const previous = lastLabelSide.get(l.text);
+    const sides = l.fixed
+      ? [l.preferred]
+      : previous
+      ? [previous, ...LABEL_ORDER[l.preferred].filter((s) => s !== previous)]
+      : LABEL_ORDER[l.preferred];
     let chosen: ReturnType<typeof labelBox> | null = null;
+    let chosenSide: LabelSide | null = null;
     for (const side of sides) {
       const box = labelBox(l, side, textW);
-      const r = box.rect;
+      // The side a label already uses gets a little slack before it has to move.
+      const slack = side === previous ? LABEL_STAY_TOLERANCE : 0;
+      const r = { x: box.rect.x + slack, y: box.rect.y + slack, w: box.rect.w - slack * 2, h: box.rect.h - slack * 2 };
       if (r.x < 2 || r.y < 2 || r.x + r.w > width - 2 || r.y + r.h > height - 2) continue;
       if (reserved.some((u) => rectsIntersect(r, u))) continue;
       if (placed.some((u) => rectsIntersect(r, u))) continue;
       if (markers.some((m, mi) => mi !== markerIndex(labels, i) && rectsIntersect(r, m))) continue;
       chosen = box;
+      chosenSide = side;
       break;
     }
-    if (!chosen && l.mustShow) chosen = labelBox(l, l.preferred, textW);
-    if (!chosen) continue;
+    if (!chosen && l.mustShow) {
+      chosenSide = previous ?? l.preferred;
+      chosen = labelBox(l, chosenSide, textW);
+    }
+    if (!chosen || !chosenSide) continue;
+    lastLabelSide.set(l.text, chosenSide);
     placed.push(chosen.rect);
     ctx.setTransform(l.transform);
     ctx.globalAlpha = l.alpha;

@@ -1632,6 +1632,12 @@ export const SolarSystem3DViewport = forwardRef<SolarSystem3DHandle, SolarSystem
       const labelSlots: LabelSlot[] = [];
       const markerSpots: Array<{ x: number; y: number }> = [];
       const labelWidths = new WeakMap<HTMLElement, { text: string; w: number }>();
+      // Hysteresis so moving labels do not jump between sides or blink: a label
+      // keeps its side while that side is still (nearly) clear, and only hides
+      // or reappears after the change has held for a few frames.
+      const labelMemory = new WeakMap<HTMLElement, { side: number; shown: boolean; streak: number }>();
+      const LABEL_SETTLE_FRAMES = 6;
+      const STAY_TOLERANCE = 3;
       const MAJOR_BODIES = new Set(['sun', 'mercury', 'venus', 'earth', 'mars', 'jupiter', 'saturn', 'uranus', 'neptune']);
       const LABEL_H = 16;
       const MARKER_R = 7;
@@ -1649,28 +1655,46 @@ export const SolarSystem3DViewport = forwardRef<SolarSystem3DHandle, SolarSystem
           }
           const w = cached.w + 4;
           const { x, y, lift } = slot;
-          const side = lift + 3;
+          const gap = lift + 3;
           const options: Array<{ box: Box; transform: string }> = [
             { box: { x: x - w / 2, y: y - lift - LABEL_H, w, h: LABEL_H }, transform: `translate3d(-50%, calc(-100% - ${lift}px), 0)` },
             { box: { x: x - w / 2, y: y + lift, w, h: LABEL_H }, transform: `translate3d(-50%, ${lift}px, 0)` },
-            { box: { x: x + side, y: y - LABEL_H / 2, w, h: LABEL_H }, transform: `translate3d(${side}px, -50%, 0)` },
-            { box: { x: x - side - w, y: y - LABEL_H / 2, w, h: LABEL_H }, transform: `translate3d(calc(-100% - ${side}px), -50%, 0)` },
+            { box: { x: x + gap, y: y - LABEL_H / 2, w, h: LABEL_H }, transform: `translate3d(${gap}px, -50%, 0)` },
+            { box: { x: x - gap - w, y: y - LABEL_H / 2, w, h: LABEL_H }, transform: `translate3d(calc(-100% - ${gap}px), -50%, 0)` },
           ];
-          const clear = options.find(({ box }) =>
-            !placed.some((o) => hit(box, o)) &&
-            !markerSpots.some((m) =>
-              (m.x !== x || m.y !== y) &&
-              hit(box, { x: m.x - MARKER_R, y: m.y - MARKER_R, w: MARKER_R * 2, h: MARKER_R * 2 })
-            )
-          );
-          if (clear) {
-            slot.label.style.transform = clear.transform;
-            placed.push(clear.box);
-          } else if (slot.priority >= 3) {
-            placed.push(options[0].box); // the selected body always keeps its label
+          const isClear = (box: Box, shrink: number) => {
+            const b = { x: box.x + shrink, y: box.y + shrink, w: box.w - shrink * 2, h: box.h - shrink * 2 };
+            return !placed.some((o) => hit(b, o)) &&
+              !markerSpots.some((m) =>
+                (m.x !== x || m.y !== y) &&
+                hit(b, { x: m.x - MARKER_R, y: m.y - MARKER_R, w: MARKER_R * 2, h: MARKER_R * 2 })
+              );
+          };
+          const memory = labelMemory.get(slot.label) ?? { side: 0, shown: false, streak: 0 };
+          // Keep the current side while it is still clear, with a little slack.
+          let chosen = memory.shown && isClear(options[memory.side].box, STAY_TOLERANCE) ? memory.side : -1;
+          if (chosen < 0) chosen = options.findIndex(({ box }) => isClear(box, 0));
+
+          if (slot.priority >= 3) {
+            // The selected body always keeps its label.
+            const side = chosen < 0 ? 0 : chosen;
+            slot.label.style.transform = options[side].transform;
+            placed.push(options[side].box);
+            labelMemory.set(slot.label, { side, shown: true, streak: 0 });
+            continue;
+          }
+
+          const wantShown = chosen >= 0;
+          const streak = wantShown === memory.shown ? 0 : memory.streak + 1;
+          const shown = streak >= LABEL_SETTLE_FRAMES ? wantShown : memory.shown;
+          const side = wantShown ? chosen : memory.side;
+          if (shown) {
+            slot.label.style.transform = options[side].transform;
+            placed.push(options[side].box);
           } else {
             slot.label.style.display = 'none';
           }
+          labelMemory.set(slot.label, { side, shown, streak: shown === wantShown ? 0 : streak });
         }
         labelSlots.length = 0;
         markerSpots.length = 0;
