@@ -4,7 +4,7 @@ An interactive planetarium for the browser. See tonight's sky from anywhere on E
 
 **Live:** https://parallax-pulse.pages.dev/
 
-![The evening sky over San Francisco with Saturn selected](docs/images/sky.jpg)
+![Constellation art over Kuala Lumpur after midnight, from Cassiopeia and Orion to Leo, with Jupiter and Mars](docs/images/constellations.jpg)
 
 ---
 
@@ -16,7 +16,7 @@ Sky → Solar System → Universe (Far Enough) → Explore → Atlas
 
 ## Features
 
-- **Live sky**: stars, planets, the Moon, deep-sky objects and all 13 zodiac constellations, placed for your location and time. Drag to look around, scroll or pinch to zoom, and tap anything to see where it is and when it rises and sets.
+- **Live sky**: stars, planets, the Moon, deep-sky objects and all 13 zodiac constellations, placed for your location and time. Turn on **Constellation art** to see the figures drawn over the stars, and a sky grid to add star trails. Drag to look around, scroll or pinch to zoom, and tap anything to see where it is and when it rises and sets.
 - **Observe from other worlds**: switch the observer from Earth to the Moon, Mars, Mercury, Europa, Titan, Ceres or the James Webb telescope at Sun–Earth L2, each with real landing or mission sites.
 - **Time controls**: scrub through the day, play time forward, or jump to any date. Daylight, twilight and night follow the real position of the Sun.
 
