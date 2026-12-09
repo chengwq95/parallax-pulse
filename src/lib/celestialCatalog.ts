@@ -1547,7 +1547,7 @@ export const CELESTIAL_CATALOG: CelestialObjectDef[] = [
     spectralOrType: 'Earth-Sized Rocky Exoplanet (M8V host)',
     constellation: 'Aquarius',
     color: '#0A84FF',
-    accentColor: '#7D7AFF',
+    accentColor: '#8E8CFF',
     summaryEn: 'Fourth of seven resonant Earth-sized worlds orbiting an ultra-cool dwarf star; prime JWST atmospheric spectroscopy target.',
     summaryZh: '超冷红矮星七行星共振系统中的第四颗类地行星，为韦布望远镜大气光谱重点目标。',
     factsEn: [
@@ -1603,7 +1603,7 @@ export const CELESTIAL_CATALOG: CelestialObjectDef[] = [
     spectralOrType: 'Supermassive Black Hole (4.3×10⁶ M☉)',
     constellation: 'Sagittarius',
     color: '#FF9F0A',
-    accentColor: '#7D7AFF',
+    accentColor: '#8E8CFF',
     summaryEn: 'The 4.3-million-solar-mass supermassive black hole anchoring the Milky Way core, directly imaged at 1.3 mm by the Event Horizon Telescope (2022).',
     summaryZh: '位于银河系中心的 430 万倍太阳质量超大质量黑洞，2022 年由事件视界望远镜直接成像。',
     factsEn: [
@@ -1658,7 +1658,7 @@ export const CELESTIAL_CATALOG: CelestialObjectDef[] = [
     spectralOrType: 'Stellar-Mass Black Hole (21.2 M☉)',
     constellation: 'Cygnus',
     color: '#0A84FF',
-    accentColor: '#7D7AFF',
+    accentColor: '#8E8CFF',
     summaryEn: 'First widely accepted black hole candidate, accreting superheated stellar wind from blue supergiant companion HDE 226868 in a 5.6-day orbit.',
     summaryZh: '首个获学界广泛确认的恒星级黑洞，与蓝超巨星伴星组成 5.6 天周期 X 射线双星。',
     factsEn: [
@@ -1711,7 +1711,7 @@ export const CELESTIAL_CATALOG: CelestialObjectDef[] = [
     distanceLy: 2443000000,
     spectralOrType: 'Luminous Active Galactic Nucleus (Quasar)',
     constellation: 'Virgo',
-    color: '#7D7AFF',
+    color: '#8E8CFF',
     accentColor: '#0A84FF',
     summaryEn: 'First quasar ever identified (Maarten Schmidt, 1963) and the optically brightest in Earth’s sky — shining 4 trillion times brighter than the Sun from 2.4 billion ly away.',
     summaryZh: '1963 年首颗被证认的类星体，也是光学最亮的类星体，距地球 24.4 亿光年，光度为太阳 4 万亿倍。',

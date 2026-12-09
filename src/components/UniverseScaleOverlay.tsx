@@ -30,7 +30,7 @@ export function UniverseScaleOverlay({
   const basisColor = (basis: CosmicScaleTier['basis']) => {
     if (basis === 'measured') return 'text-[#30D158]';
     if (basis === 'inferred') return 'text-[#409CFF]';
-    return 'text-[#7D7AFF]';
+    return 'text-[#8E8CFF]';
   };
 
   return (
@@ -44,7 +44,7 @@ export function UniverseScaleOverlay({
           className="flex min-h-11 w-full shrink-0 items-center justify-between gap-2 px-3 text-left transition-colors hover:bg-white/[0.04]"
         >
           <div className="flex items-center gap-2">
-            <Layers className="h-3.5 w-3.5 text-[#7D7AFF]" />
+            <Layers className="h-3.5 w-3.5 text-[#8E8CFF]" />
             <span className="font-display text-xs font-semibold text-starlight">
               {lang === 'zh' ? '尺度阶梯' : 'Scale ladder'}
             </span>
@@ -82,10 +82,10 @@ export function UniverseScaleOverlay({
                       : 'bg-[#1C1C1E] text-starlight-muted hover:text-starlight'
                   }`}
                 >
-                  <div className="font-mono text-[9px] text-starlight-dim tabular-nums">
+                  <div className="font-mono text-[11px] text-starlight-dim tabular-nums">
                     10^{tier.exponentMeters.toFixed(0)}m
                   </div>
-                  <div className="truncate text-[10px] font-medium">
+                  <div className="truncate text-[11px] font-medium">
                     {lang === 'zh' ? tier.nameZh.slice(0, 6) : tier.nameEn.split(' ')[0]}
                   </div>
                 </button>
@@ -99,7 +99,7 @@ export function UniverseScaleOverlay({
               <h4 className="font-display text-xs font-semibold text-starlight">
                 {selectedTier.orderIndex}. {lang === 'zh' ? selectedTier.nameZh : selectedTier.nameEn}
               </h4>
-              <span className={`shrink-0 font-mono text-[10px] ${basisColor(selectedTier.basis)}`}>
+              <span className={`shrink-0 font-mono text-[11px] ${basisColor(selectedTier.basis)}`}>
                 {basisLabel(selectedTier.basis)}
               </span>
             </div>
@@ -113,7 +113,7 @@ export function UniverseScaleOverlay({
               {lang === 'zh' ? selectedTier.summaryZh : selectedTier.summaryEn}
             </p>
 
-            <ul className="mt-2.5 space-y-1 border-t border-white/[0.06] pt-2 font-mono text-[10px]">
+            <ul className="mt-2.5 space-y-1 border-t border-white/[0.06] pt-2 font-mono text-[11px]">
               {selectedTier.landmarks.map((lm, i) => (
                 <li key={i} className="flex justify-between gap-2">
                   <span className="text-starlight-muted">
@@ -124,7 +124,7 @@ export function UniverseScaleOverlay({
               ))}
             </ul>
 
-            <p className="mt-2.5 border-t border-white/[0.06] pt-2 text-[10px] leading-relaxed text-starlight-dim">
+            <p className="mt-2.5 border-t border-white/[0.06] pt-2 text-[11px] leading-relaxed text-starlight-dim">
               {lang === 'zh' ? selectedTier.basisNoteZh : selectedTier.basisNoteEn}
             </p>
 

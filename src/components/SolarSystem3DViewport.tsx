@@ -1625,6 +1625,57 @@ export const SolarSystem3DViewport = forwardRef<SolarSystem3DHandle, SolarSystem
       let probeApparentPx = 0;
       let ssbHelioAU: Vec3AU = { x: 0, y: 0, z: 0 };
 
+      // Labels shown this frame are placed together afterwards: each takes the
+      // first of above / below / right / left that is clear of other labels and
+      // of every body's marker, in order of importance, or is hidden.
+      type LabelSlot = { label: HTMLSpanElement; x: number; y: number; lift: number; priority: number };
+      const labelSlots: LabelSlot[] = [];
+      const markerSpots: Array<{ x: number; y: number }> = [];
+      const labelWidths = new WeakMap<HTMLElement, { text: string; w: number }>();
+      const MAJOR_BODIES = new Set(['sun', 'mercury', 'venus', 'earth', 'mars', 'jupiter', 'saturn', 'uranus', 'neptune']);
+      const LABEL_H = 16;
+      const MARKER_R = 7;
+      const resolveLabelOverlaps = () => {
+        type Box = { x: number; y: number; w: number; h: number };
+        const hit = (a: Box, b: Box) => a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h && a.y + a.h > b.y;
+        const placed: Box[] = [];
+        labelSlots.sort((a, b) => b.priority - a.priority);
+        for (const slot of labelSlots) {
+          const text = slot.label.textContent ?? '';
+          let cached = labelWidths.get(slot.label);
+          if (!cached || cached.text !== text) {
+            cached = { text, w: slot.label.offsetWidth };
+            labelWidths.set(slot.label, cached);
+          }
+          const w = cached.w + 4;
+          const { x, y, lift } = slot;
+          const side = lift + 3;
+          const options: Array<{ box: Box; transform: string }> = [
+            { box: { x: x - w / 2, y: y - lift - LABEL_H, w, h: LABEL_H }, transform: `translate3d(-50%, calc(-100% - ${lift}px), 0)` },
+            { box: { x: x - w / 2, y: y + lift, w, h: LABEL_H }, transform: `translate3d(-50%, ${lift}px, 0)` },
+            { box: { x: x + side, y: y - LABEL_H / 2, w, h: LABEL_H }, transform: `translate3d(${side}px, -50%, 0)` },
+            { box: { x: x - side - w, y: y - LABEL_H / 2, w, h: LABEL_H }, transform: `translate3d(calc(-100% - ${side}px), -50%, 0)` },
+          ];
+          const clear = options.find(({ box }) =>
+            !placed.some((o) => hit(box, o)) &&
+            !markerSpots.some((m) =>
+              (m.x !== x || m.y !== y) &&
+              hit(box, { x: m.x - MARKER_R, y: m.y - MARKER_R, w: MARKER_R * 2, h: MARKER_R * 2 })
+            )
+          );
+          if (clear) {
+            slot.label.style.transform = clear.transform;
+            placed.push(clear.box);
+          } else if (slot.priority >= 3) {
+            placed.push(options[0].box); // the selected body always keeps its label
+          } else {
+            slot.label.style.display = 'none';
+          }
+        }
+        labelSlots.length = 0;
+        markerSpots.length = 0;
+      };
+
       const updateOverlayMarker = (
         id: string,
         worldPos: THREE.Vector3,
@@ -1667,11 +1718,22 @@ export const SolarSystem3DViewport = forwardRef<SolarSystem3DHandle, SolarSystem
         if (dom.reticle) {
           dom.reticle.style.display = showHollowReticle ? 'flex' : 'none';
         }
+        markerSpots.push({ x: sx, y: sy });
 
         if (dom.label) {
           dom.label.style.display = showText ? 'block' : 'none';
-          const verticalLift = Math.max(12, Math.min(92, Math.round(apparentPx * 0.5 + 9)));
-          dom.label.style.transform = `translate3d(-50%, -${verticalLift}px, 0)`;
+          // Sit the whole label above the body's marker, not across it.
+          const verticalLift = Math.max(7, Math.min(92, Math.round(apparentPx * 0.5 + 5)));
+          dom.label.style.transform = `translate3d(-50%, calc(-100% - ${verticalLift}px), 0)`;
+          if (showText) {
+            labelSlots.push({
+              label: dom.label,
+              x: sx,
+              y: sy,
+              lift: verticalLift,
+              priority: isSelected ? 3 : MAJOR_BODIES.has(id) ? 2 : id === 'moon' || id === 'observatory' || id === 'ssb' ? 0 : 1,
+            });
+          }
         }
       };
 
@@ -2490,6 +2552,7 @@ export const SolarSystem3DViewport = forwardRef<SolarSystem3DHandle, SolarSystem
           viewW,
           viewH
         );
+        resolveLabelOverlaps();
 
         // 7. Optional Diagnostic Mode Snapshot (~3.5 Hz when open)
         if (p.diagnosticMode && now - lastDiagSync > 280) {
@@ -2812,7 +2875,7 @@ export const SolarSystem3DViewport = forwardRef<SolarSystem3DHandle, SolarSystem
                   ref={(el) => {
                     getOrCreateMarkerRef(marker.id).label = el;
                   }}
-                  className={`pointer-events-auto absolute left-0 top-0 whitespace-nowrap font-mono text-[10px] tracking-tight transition-colors group-focus-visible:text-[#409CFF] ${
+                  className={`pointer-events-auto absolute left-0 top-0 whitespace-nowrap font-mono text-[11px] tracking-tight transition-colors group-focus-visible:text-[#409CFF] ${
                     marker.kind === 'spacecraft' || marker.kind === 'reference'
                       ? isSelected
                         ? 'font-semibold text-[#FF9F0A]'
@@ -2855,7 +2918,7 @@ export const SolarSystem3DViewport = forwardRef<SolarSystem3DHandle, SolarSystem
             </div>
 
             {/* Integrity Audit Summary Strip */}
-            <div className="grid grid-cols-2 gap-1.5 border-b border-white/[0.08] bg-[#1C1C1E] px-3.5 py-2 font-mono text-[10px]">
+            <div className="grid grid-cols-2 gap-1.5 border-b border-white/[0.08] bg-[#1C1C1E] px-3.5 py-2 font-mono text-[11px]">
               <div className="flex items-center gap-1.5 text-[#30D158]">
                 <CheckCircle2 className="h-3.5 w-3.5 shrink-0" />
                 <span>
@@ -2869,20 +2932,20 @@ export const SolarSystem3DViewport = forwardRef<SolarSystem3DHandle, SolarSystem
                   ? `水星/金星卫星: ${diagnosticReport.catalogAudit.mercuryMoonCount}/${diagnosticReport.catalogAudit.venusMoonCount}`
                   : `Mercury/Venus moons: ${diagnosticReport.catalogAudit.mercuryMoonCount}/${diagnosticReport.catalogAudit.venusMoonCount}`}
               </div>
-              <div className="col-span-2 truncate text-[10px] text-starlight-muted">
+              <div className="col-span-2 truncate text-[11px] text-starlight-muted">
                 {diagnosticReport.unitConversion}
               </div>
             </div>
 
             {/* Selected Target Spotlight */}
             {spotlightRecord && (
-              <div className="border-b border-white/[0.08] bg-[#2C2C2E] px-3.5 py-2.5 font-mono text-[10px]">
+              <div className="border-b border-white/[0.08] bg-[#2C2C2E] px-3.5 py-2.5 font-mono text-[11px]">
                 <div className="mb-1.5 flex items-center justify-between">
                   <div className="flex items-center gap-1.5">
                     <span className="font-semibold text-[#409CFF]">
                       {lang === 'zh' ? spotlightRecord.nameZh : spotlightRecord.nameEn}
                     </span>
-                    <span className="rounded bg-white/[0.07] px-1.5 py-0.5 text-[9px] text-starlight-muted">
+                    <span className="rounded bg-white/[0.07] px-1.5 py-0.5 text-[11px] text-starlight-muted">
                       {spotlightRecord.id} · {spotlightRecord.classification}
                     </span>
                   </div>
@@ -2892,7 +2955,7 @@ export const SolarSystem3DViewport = forwardRef<SolarSystem3DHandle, SolarSystem
                       : `Meshes: ${spotlightRecord.activeMeshCount}`}
                   </span>
                 </div>
-                <div className="grid grid-cols-2 gap-x-3 gap-y-1 text-[10px] text-starlight-muted">
+                <div className="grid grid-cols-2 gap-x-3 gap-y-1 text-[11px] text-starlight-muted">
                   <div>
                     <span className="text-starlight-dim">Parent: </span>
                     <span className="text-starlight">{spotlightRecord.parentId ?? 'none (origin)'}</span>
@@ -2925,7 +2988,7 @@ export const SolarSystem3DViewport = forwardRef<SolarSystem3DHandle, SolarSystem
             )}
 
             {/* Category Filter Tabs */}
-            <div className="flex items-center gap-1 border-b border-white/[0.08] px-3 py-1.5 text-[10px]">
+            <div className="flex items-center gap-1 border-b border-white/[0.08] px-3 py-1.5 text-[11px]">
               {(
                 [
                   { id: 'all', en: 'All', zh: '全部' },
@@ -2951,7 +3014,7 @@ export const SolarSystem3DViewport = forwardRef<SolarSystem3DHandle, SolarSystem
             </div>
 
             {/* Registered Scene Objects Table */}
-            <div className="min-h-0 flex-1 overflow-y-auto divide-y divide-white/[0.05] font-mono text-[10px]">
+            <div className="min-h-0 flex-1 overflow-y-auto divide-y divide-white/[0.05] font-mono text-[11px]">
               {filteredDiagObjects.map((obj) => {
                 const isSel = obj.id === selectedObjectId || obj.id === focusedNonCatalogId;
                 return (
@@ -2978,14 +3041,14 @@ export const SolarSystem3DViewport = forwardRef<SolarSystem3DHandle, SolarSystem
                           {obj.id}
                         </span>
                         <span className="text-starlight-dim">·</span>
-                        <span className="text-starlight-muted text-[9px]">
+                        <span className="text-starlight-muted text-[11px]">
                           {obj.classification}
                         </span>
                         {obj.parentId && (
-                          <span className="text-starlight-dim text-[9px]">→ {obj.parentId}</span>
+                          <span className="text-starlight-dim text-[11px]">→ {obj.parentId}</span>
                         )}
                       </div>
-                      <div className="truncate text-[9px] text-starlight-dim">
+                      <div className="truncate text-[11px] text-starlight-dim">
                         {formatDiameter(obj.diameterKm)} · {obj.dataSource}
                       </div>
                     </div>
@@ -2994,7 +3057,7 @@ export const SolarSystem3DViewport = forwardRef<SolarSystem3DHandle, SolarSystem
                         <span>{obj.apparentDiameterPx.toFixed(1)}px</span>
                         <Crosshair className="h-3 w-3 text-[#409CFF]/80" />
                       </div>
-                      <div className="text-[9px] text-[#30D158]/85">
+                      <div className="text-[11px] text-[#30D158]/85">
                         {obj.activeMeshCount} mesh
                       </div>
                     </div>

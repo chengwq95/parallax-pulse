@@ -29,6 +29,135 @@ import { AU_KM } from './orbitalMechanics';
 const D2R = Math.PI / 180;
 
 
+// ---------------------------------------------------------------------------
+// Label placement: labels are queued while objects are drawn, then placed
+// together so they never overlap each other, other objects' markers or the
+// HTML controls over the canvas. Important labels are placed first.
+// ---------------------------------------------------------------------------
+
+export interface LabelRect {
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+}
+
+type LabelSide = 'below' | 'above' | 'right' | 'left';
+
+interface QueuedLabel {
+  text: string;
+  font: string;
+  fill: string | CanvasGradient | CanvasPattern;
+  alpha: number;
+  transform: DOMMatrix;
+  /** The object's screen position and the radius its marker occupies. */
+  ax: number;
+  ay: number;
+  clearance: number;
+  /** Extra drop for a label under a selected object, clear of the reticle. */
+  belowOffset: number;
+  preferred: LabelSide;
+  /** Only the preferred position is allowed (e.g. constellation names). */
+  fixed: boolean;
+  /** Always drawn, even where nothing is free (selected or hovered objects). */
+  mustShow: boolean;
+  priority: number;
+}
+
+const LABEL_ORDER: Record<LabelSide, LabelSide[]> = {
+  below: ['below', 'right', 'above', 'left'],
+  right: ['right', 'left', 'below', 'above'],
+  above: ['above', 'below', 'right', 'left'],
+  left: ['left', 'right', 'below', 'above'],
+};
+
+function fontSizePx(font: string): number {
+  const m = /(\d+(?:\.\d+)?)px/.exec(font);
+  return m ? Number(m[1]) : 11;
+}
+
+function rectsIntersect(a: LabelRect, b: LabelRect): boolean {
+  return a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h && a.y + a.h > b.y;
+}
+
+/** Text box for a label on one side of its object (baseline-anchored, alphabetic). */
+function labelBox(l: QueuedLabel, side: LabelSide, textW: number): { rect: LabelRect; x: number; y: number; align: CanvasTextAlign } {
+  const size = fontSizePx(l.font);
+  const ascent = size * 0.78;
+  const descent = size * 0.24;
+  let x: number;
+  let y: number;
+  let align: CanvasTextAlign;
+  if (side === 'below') {
+    x = l.ax; y = l.ay + l.belowOffset; align = 'center';
+  } else if (side === 'above') {
+    x = l.ax; y = l.ay - l.clearance - 5; align = 'center';
+  } else if (side === 'right') {
+    x = l.ax + l.clearance + 5; y = l.ay + ascent / 2 - 0.5; align = 'left';
+  } else {
+    x = l.ax - l.clearance - 5; y = l.ay + ascent / 2 - 0.5; align = 'right';
+  }
+  const left = align === 'center' ? x - textW / 2 : align === 'left' ? x : x - textW;
+  return { rect: { x: left - 2, y: y - ascent - 1, w: textW + 4, h: ascent + descent + 2 }, x, y, align };
+}
+
+function placeQueuedLabels(
+  ctx: CanvasRenderingContext2D,
+  labels: QueuedLabel[],
+  width: number,
+  height: number,
+  reserved: LabelRect[]
+): void {
+  if (labels.length === 0) return;
+  const markers: LabelRect[] = labels
+    .filter((l) => l.clearance > 0)
+    .map((l) => {
+      // A selected object is framed by its reticle, which reaches about 21 px out.
+      const r = l.mustShow ? Math.max(l.clearance, 21) : l.clearance;
+      return { x: l.ax - r, y: l.ay - r, w: r * 2, h: r * 2 };
+    });
+  const placed: LabelRect[] = [];
+  const ordered = labels
+    .map((l, i) => ({ l, i }))
+    .sort((a, b) => b.l.priority - a.l.priority || a.i - b.i);
+
+  ctx.save();
+  ctx.textBaseline = 'alphabetic';
+  for (const { l, i } of ordered) {
+    ctx.font = l.font;
+    const textW = ctx.measureText(l.text).width;
+    const sides = l.fixed ? [l.preferred] : LABEL_ORDER[l.preferred];
+    let chosen: ReturnType<typeof labelBox> | null = null;
+    for (const side of sides) {
+      const box = labelBox(l, side, textW);
+      const r = box.rect;
+      if (r.x < 2 || r.y < 2 || r.x + r.w > width - 2 || r.y + r.h > height - 2) continue;
+      if (reserved.some((u) => rectsIntersect(r, u))) continue;
+      if (placed.some((u) => rectsIntersect(r, u))) continue;
+      if (markers.some((m, mi) => mi !== markerIndex(labels, i) && rectsIntersect(r, m))) continue;
+      chosen = box;
+      break;
+    }
+    if (!chosen && l.mustShow) chosen = labelBox(l, l.preferred, textW);
+    if (!chosen) continue;
+    placed.push(chosen.rect);
+    ctx.setTransform(l.transform);
+    ctx.globalAlpha = l.alpha;
+    ctx.fillStyle = l.fill;
+    ctx.textAlign = chosen.align;
+    ctx.fillText(l.text, chosen.x, chosen.y);
+  }
+  ctx.restore();
+}
+
+/** Index of a label's own marker within the markers list (labels without a marker are skipped). */
+function markerIndex(labels: QueuedLabel[], labelIndex: number): number {
+  if (labels[labelIndex].clearance <= 0) return -1;
+  let idx = 0;
+  for (let i = 0; i < labelIndex; i++) if (labels[i].clearance > 0) idx++;
+  return idx;
+}
+
 // The selection reticle's corners reach ~20 px below the object; a centered label
 // under a selected object drops below them instead of being drawn through them.
 const SELECTED_LABEL_MIN_OFFSET_PX = 34;
@@ -150,6 +279,8 @@ export interface SkyRenderParams {
   starTrailOpacity?: number;
   /** Active observer world ('earth' default, or 'moon' | 'mars' | 'mercury' | 'europa' | 'titan' | 'ceres' | 'jwst_l2') */
   observerWorldId?: ObserverWorldId;
+  /** HTML controls over the canvas, in CSS pixels; labels are kept out of them. */
+  reservedRects?: LabelRect[];
 }
 
 export type StarTrailCacheMode = 'off' | 'hit' | 'incremental' | 'rebuild' | 'direct';
@@ -1268,6 +1399,38 @@ export function renderSkyDome(params: SkyRenderParams): SkyRenderOutput {
   ctx.save();
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
+  const labelQueue: QueuedLabel[] = [];
+  /** Queue a label with the current font, colour and alpha; placement happens once all objects are drawn. */
+  const queueLabel = (
+    text: string,
+    ax: number,
+    ay: number,
+    opts: {
+      clearance: number;
+      belowOffset: number;
+      priority: number;
+      preferred?: LabelSide;
+      fixed?: boolean;
+      mustShow?: boolean;
+    }
+  ) => {
+    labelQueue.push({
+      text,
+      font: ctx.font,
+      fill: ctx.fillStyle,
+      alpha: ctx.globalAlpha,
+      transform: ctx.getTransform(),
+      ax,
+      ay,
+      clearance: opts.clearance,
+      belowOffset: opts.belowOffset,
+      preferred: opts.preferred ?? 'below',
+      fixed: opts.fixed ?? false,
+      mustShow: opts.mustShow ?? false,
+      priority: opts.priority,
+    });
+  };
+
   const cx = width / 2;
   const cy = height / 2;
   // Stereographic focal scale: matches vertical FOV cleanly across wide & narrow zoom
@@ -1615,7 +1778,7 @@ export function renderSkyDome(params: SkyRenderParams): SkyRenderOutput {
         ctx.lineTo(poleProj.x, poleProj.y + 8);
         ctx.stroke();
 
-        ctx.font = '500 9.5px -apple-system, BlinkMacSystemFont, "SF Pro Text", Inter, "Segoe UI", "PingFang SC", sans-serif';
+        ctx.font = '500 10.5px -apple-system, BlinkMacSystemFont, "SF Pro Text", Inter, "Segoe UI", "PingFang SC", sans-serif';
         ctx.fillStyle = 'rgba(125, 211, 252, 0.85)';
         ctx.textAlign = 'center';
         const poleLabel =
@@ -1736,18 +1899,19 @@ export function renderSkyDome(params: SkyRenderParams): SkyRenderOutput {
         if (layers.labels) {
           ctx.font = isSelected
             ? '600 11px -apple-system, BlinkMacSystemFont, "SF Pro Text", Inter, "Segoe UI", "PingFang SC", sans-serif'
-            : '500 10px -apple-system, BlinkMacSystemFont, "SF Pro Text", Inter, "Segoe UI", "PingFang SC", sans-serif';
+            : '500 10.5px -apple-system, BlinkMacSystemFont, "SF Pro Text", Inter, "Segoe UI", "PingFang SC", sans-serif';
           ctx.fillStyle = isSelected
             ? `rgba(64, 156, 255, ${0.95 * starVisibility})`
             : showConstArt
             ? `rgba(255, 179, 64, ${0.72 * starVisibility})`
             : `rgba(152, 152, 157, ${0.6 * starVisibility})`;
-          ctx.textAlign = 'center';
-          ctx.fillText(
-            lang === 'zh' ? c.nameZh : c.nameEn,
-            cp.x,
-            cp.y
-          );
+          queueLabel(lang === 'zh' ? c.nameZh : c.nameEn, cp.x, cp.y, {
+            clearance: 0,
+            belowOffset: 0,
+            priority: isSelected ? 10000 : 200,
+            fixed: true,
+            mustShow: isSelected,
+          });
         }
       }
     }
@@ -1822,11 +1986,11 @@ export function renderSkyDome(params: SkyRenderParams): SkyRenderOutput {
           const angDeg = ((angRad * 2) * 180) / Math.PI;
           ctx.font = '600 11px -apple-system, BlinkMacSystemFont, "SF Pro Text", Inter, "Segoe UI", "PingFang SC", sans-serif';
           ctx.fillStyle = '#0A84FF';
-          ctx.textAlign = 'center';
-          ctx.fillText(
+          queueLabel(
             `${lang === 'zh' ? '地球' : 'Earth'}${angDeg >= 0.15 ? ` · ${angDeg.toFixed(2)}°` : ''}`,
             ep.x,
-            ep.y + er + 15
+            ep.y,
+            { clearance: er + 2, belowOffset: er + 15, priority: 880 }
           );
         }
         ctx.restore();
@@ -1914,12 +2078,12 @@ export function renderSkyDome(params: SkyRenderParams): SkyRenderOutput {
       if (layers.labels || isSelected || isHovered) {
         ctx.font = '500 11px -apple-system, BlinkMacSystemFont, "SF Pro Text", Inter, "Segoe UI", "PingFang SC", sans-serif';
         ctx.fillStyle = '#FEF3C7';
-        ctx.textAlign = 'center';
-        ctx.fillText(
-          isOffWorld ? `${name} · ${sunDistAU.toFixed(2)} AU` : name,
-          p.x,
-          p.y + belowLabelOffset(sunR + 16, isSelected)
-        );
+        queueLabel(isOffWorld ? `${name} · ${sunDistAU.toFixed(2)} AU` : name, p.x, p.y, {
+          clearance: sunR + 2,
+          belowOffset: belowLabelOffset(sunR + 16, isSelected),
+          priority: isSelected || isHovered ? 10000 : 900,
+          mustShow: isSelected || isHovered,
+        });
       }
       continue;
     }
@@ -1965,12 +2129,12 @@ export function renderSkyDome(params: SkyRenderParams): SkyRenderOutput {
       if (layers.labels || isSelected || isHovered) {
         ctx.font = '500 11px -apple-system, BlinkMacSystemFont, "SF Pro Text", Inter, "Segoe UI", "PingFang SC", sans-serif';
         ctx.fillStyle = 'rgba(241, 245, 249, 0.92)';
-        ctx.textAlign = 'center';
-        ctx.fillText(
-          isOffWorld ? name : `${name} · ${Math.round(phaseFraction * 100)}%`,
-          p.x,
-          p.y + belowLabelOffset(mr + 15, isSelected)
-        );
+        queueLabel(isOffWorld ? name : `${name} · ${Math.round(phaseFraction * 100)}%`, p.x, p.y, {
+          clearance: mr + 2,
+          belowOffset: belowLabelOffset(mr + 15, isSelected),
+          priority: isSelected || isHovered ? 10000 : 890,
+          mustShow: isSelected || isHovered,
+        });
       }
       continue;
     }
@@ -2067,8 +2231,12 @@ export function renderSkyDome(params: SkyRenderParams): SkyRenderOutput {
           const angDeg = ((angRad * 2) * 180) / Math.PI;
           ctx.font = '600 11px -apple-system, BlinkMacSystemFont, "SF Pro Text", Inter, "Segoe UI", "PingFang SC", sans-serif';
           ctx.fillStyle = isSelected ? '#0A84FF' : '#FF9F0A';
-          ctx.textAlign = 'center';
-          ctx.fillText(`${name} · ${angDeg.toFixed(1)}°`, p.x, p.y + belowLabelOffset(giantR + 18, isSelected));
+          queueLabel(`${name} · ${angDeg.toFixed(1)}°`, p.x, p.y, {
+            clearance: giantR + 2,
+            belowOffset: belowLabelOffset(giantR + 18, isSelected),
+            priority: isSelected || isHovered ? 10000 : 870,
+            mustShow: isSelected || isHovered,
+          });
         }
         ctx.restore();
         hitTargets.push({ id: obj.id, x: p.x, y: p.y, radius: Math.max(24, giantR), name });
@@ -2136,8 +2304,12 @@ export function renderSkyDome(params: SkyRenderParams): SkyRenderOutput {
       if (layers.labels || isSelected || isHovered) {
         ctx.font = isSelected ? '600 11px -apple-system, BlinkMacSystemFont, "SF Pro Text", Inter, "Segoe UI", "PingFang SC", sans-serif' : '500 10.5px -apple-system, BlinkMacSystemFont, "SF Pro Text", Inter, "Segoe UI", "PingFang SC", sans-serif';
         ctx.fillStyle = isSelected ? '#0A84FF' : 'rgba(241, 245, 249, 0.9)';
-        ctx.textAlign = 'center';
-        ctx.fillText(name, p.x, p.y + belowLabelOffset(pr + 14, isSelected));
+        queueLabel(name, p.x, p.y, {
+          clearance: pr + 2,
+          belowOffset: belowLabelOffset(pr + 14, isSelected),
+          priority: isSelected || isHovered ? 10000 : 800 - (eq.mag ?? 12) * 5,
+          mustShow: isSelected || isHovered,
+        });
       }
       ctx.restore();
 
@@ -2183,10 +2355,15 @@ export function renderSkyDome(params: SkyRenderParams): SkyRenderOutput {
       ctx.fill();
 
       if ((layers.labels && (mag < 1.1 || fovDeg < 68)) || isSelected || isHovered) {
-        ctx.font = isSelected ? '600 11px -apple-system, BlinkMacSystemFont, "SF Pro Text", Inter, "Segoe UI", "PingFang SC", sans-serif' : '500 10px -apple-system, BlinkMacSystemFont, "SF Pro Text", Inter, "Segoe UI", "PingFang SC", sans-serif';
+        ctx.font = isSelected ? '600 11px -apple-system, BlinkMacSystemFont, "SF Pro Text", Inter, "Segoe UI", "PingFang SC", sans-serif' : '500 10.5px -apple-system, BlinkMacSystemFont, "SF Pro Text", Inter, "Segoe UI", "PingFang SC", sans-serif';
         ctx.fillStyle = isSelected ? '#0A84FF' : 'rgba(226, 232, 240, 0.82)';
-        ctx.textAlign = 'left';
-        ctx.fillText(name, p.x + sr + 6, p.y + 3);
+        queueLabel(name, p.x, p.y, {
+          clearance: sr + 1,
+          belowOffset: belowLabelOffset(sr + 14, isSelected),
+          priority: isSelected || isHovered ? 10000 : 600 - mag * 20,
+          preferred: 'right',
+          mustShow: isSelected || isHovered,
+        });
       }
       ctx.restore();
 
@@ -2266,7 +2443,7 @@ export function renderSkyDome(params: SkyRenderParams): SkyRenderOutput {
         ctx.beginPath();
         ctx.arc(p.x, p.y, er * 1.6, 0, Math.PI * 2);
         ctx.fill();
-        ctx.strokeStyle = isSelected ? '#0A84FF' : '#7D7AFF';
+        ctx.strokeStyle = isSelected ? '#0A84FF' : '#8E8CFF';
         ctx.lineWidth = 1.1;
         ctx.beginPath();
         ctx.arc(p.x, p.y, er * 0.65, 0, Math.PI * 2);
@@ -2293,16 +2470,24 @@ export function renderSkyDome(params: SkyRenderParams): SkyRenderOutput {
       }
 
       if (layers.labels || isSelected || isHovered) {
-        ctx.font = isSelected ? '600 10.5px -apple-system, BlinkMacSystemFont, "SF Pro Text", Inter, "Segoe UI", "PingFang SC", sans-serif' : '500 9.5px -apple-system, BlinkMacSystemFont, "SF Pro Text", Inter, "Segoe UI", "PingFang SC", sans-serif';
+        ctx.font = isSelected ? '600 10.5px -apple-system, BlinkMacSystemFont, "SF Pro Text", Inter, "Segoe UI", "PingFang SC", sans-serif' : '500 10.5px -apple-system, BlinkMacSystemFont, "SF Pro Text", Inter, "Segoe UI", "PingFang SC", sans-serif';
         ctx.fillStyle = isSelected ? '#0A84FF' : 'rgba(196, 210, 232, 0.78)';
-        ctx.textAlign = 'left';
-        ctx.fillText(obj.designation.split('·')[0].trim() + ' ' + name, p.x + 12, p.y + 3);
+        // The designation prefix (e.g. "Exoplanet") is English-only; Chinese names stand alone.
+        queueLabel(lang === 'zh' ? name : obj.designation.split('·')[0].trim() + ' ' + name, p.x, p.y, {
+          clearance: 7,
+          belowOffset: belowLabelOffset(20, isSelected),
+          priority: isSelected || isHovered ? 10000 : 400 - (obj.mag ?? 10) * 5,
+          preferred: 'right',
+          mustShow: isSelected || isHovered,
+        });
       }
       ctx.restore();
 
       hitTargets.push({ id: obj.id, x: p.x, y: p.y, radius: 18, name });
     }
   }
+
+  placeQueuedLabels(ctx, labelQueue, width, height, params.reservedRects ?? []);
 
   // 8. OBSERVATORY HORIZON SILHOUETTE & CARDINAL COMPASS RING
   ctx.save();
@@ -2419,7 +2604,7 @@ export function renderSkyDome(params: SkyRenderParams): SkyRenderOutput {
 
     ctx.font = card.major
       ? '600 11px -apple-system, BlinkMacSystemFont, "SF Pro Text", Inter, "Segoe UI", "PingFang SC", sans-serif'
-      : '500 9.5px -apple-system, BlinkMacSystemFont, "SF Pro Text", Inter, "Segoe UI", "PingFang SC", sans-serif';
+      : '500 10.5px -apple-system, BlinkMacSystemFont, "SF Pro Text", Inter, "Segoe UI", "PingFang SC", sans-serif';
     ctx.fillStyle = card.major ? '#0A84FF' : 'rgba(148, 163, 184, 0.72)';
     ctx.textAlign = 'center';
     ctx.fillText(card.label, cp.x, cp.y + 18);

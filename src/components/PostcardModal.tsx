@@ -8,6 +8,7 @@ import { placeDisplayName, type PlacePoint, type WeatherInfo } from '../lib/plac
 import { generatePostcardDataUrl } from '../lib/postcard';
 import type { SkyLayerOptions } from '../lib/skyRenderer';
 import type { MapStyleMode, WorldMapStore } from '../lib/worldMap';
+import { useDialogFocus } from '../lib/useDialogFocus';
 
 interface PostcardModalProps {
   open: boolean;
@@ -58,6 +59,7 @@ export function PostcardModal({
   selectedSnapshot,
   onClose,
 }: PostcardModalProps) {
+  const dialogRef = useDialogFocus<HTMLDivElement>(open);
   const t = COPY[lang];
   const isScale = mode === 'scale';
   const brand = isScale ? FAR_ENOUGH_NAME : APP_NAME;
@@ -191,7 +193,9 @@ export function PostcardModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/55 backdrop-blur-md p-4 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/55 backdrop-blur-md p-4"
+      ref={dialogRef}
+      tabIndex={-1}
       role="dialog"
       aria-modal="true"
       aria-label={title}

@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { X } from 'lucide-react';
 import { COPY, type Lang } from '../lib/i18n';
+import { useDialogFocus } from '../lib/useDialogFocus';
 
 interface AboutModalProps {
   open: boolean;
@@ -9,6 +10,7 @@ interface AboutModalProps {
 }
 
 export function AboutModal({ open, lang, onClose }: AboutModalProps) {
+  const dialogRef = useDialogFocus<HTMLDivElement>(open);
   const t = COPY[lang];
 
   useEffect(() => {
@@ -24,7 +26,9 @@ export function AboutModal({ open, lang, onClose }: AboutModalProps) {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-end justify-center bg-black/55 backdrop-blur-md p-0 backdrop-blur-sm sm:items-center sm:p-6"
+      className="fixed inset-0 z-50 flex items-end justify-center bg-black/55 backdrop-blur-md p-0 sm:items-center sm:p-6"
+      ref={dialogRef}
+      tabIndex={-1}
       role="dialog"
       aria-modal="true"
       aria-label={t.aboutTitle}

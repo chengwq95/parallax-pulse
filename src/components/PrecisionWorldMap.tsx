@@ -333,6 +333,8 @@ export const PrecisionWorldMap = forwardRef<PrecisionWorldMapHandle, PrecisionWo
       const pinMarker = L.marker([initPin.lat, initPin.lon], {
         icon: createPrecisionPinIcon(),
         draggable: true,
+        title: lang === 'zh' ? '观测点，可拖动' : 'Selected location, draggable',
+        alt: lang === 'zh' ? '观测点' : 'Selected location',
         zIndexOffset: 1000,
       }).addTo(map);
 
@@ -851,8 +853,8 @@ export const PrecisionWorldMap = forwardRef<PrecisionWorldMapHandle, PrecisionWo
       if (!overlays.observatories) return;
       const icon = createObservatoryIcon();
       for (const site of DARK_SKY_OBSERVATORIES) {
-        const marker = L.marker([site.lat, site.lon], { icon });
         const title = lang === 'zh' ? site.nameZh : site.nameEn;
+        const marker = L.marker([site.lat, site.lon], { icon, title, alt: title });
         const note = lang === 'zh' ? site.noteZh : site.noteEn;
         marker.bindTooltip(
           `<div style="font-weight:600;color:#FBBF24;">${title}</div><div style="color:#94A3B8;font-size:10px;margin-top:2px;">${note}</div>`,
@@ -874,8 +876,8 @@ export const PrecisionWorldMap = forwardRef<PrecisionWorldMapHandle, PrecisionWo
       if (!overlays.darkSkyPlaces) return;
       const icon = createDarkSkyIcon();
       for (const place of DARK_SKY_PLACES) {
-        const marker = L.marker([place.lat, place.lon], { icon });
         const title = lang === 'zh' ? place.nameZh : place.nameEn;
+        const marker = L.marker([place.lat, place.lon], { icon, title, alt: title });
         const sub =
           lang === 'zh'
             ? `IDA 认证暗夜${place.designation === 'Reserve' ? '保护区' : place.designation === 'Park' ? '公园' : '圣地'} (${place.certifiedYear})`

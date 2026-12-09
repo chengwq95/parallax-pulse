@@ -5,14 +5,22 @@ export const FAR_ENOUGH_NAME = 'Far Enough';
 
 const LS_LANG = 'farEnough.lang.v1';
 
+/** A ?lang= link wins, then the visitor's last choice, then the browser's language. */
 export function getInitialLang(): Lang {
+  try {
+    const fromUrl = new URLSearchParams(window.location.search).get('lang');
+    if (fromUrl === 'en' || fromUrl === 'zh') return fromUrl;
+  } catch {
+    // ignore malformed URLs
+  }
   try {
     const saved = localStorage.getItem(LS_LANG);
     if (saved === 'en' || saved === 'zh') return saved;
   } catch {
     // ignore storage errors
   }
-  return 'en';
+  const preferred = typeof navigator === 'undefined' ? [] : navigator.languages ?? [navigator.language];
+  return preferred.some((tag) => tag?.toLowerCase().startsWith('zh')) ? 'zh' : 'en';
 }
 
 export function saveLang(lang: Lang): void {

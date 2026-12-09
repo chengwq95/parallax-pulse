@@ -21,6 +21,7 @@ import {
 import { GLOBAL_CITIES, cityToPlace, type PlacePoint } from '../lib/places';
 import { GUIDED_UNIVERSE_TOURS, type GuidedTourDef } from '../lib/toursEngine';
 import type { ExploreTabId } from './ExploreHubModal';
+import { useDialogFocus } from '../lib/useDialogFocus';
 
 interface CommandPaletteProps {
   open: boolean;
@@ -61,6 +62,7 @@ export function CommandPalette({
   onOpenAtlas,
   onToggleRedVision,
 }: CommandPaletteProps) {
+  const dialogRef = useDialogFocus<HTMLDivElement>(open);
   const [query, setQuery] = useState('');
   const [activeIdx, setActiveIdx] = useState(0);
   const [viewport, setViewport] = useState<{ height: number; top: number } | null>(null);
@@ -379,6 +381,8 @@ export function CommandPalette({
     <div
       className="fixed inset-x-0 top-0 z-[60] flex h-dvh items-start justify-center bg-black/40 p-3 pt-[min(12dvh,6rem)]"
       style={viewport ? { height: viewport.height, top: viewport.top } : undefined}
+      ref={dialogRef}
+      tabIndex={-1}
       role="dialog"
       aria-modal="true"
       aria-label={lang === 'zh' ? '全局宇宙搜索与指令面板' : 'Universal Command Palette'}
@@ -405,7 +409,7 @@ export function CommandPalette({
             }
             className="h-12 min-w-0 flex-1 bg-transparent text-xl text-starlight placeholder:text-starlight-dim focus-visible:outline-none"
           />
-          <kbd className="hidden rounded border border-white/[0.1] bg-[#000000] px-1.5 py-0.5 font-mono text-[10px] text-starlight-dim sm:inline">
+          <kbd className="hidden rounded border border-white/[0.1] bg-[#000000] px-1.5 py-0.5 font-mono text-[11px] text-starlight-dim sm:inline">
             ESC
           </kbd>
           <button
@@ -434,7 +438,7 @@ export function CommandPalette({
               return (
                 <div key={item.id}>
                   {showGroup && (
-                    <div className="px-3 pb-1 pt-2.5 font-mono text-[10px] text-starlight-dim">
+                    <div className="px-3 pb-1 pt-2.5 font-mono text-[11px] text-starlight-dim">
                       {lang === 'zh' ? item.groupZh : item.groupEn}
                     </div>
                   )}

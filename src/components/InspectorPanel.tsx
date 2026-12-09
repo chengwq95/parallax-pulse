@@ -520,7 +520,7 @@ export function InspectorPanel({
             <span className="text-xs font-medium text-starlight-muted">
               {lang === 'zh' ? '开普勒轨道力学' : 'Orbital mechanics'}
             </span>
-            <span className="font-mono text-[10px] text-[#409CFF]/90">
+            <span className="font-mono text-[11px] text-[#409CFF]/90">
               {orbitalState.trajectoryType === 'hyperbolic'
                 ? lang === 'zh'
                   ? '双曲线逃逸'
@@ -556,7 +556,7 @@ export function InspectorPanel({
                     style={{ width: `${Math.max(4, Math.round(speedRatio * 100))}%` }}
                   />
                 </div>
-                <div className="mt-1.5 flex justify-between font-mono text-[10px] text-starlight-dim tabular-nums">
+                <div className="mt-1.5 flex justify-between font-mono text-[11px] text-starlight-dim tabular-nums">
                   <span>
                     {lang === 'zh' ? '远日点' : 'Aph'} {orbitalState.aphelionSpeedKmS.toFixed(1)}
                   </span>
@@ -571,19 +571,19 @@ export function InspectorPanel({
           {/* Complete Osculating Elements Grid */}
           <div className="mt-3.5 grid grid-cols-2 gap-x-4 gap-y-2.5 font-mono text-xs tabular-nums">
             <div>
-              <div className="font-sans text-[10px] text-starlight-dim">
+              <div className="font-sans text-[11px] text-starlight-dim">
                 {lang === 'zh' ? '日心距 r' : 'Heliocentric r'}
               </div>
               <div className="text-starlight">{orbitalState.helioDistAU.toFixed(4)} AU</div>
             </div>
             <div>
-              <div className="font-sans text-[10px] text-starlight-dim">
+              <div className="font-sans text-[11px] text-starlight-dim">
                 {lang === 'zh' ? '偏心率 e' : 'Eccentricity e'}
               </div>
               <div className="text-starlight">{orbitalState.eccentricity.toFixed(5)}</div>
             </div>
             <div>
-              <div className="font-sans text-[10px] text-starlight-dim">
+              <div className="font-sans text-[11px] text-starlight-dim">
                 {lang === 'zh' ? '半长轴 a / 半短轴 b' : 'Semi-axes a / b'}
               </div>
               <div className="text-starlight">
@@ -591,20 +591,20 @@ export function InspectorPanel({
               </div>
             </div>
             <div>
-              <div className="font-sans text-[10px] text-starlight-dim">
+              <div className="font-sans text-[11px] text-starlight-dim">
                 {lang === 'zh' ? '轨道倾角 i' : 'Inclination i'}
               </div>
               <div className="text-starlight">
                 {orbitalState.inclinationDeg.toFixed(2)}°
                 {orbitalState.inclinationDeg > 90 && (
-                  <span className="ml-1 text-[10px] text-[#FF9F0A]">
+                  <span className="ml-1 text-[11px] text-[#FF9F0A]">
                     {lang === 'zh' ? '逆行' : 'Retro'}
                   </span>
                 )}
               </div>
             </div>
             <div>
-              <div className="font-sans text-[10px] text-starlight-dim">
+              <div className="font-sans text-[11px] text-starlight-dim">
                 {lang === 'zh' ? '升交点 Ω / 近日点幅角 ω' : 'Node Ω / Arg ω'}
               </div>
               <div className="text-starlight">
@@ -612,7 +612,7 @@ export function InspectorPanel({
               </div>
             </div>
             <div>
-              <div className="font-sans text-[10px] text-starlight-dim">
+              <div className="font-sans text-[11px] text-starlight-dim">
                 {lang === 'zh' ? '真近点角 ν / 平近点角 M' : 'True ν / Mean M'}
               </div>
               <div className="text-starlight">
@@ -620,13 +620,13 @@ export function InspectorPanel({
               </div>
             </div>
             <div>
-              <div className="font-sans text-[10px] text-starlight-dim">
+              <div className="font-sans text-[11px] text-starlight-dim">
                 {lang === 'zh' ? '公转周期 P' : 'Orbital period'}
               </div>
               <div className="text-starlight">{formatPeriod(orbitalState.periodDays)}</div>
             </div>
             <div>
-              <div className="font-sans text-[10px] text-starlight-dim">
+              <div className="font-sans text-[11px] text-starlight-dim">
                 {lang === 'zh' ? '轴倾角 / 自转' : 'Axial tilt / Spin'}
               </div>
               <div className="text-starlight">
@@ -635,18 +635,18 @@ export function InspectorPanel({
                   ? `${(Math.abs(orbitalState.rotationPeriodHours) / 24).toFixed(1)}d`
                   : `${Math.abs(orbitalState.rotationPeriodHours).toFixed(1)}h`}
                 {orbitalState.isRetrogradeRotation && (
-                  <span className="ml-1 text-[10px] text-[#FF9F0A]">↺</span>
+                  <span className="ml-1 text-[11px] text-[#FF9F0A]">↺</span>
                 )}
               </div>
             </div>
             {orbitalState.elongationDeg !== null && (
               <div>
-                <div className="font-sans text-[10px] text-starlight-dim">
+                <div className="font-sans text-[11px] text-starlight-dim">
                   {lang === 'zh' ? '距角 Elongation' : 'Solar elongation'}
                 </div>
                 <div className="text-starlight">
                   {orbitalState.elongationDeg.toFixed(1)}°{' '}
-                  <span className="text-[10px] text-starlight-dim">
+                  <span className="text-[11px] text-starlight-dim">
                     {orbitalState.elongationSide === 'evening'
                       ? lang === 'zh'
                         ? '东(昏)'
@@ -660,7 +660,7 @@ export function InspectorPanel({
             )}
             {orbitalState.eclipticLonRateDegDay !== null && (
               <div>
-                <div className="font-sans text-[10px] text-starlight-dim">
+                <div className="font-sans text-[11px] text-starlight-dim">
                   {lang === 'zh' ? '视黄经速率 dλ/dt' : 'Apparent dλ/dt'}
                 </div>
                 <div
@@ -693,7 +693,7 @@ export function InspectorPanel({
             <span className="text-xs font-medium text-starlight-muted">
               {lang === 'zh' ? '观测地实时天球坐标' : 'Observer sky ephemeris'}
             </span>
-            <span className="truncate font-mono text-[10px] text-starlight-dim">
+            <span className="truncate font-mono text-[11px] text-starlight-dim">
               {placeDisplayName(fromPlace, lang)}
             </span>
           </div>
@@ -839,7 +839,7 @@ export function InspectorPanel({
               />
               <circle cx={curX} cy={curY} r="3.5" fill="#F59E0B" stroke="#080C15" strokeWidth="1.5" />
             </svg>
-            <div className="mt-1 flex justify-between font-mono text-[10px] text-starlight-dim tabular-nums">
+            <div className="mt-1 flex justify-between font-mono text-[11px] text-starlight-dim tabular-nums">
               {[0, 0.25, 0.5, 0.75, 1].map((fraction) => {
                 const time = new Date(day.startMs + fraction * (day.endMs - day.startMs));
                 return <span key={fraction}>{formatTimeInZone(time, fromPlace, fromWeather)}</span>;
@@ -854,7 +854,7 @@ export function InspectorPanel({
               onClick={() => rts.rise && onJumpToTime(rts.rise)}
               className="rounded-md bg-[#2C2C2E] px-2.5 py-2 text-left transition-colors hover:bg-[#3A3A3C] disabled:cursor-default disabled:opacity-50"
             >
-              <div className="text-[10px] text-starlight-dim">{lang === 'zh' ? '升起' : 'Rise'}</div>
+              <div className="text-[11px] text-starlight-dim">{lang === 'zh' ? '升起' : 'Rise'}</div>
               <div className="mt-0.5 font-medium text-starlight">{riseStr}</div>
             </button>
             <button
@@ -863,7 +863,7 @@ export function InspectorPanel({
               onClick={() => rts.transit && onJumpToTime(rts.transit)}
               className="rounded-md bg-[#2C2C2E] px-2.5 py-2 text-left transition-colors hover:bg-[#3A3A3C] disabled:cursor-default disabled:opacity-50"
             >
-              <div className="text-[10px] text-starlight-dim">{lang === 'zh' ? '中天' : 'Transit'}</div>
+              <div className="text-[11px] text-starlight-dim">{lang === 'zh' ? '中天' : 'Transit'}</div>
               <div className="mt-0.5 font-medium text-[#409CFF]">{transitStr}</div>
             </button>
             <button
@@ -872,7 +872,7 @@ export function InspectorPanel({
               onClick={() => rts.set && onJumpToTime(rts.set)}
               className="rounded-md bg-[#2C2C2E] px-2.5 py-2 text-left transition-colors hover:bg-[#3A3A3C] disabled:cursor-default disabled:opacity-50"
             >
-              <div className="text-[10px] text-starlight-dim">{lang === 'zh' ? '落下' : 'Set'}</div>
+              <div className="text-[11px] text-starlight-dim">{lang === 'zh' ? '落下' : 'Set'}</div>
               <div className="mt-0.5 font-medium text-starlight">{setStr}</div>
             </button>
           </div>

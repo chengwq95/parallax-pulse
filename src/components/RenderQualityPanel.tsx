@@ -116,10 +116,10 @@ export function RenderQualityPanel({
       <div className="mb-3 grid grid-cols-1 gap-2.5 md:grid-cols-2">
         <div className="rounded-xl bg-[#2C2C2E] p-2.5 ring-1 ring-white/[0.06]">
           <div className="mb-1.5 flex items-center justify-between">
-            <span className="font-mono text-[10px] text-starlight-dim">
+            <span className="font-mono text-[11px] text-starlight-dim">
               {isZh ? '观测显示模式' : 'Display Mode'}
             </span>
-            <span className="font-mono text-[10px] text-starlight-muted">
+            <span className="font-mono text-[11px] text-starlight-muted">
               {isZh ? displayProfile.labelZh : displayProfile.labelEn}
             </span>
           </div>
@@ -137,7 +137,7 @@ export function RenderQualityPanel({
                       ? mode === 'scientific'
                         ? 'bg-[#30D158]/20 text-[#30D158] ring-1 ring-[#30D158]/35'
                         : mode === 'cinematic'
-                        ? 'bg-[#5E5CE6]/20 text-[#7D7AFF] ring-1 ring-[#5E5CE6]/35'
+                        ? 'bg-[#5E5CE6]/20 text-[#8E8CFF] ring-1 ring-[#5E5CE6]/35'
                         : mode === 'surface'
                         ? 'bg-[#0A84FF]/20 text-[#409CFF]'
                         : 'bg-[#FF9F0A]/20 text-[#FF9F0A] ring-1 ring-[#FF9F0A]/35'
@@ -156,10 +156,10 @@ export function RenderQualityPanel({
 
         <div className="rounded-xl bg-[#2C2C2E] p-2.5 ring-1 ring-white/[0.06]">
           <div className="mb-1.5 flex items-center justify-between">
-            <span className="font-mono text-[10px] text-starlight-dim">
+            <span className="font-mono text-[11px] text-starlight-dim">
               {isZh ? '渲染画质预设' : 'Quality Preset'}
             </span>
-            <span className="font-mono text-[10px] text-starlight-muted tabular-nums">
+            <span className="font-mono text-[11px] text-starlight-muted tabular-nums">
               {settings.resolutionScale.toFixed(2)}× DPR
             </span>
           </div>
@@ -185,7 +185,7 @@ export function RenderQualityPanel({
           </div>
           {/* Exposure EV Control */}
           <div className="mt-2.5 flex items-center gap-2">
-            <span className="font-mono text-[10px] text-starlight-dim whitespace-nowrap">
+            <span className="font-mono text-[11px] text-starlight-dim whitespace-nowrap">
               {isZh ? '曝光' : 'Exposure'}
             </span>
             <input
@@ -225,7 +225,7 @@ export function RenderQualityPanel({
       {/* Row 2: Independent Quality Toggles & Tiers */}
       <div className="mb-3 grid grid-cols-2 gap-2 md:grid-cols-4">
         <div className="rounded-lg bg-[#2C2C2E] p-2 ring-1 ring-white/[0.05]">
-          <div className="mb-1 font-mono text-[10px] text-starlight-dim">
+          <div className="mb-1 font-mono text-[11px] text-starlight-dim">
             {isZh ? '实测贴图精度' : 'Texture Tier'}
           </div>
           <div className="flex gap-1">
@@ -234,7 +234,7 @@ export function RenderQualityPanel({
                 key={tier.id}
                 type="button"
                 onClick={() => updateCustom({ textureQuality: tier.id })}
-                className={`flex-1 rounded px-1 py-1 font-mono text-[10px] transition-colors whitespace-nowrap ${
+                className={`flex-1 rounded px-1 py-1 font-mono text-[11px] transition-colors whitespace-nowrap ${
                   settings.textureQuality === tier.id
                     ? 'bg-[#0A84FF]/20 text-[#409CFF]'
                     : 'bg-[#1C1C1E] text-starlight-dim hover:text-starlight'
@@ -247,7 +247,7 @@ export function RenderQualityPanel({
         </div>
 
         <div className="rounded-lg bg-[#2C2C2E] p-2 ring-1 ring-white/[0.05]">
-          <div className="mb-1 font-mono text-[10px] text-starlight-dim">
+          <div className="mb-1 font-mono text-[11px] text-starlight-dim">
             {isZh ? '球面几何细分' : 'Geometry LOD'}
           </div>
           <div className="flex gap-1">
@@ -256,7 +256,7 @@ export function RenderQualityPanel({
                 key={tier.id}
                 type="button"
                 onClick={() => updateCustom({ geometryDetail: tier.id })}
-                className={`flex-1 rounded px-1 py-1 text-[10px] transition-colors whitespace-nowrap ${
+                className={`flex-1 rounded px-1 py-1 text-[11px] transition-colors whitespace-nowrap ${
                   settings.geometryDetail === tier.id
                     ? 'bg-[#0A84FF]/20 text-[#409CFF]'
                     : 'bg-[#1C1C1E] text-starlight-dim hover:text-starlight'
@@ -269,7 +269,7 @@ export function RenderQualityPanel({
         </div>
 
         <div className="rounded-lg bg-[#2C2C2E] p-2 ring-1 ring-white/[0.05]">
-          <div className="mb-1 font-mono text-[10px] text-starlight-dim">
+          <div className="mb-1 font-mono text-[11px] text-starlight-dim">
             {isZh ? '大气瑞利/米氏散射' : 'Atmosphere'}
           </div>
           <div className="flex gap-1">
@@ -278,7 +278,7 @@ export function RenderQualityPanel({
                 key={tier.id}
                 type="button"
                 onClick={() => updateCustom({ atmosphereQuality: tier.id })}
-                className={`flex-1 rounded px-1 py-1 text-[10px] transition-colors whitespace-nowrap ${
+                className={`flex-1 rounded px-1 py-1 text-[11px] transition-colors whitespace-nowrap ${
                   settings.atmosphereQuality === tier.id
                     ? 'bg-[#0A84FF]/20 text-[#409CFF]'
                     : 'bg-[#1C1C1E] text-starlight-dim hover:text-starlight'
@@ -291,7 +291,7 @@ export function RenderQualityPanel({
         </div>
 
         <div className="rounded-lg bg-[#2C2C2E] p-2 ring-1 ring-white/[0.05]">
-          <div className="mb-1 font-mono text-[10px] text-starlight-dim">
+          <div className="mb-1 font-mono text-[11px] text-starlight-dim">
             {isZh ? '渲染分辨率缩放' : 'Resolution Scale'}
           </div>
           <div className="flex gap-1">
@@ -300,7 +300,7 @@ export function RenderQualityPanel({
                 key={scale}
                 type="button"
                 onClick={() => updateCustom({ resolutionScale: scale })}
-                className={`flex-1 rounded px-1 py-1 font-mono text-[10px] tabular-nums transition-colors whitespace-nowrap ${
+                className={`flex-1 rounded px-1 py-1 font-mono text-[11px] tabular-nums transition-colors whitespace-nowrap ${
                   Math.abs(settings.resolutionScale - scale) < 0.05
                     ? 'bg-[#0A84FF]/20 text-[#409CFF]'
                     : 'bg-[#1C1C1E] text-starlight-dim hover:text-starlight'
@@ -374,7 +374,7 @@ export function RenderQualityPanel({
 
       {/* Row 4: Solar Spectral Wavelength Filter */}
       <div className="mb-3 flex flex-wrap items-center gap-1.5 rounded-xl bg-[#2C2C2E] px-2.5 py-2 ring-1 ring-white/[0.06]">
-        <div className="mr-1 flex items-center gap-1.5 font-mono text-[10px] text-[#FF9F0A] whitespace-nowrap">
+        <div className="mr-1 flex items-center gap-1.5 font-mono text-[11px] text-[#FF9F0A] whitespace-nowrap">
           <Sun className="h-3.5 w-3.5" />
           <span>{isZh ? '太阳观测波段' : 'Solar Filter'}</span>
         </div>
@@ -405,7 +405,7 @@ export function RenderQualityPanel({
 
       {/* Active Body Observation Asset Provenance */}
       <div className="flex flex-col gap-0.5 border-t border-white/[0.08] pt-2 text-[11px] text-starlight-muted">
-        <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 font-mono text-[10px]">
+        <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 font-mono text-[11px]">
           <span className="uppercase text-starlight-dim">
             {isZh ? '当前天体实测数据源' : 'Active Asset Provenance'}
           </span>

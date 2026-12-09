@@ -47,7 +47,7 @@ export function SkyObservationControls({
 
   return (
     <div className="pointer-events-none absolute inset-x-3 bottom-3 z-10 flex flex-wrap items-end justify-between gap-2 sm:inset-x-4">
-      <div className="pointer-events-auto flex w-fit min-w-0 max-w-full items-stretch rounded-xl border border-white/[0.1] glass shadow-lg">
+      <div data-canvas-reserve className="pointer-events-auto flex w-fit min-w-0 max-w-full items-stretch rounded-xl border border-white/[0.1] glass shadow-lg">
         <button
           type="button"
           onClick={onOpenCatalog}
@@ -72,13 +72,14 @@ export function SkyObservationControls({
             aria-label={zh ? `跳到${rise.tomorrow ? '明日' : ''}升起时间 ${rise.timeLabel}` : `Jump to rise at ${rise.timeLabel}${rise.tomorrow ? ' tomorrow' : ''}`}
             className="min-h-11 shrink-0 rounded-r-xl border-l border-white/[0.1] px-3 text-left text-[#409CFF] hover:bg-[#0A84FF]/10"
           >
-            <span className="block text-[10px] text-starlight-muted">{riseLabel}</span>
+            <span className="block text-[11px] text-starlight-muted">{riseLabel}</span>
             <span className="block text-xs font-semibold tabular-nums">{rise.timeLabel}</span>
           </button>
         )}
       </div>
 
       <div
+        data-canvas-reserve
         className="pointer-events-auto flex max-w-full items-center gap-2"
         onKeyDown={(event) => {
           if (!layersOpen || event.key !== 'Escape') return;

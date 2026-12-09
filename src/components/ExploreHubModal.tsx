@@ -57,6 +57,7 @@ import {
 } from '../lib/places';
 import { GUIDED_UNIVERSE_TOURS, type GuidedTourDef } from '../lib/toursEngine';
 import { CelestialThumbnail } from './CelestialThumbnail';
+import { useDialogFocus } from '../lib/useDialogFocus';
 
 export type ExploreTabId = 'planner' | 'events' | 'missions' | 'optics' | 'tours';
 
@@ -114,6 +115,7 @@ export function ExploreHubModal({
   onStartTour,
   onClose,
 }: ExploreHubModalProps) {
+  const dialogRef = useDialogFocus<HTMLDivElement>(open);
   const { place: observerPlace, weather: observerWeather, worldId } = observer;
   const { lat, lon } = observerPlace;
   const isEarth = worldId === 'earth';
@@ -406,6 +408,8 @@ export function ExploreHubModal({
   return (
     <div
       className="fixed inset-0 z-50 flex items-end justify-center bg-black/55 backdrop-blur-md sm:items-center sm:p-5"
+      ref={dialogRef}
+      tabIndex={-1}
       role="dialog"
       aria-modal="true"
       aria-label={lang === 'zh' ? '宇宙探索与观测规划中心' : 'Explore Universe Hub'}
@@ -447,6 +451,8 @@ export function ExploreHubModal({
                 key={item.id}
                 type="button"
                 onClick={() => setTab(item.id)}
+                aria-pressed={active}
+                title={lang === 'zh' ? item.labelZh : item.labelEn}
                 className={`flex h-7 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-[7px] px-3 text-[13px] font-medium transition-colors ${
                   active
                     ? 'bg-[#636366] text-white shadow-[0_1px_3px_rgba(0,0,0,0.35)]'
@@ -454,7 +460,7 @@ export function ExploreHubModal({
                 }`}
               >
                 <Icon className="h-3.5 w-3.5" />
-                <span>{lang === 'zh' ? item.labelZh : item.labelEn}</span>
+                <span className={active ? '' : 'max-sm:sr-only'}>{lang === 'zh' ? item.labelZh : item.labelEn}</span>
               </button>
             );
           })}
@@ -491,7 +497,7 @@ export function ExploreHubModal({
                     <div className="flex flex-wrap gap-4 font-mono text-xs text-starlight-muted tabular-nums">
                       {isEarth && (
                         <div>
-                          <span className="text-starlight-dim">{lang === 'zh' ? '所选小时云量 ' : 'Selected-hour clouds '}</span>
+                          <span className="text-starlight-dim">{lang === 'zh' ? '本小时云量 ' : 'Clouds this hour '}</span>
                           <span className="text-starlight">
                             {skyCondition.cloudPct !== null ? `${skyCondition.cloudPct}%` : lang === 'zh' ? '无数据' : 'Unavailable'}
                           </span>
@@ -499,12 +505,12 @@ export function ExploreHubModal({
                       )}
                       {skyCondition.moonPhasePct !== null && (
                         <div>
-                          <span className="text-starlight-dim">{lang === 'zh' ? '月球受照 ' : 'Moon lit '}</span>
+                          <span className="text-starlight-dim">{lang === 'zh' ? '月面受照 ' : 'Moon lit '}</span>
                           <span className="text-starlight">{skyCondition.moonPhasePct}%</span>
                         </div>
                       )}
                       <div>
-                        <span className="text-starlight-dim">{lang === 'zh' ? '太阳高度 ' : 'Sun Alt '}</span>
+                        <span className="text-starlight-dim">{lang === 'zh' ? '太阳高度 ' : 'Sun altitude '}</span>
                         <span className="text-starlight">{skyCondition.sunAltDeg?.toFixed(1) ?? '—'}°</span>
                       </div>
                     </div>
@@ -522,23 +528,24 @@ export function ExploreHubModal({
 
                 {/* Equipment Filter Row */}
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <div className="flex items-center gap-1.5">
+                  <div role="group" aria-label={lang === 'zh' ? '观测器材' : 'Equipment'} className="flex w-full items-center gap-0.5 rounded-[9px] bg-[#767680]/[0.24] p-0.5 sm:w-auto">
                     {(
                       [
-                        ['all', 'All Visible', '全部可见'],
-                        ['naked_eye', 'Naked Eye', '肉眼可见'],
-                        ['binoculars', 'Binoculars', '双筒望远镜'],
-                        ['telescope', 'Telescope', '天文望远镜'],
+                        ['all', 'All', '全部'],
+                        ['naked_eye', 'Naked eye', '肉眼'],
+                        ['binoculars', 'Binoculars', '双筒'],
+                        ['telescope', 'Telescope', '望远镜'],
                       ] as const
                     ).map(([id, en, zh]) => (
                       <button
                         key={id}
                         type="button"
                         onClick={() => setEquipFilter(id)}
-                        className={`rounded-md px-3 py-1.5 text-xs font-medium transition-colors ${
+                        aria-pressed={equipFilter === id}
+                        className={`h-7 flex-1 whitespace-nowrap rounded-[7px] px-3 text-[13px] font-medium transition-colors sm:flex-none ${
                           equipFilter === id
                             ? 'bg-[#636366] text-white shadow-[0_1px_3px_rgba(0,0,0,0.35)]'
-                            : 'text-starlight-muted hover:bg-white/[0.05] hover:text-starlight'
+                            : 'text-starlight hover:text-white'
                         }`}
                       >
                         {lang === 'zh' ? zh : en}
@@ -663,7 +670,7 @@ export function ExploreHubModal({
                             <div className="truncate text-xs font-medium text-starlight hover:text-[#409CFF]">
                               {lang === 'zh' ? obj.nameZh : obj.nameEn}
                             </div>
-                            <div className="font-mono text-[10px] text-starlight-dim tabular-nums">
+                            <div className="font-mono text-[11px] text-starlight-dim tabular-nums">
                               {!snap.positionAvailable
                                 ? snap.visibilityLabel
                                 : `${snap.altDeg >= 0 ? '+' : ''}${snap.altDeg.toFixed(0)}° · ${compassLabel(snap.azDeg, lang)} · ${snap.distanceText}`}
@@ -754,7 +761,7 @@ export function ExploreHubModal({
                     </div>
 
                     <div className="mt-3 flex items-center justify-between border-t border-white/[0.06] pt-3">
-                      <span className="font-mono text-[10px] text-starlight-dim">
+                      <span className="font-mono text-[11px] text-starlight-dim">
                         {lang === 'zh' ? ev.provenanceZh : ev.provenanceEn}
                       </span>
                       <div className="flex items-center gap-2">
@@ -809,12 +816,12 @@ export function ExploreHubModal({
                         <div className="truncate font-display text-sm font-semibold text-starlight">
                           {lang === 'zh' ? m.nameZh : m.nameEn}
                         </div>
-                        <div className="mt-0.5 truncate font-mono text-[10px] text-starlight-dim">
+                        <div className="mt-0.5 truncate font-mono text-[11px] text-starlight-dim">
                           {m.agency} · {m.launchDateIso.slice(0, 4)}
                         </div>
                       </div>
                       <span
-                        className={`shrink-0 font-mono text-[10px] ${
+                        className={`shrink-0 font-mono text-[11px] ${
                           m.status === 'active'
                             ? 'text-[#30D158]'
                             : m.status === 'en_route'
@@ -874,7 +881,7 @@ export function ExploreHubModal({
                           onSelectWorld('jwst_l2');
                           onClose();
                         }}
-                        className="rounded-lg border border-[#5E5CE6]/40 bg-[#5E5CE6]/15 px-3.5 py-2 text-xs font-medium text-[#7D7AFF] hover:bg-[#5E5CE6]/25"
+                        className="rounded-lg border border-[#5E5CE6]/40 bg-[#5E5CE6]/15 px-3.5 py-2 text-xs font-medium text-[#8E8CFF] hover:bg-[#5E5CE6]/25"
                       >
                         {lang === 'zh' ? '切换到 L2 深空视角' : 'Observe from JWST L2'}
                       </button>
@@ -1016,6 +1023,7 @@ export function ExploreHubModal({
                       max={400}
                       step={5}
                       value={apertureMm}
+                      aria-label={lang === 'zh' ? '口径' : 'Aperture'}
                       onChange={(e) => setApertureMm(Number(e.target.value))}
                       className="mt-2 w-full accent-[#0A84FF]"
                     />
@@ -1032,6 +1040,7 @@ export function ExploreHubModal({
                       max={3500}
                       step={25}
                       value={focalLengthMm}
+                      aria-label={lang === 'zh' ? '焦距' : 'Focal length'}
                       onChange={(e) => setFocalLengthMm(Number(e.target.value))}
                       className="mt-2 w-full accent-[#0A84FF]"
                     />
@@ -1098,40 +1107,40 @@ export function ExploreHubModal({
                 {/* Computed Optical Telemetry Grid */}
                 <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
                   <div className="rounded-lg border border-white/[0.06] bg-[#2C2C2E] p-3">
-                    <div className="text-[10px] text-starlight-dim">{lang === 'zh' ? '放大倍率' : 'Magnification'}</div>
+                    <div className="text-[11px] text-starlight-dim">{lang === 'zh' ? '放大倍率' : 'Magnification'}</div>
                     <div className={`mt-1 font-mono text-sm font-semibold tabular-nums ${opticalMetrics.overMagnified ? 'text-[#FF9F0A]' : 'text-starlight'}`}>
                       {opticalMetrics.magnification.toFixed(0)}×
                     </div>
-                    <div className="font-mono text-[10px] text-starlight-dim">
+                    <div className="font-mono text-[11px] text-starlight-dim">
                       max {opticalMetrics.maxUsefulMag}×
                     </div>
                   </div>
                   <div className="rounded-lg border border-white/[0.06] bg-[#2C2C2E] p-3">
-                    <div className="text-[10px] text-starlight-dim">{lang === 'zh' ? '目镜真实视场' : 'Eyepiece TFOV'}</div>
+                    <div className="text-[11px] text-starlight-dim">{lang === 'zh' ? '目镜真实视场' : 'Eyepiece TFOV'}</div>
                     <div className="mt-1 font-mono text-sm font-semibold text-[#409CFF] tabular-nums">
                       {opticalMetrics.tfovDeg >= 1
                         ? `${opticalMetrics.tfovDeg.toFixed(2)}°`
                         : `${opticalMetrics.tfovArcmin.toFixed(1)}′`}
                     </div>
-                    <div className="font-mono text-[10px] text-starlight-dim">
+                    <div className="font-mono text-[11px] text-starlight-dim">
                       f/{opticalMetrics.focalRatio.toFixed(1)} · EP {opticalMetrics.exitPupilMm.toFixed(1)}mm
                     </div>
                   </div>
                   <div className="rounded-lg border border-white/[0.06] bg-[#2C2C2E] p-3">
-                    <div className="text-[10px] text-starlight-dim">{lang === 'zh' ? '道斯衍射极限' : 'Dawes Limit'}</div>
+                    <div className="text-[11px] text-starlight-dim">{lang === 'zh' ? '道斯衍射极限' : 'Dawes Limit'}</div>
                     <div className="mt-1 font-mono text-sm font-semibold text-starlight tabular-nums">
                       {opticalMetrics.dawesLimitArcsec.toFixed(2)}″
                     </div>
-                    <div className="font-mono text-[10px] text-starlight-dim">
+                    <div className="font-mono text-[11px] text-starlight-dim">
                       Lim mag {opticalMetrics.limitingMagDarkSky.toFixed(1)}
                     </div>
                   </div>
                   <div className="rounded-lg border border-white/[0.06] bg-[#2C2C2E] p-3">
-                    <div className="text-[10px] text-starlight-dim">{lang === 'zh' ? '相机解析率' : 'Plate Scale'}</div>
-                    <div className="mt-1 font-mono text-sm font-semibold text-[#7D7AFF] tabular-nums">
+                    <div className="text-[11px] text-starlight-dim">{lang === 'zh' ? '相机解析率' : 'Plate Scale'}</div>
+                    <div className="mt-1 font-mono text-sm font-semibold text-[#8E8CFF] tabular-nums">
                       {opticalMetrics.imageScaleArcsecPerPx.toFixed(2)}″/px
                     </div>
-                    <div className="font-mono text-[10px] text-starlight-dim">
+                    <div className="font-mono text-[11px] text-starlight-dim">
                       {(opticalMetrics.sensorFovWidthArcmin / 60).toFixed(2)}° × {(opticalMetrics.sensorFovHeightArcmin / 60).toFixed(2)}°
                     </div>
                   </div>
@@ -1216,7 +1225,7 @@ export function ExploreHubModal({
                   </g>
                 </svg>
 
-                <div className="mt-3 flex flex-wrap justify-center gap-4 font-mono text-[10px] text-starlight-muted">
+                <div className="mt-3 flex flex-wrap justify-center gap-4 font-mono text-[11px] text-starlight-muted">
                   <span className="flex items-center gap-1.5">
                     <span className="inline-block h-2 w-2 rounded-full border border-[#0A84FF]" />
                     {lang === 'zh' ? '目镜视场圈' : 'Eyepiece TFOV'}

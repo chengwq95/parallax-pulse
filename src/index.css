@@ -18,12 +18,12 @@
   /* Labels */
   --color-starlight: #F5F5F7;
   --color-starlight-muted: #98989D;
-  --color-starlight-dim: #6E6E73;
+  --color-starlight-dim: #949499;
 
   /* Tints */
   --color-celestial: #0A84FF;
   --color-solar: #FF9F0A;
-  --color-astral: #7D7AFF;
+  --color-astral: #8E8CFF;
   --color-horizon-ok: #30D158;
 }
 
@@ -53,9 +53,19 @@
   }
 }
 
+/* Fixed-width figures keep changing numbers steady. San Francisco does this
+   cleanly, but Inter's tabular set also widens hyphens and minus signs, so
+   other platforms keep proportional figures. -apple-system-body is a font
+   keyword only Apple's WebKit understands. */
 .tabular-nums,
 .font-mono {
-  font-variant-numeric: tabular-nums;
+  font-variant-numeric: normal;
+}
+@supports (font: -apple-system-body) {
+  .tabular-nums,
+  .font-mono {
+    font-variant-numeric: tabular-nums;
+  }
 }
 
 h1, h2, h3, .font-display {

@@ -34,7 +34,6 @@ import {
   X,
 } from 'lucide-react';
 import type { ExploreTabId } from './components/ExploreHubModal';
-import { InspectorPanel } from './components/InspectorPanel';
 import { SkyObservationControls } from './components/SkyObservationControls';
 import type {
   Solar3DLayerOptions,
@@ -140,6 +139,7 @@ const CelestialExplorerModal = lazy(() => import('./components/CelestialExplorer
 const CommandPalette = lazy(() => import('./components/CommandPalette').then((module) => ({ default: module.CommandPalette })));
 const ExploreHubModal = lazy(() => import('./components/ExploreHubModal').then((module) => ({ default: module.ExploreHubModal })));
 const LocationExplorerModal = lazy(() => import('./components/LocationExplorerModal').then((module) => ({ default: module.LocationExplorerModal })));
+const InspectorPanel = lazy(() => import('./components/InspectorPanel').then((module) => ({ default: module.InspectorPanel })));
 const PostcardModal = lazy(() => import('./components/PostcardModal').then((module) => ({ default: module.PostcardModal })));
 const RenderQualityPanel = lazy(() => import('./components/RenderQualityPanel').then((module) => ({ default: module.RenderQualityPanel })));
 const loadSolarSystemViewport = () => import('./components/SolarSystem3DViewport')
@@ -912,6 +912,7 @@ export default function App() {
                 starTrailSpanMinutes,
                 starTrailOpacity,
                 observerWorldId: s.observer.worldId,
+                reservedRects: collectReservedRects(canvas),
               });
               hitTargetsRef.current = out.hitTargets;
               if (syncSkyHud && now - lastUiSyncRef.current > 65) {
@@ -1794,8 +1795,8 @@ export default function App() {
             aria-haspopup="dialog"
             className="flex h-10 shrink-0 items-center gap-1 rounded-[9px] px-2 text-[13px] font-medium text-[#409CFF]"
           >
-            <PanelRight className="h-3.5 w-3.5" />
-            <span>{lang === 'zh' ? '数据' : 'Data'}</span>
+            <PanelRight className="h-4 w-4" />
+            <span className="max-[399px]:sr-only">{lang === 'zh' ? '数据' : 'Data'}</span>
           </button>
         </div>
       )}
@@ -1875,7 +1876,7 @@ export default function App() {
                   {globeCanRotate ? t.dragToRotateGlobe : t.scaleExperience}
                 </p>
                 {frameState.mapOverview && (
-                  <p className="mt-1 text-[10px] text-[#409CFF]">{lang === 'zh' ? '概览底图' : 'Overview map'}</p>
+                  <p className="mt-1 text-[11px] text-[#409CFF]">{lang === 'zh' ? '概览底图' : 'Overview map'}</p>
                 )}
               </div>
             )}
@@ -1883,7 +1884,7 @@ export default function App() {
             {/* Top-Left Contextual Observatory Readout + Observe From Anywhere World Switcher */}
             {(viewMode === 'sky' || (viewMode === 'solar3d' && !solarDockCollapsed)) && (
             <div className="pointer-events-none absolute left-3 top-3.5 z-20 flex max-w-[calc(100%-9rem)] flex-col gap-1 sm:left-4">
-              <div className="pointer-events-auto flex flex-wrap items-center gap-x-2 gap-y-1 text-xs">
+              <div data-canvas-reserve className="pointer-events-auto flex w-fit max-w-full flex-wrap items-center gap-x-2 gap-y-1 text-xs">
                 {viewMode === 'sky' && (
                   <div className="relative">
                     <button
@@ -1895,7 +1896,7 @@ export default function App() {
                       aria-expanded={worldMenuOpen}
                       className={`flex min-h-11 items-center gap-1.5 rounded-lg border px-2 font-mono text-[11px] font-medium transition-colors ${
                         observerWorldId !== 'earth'
-                          ? 'border-[#5E5CE6]/50 bg-[#5E5CE6]/15 text-[#7D7AFF]'
+                          ? 'border-[#5E5CE6]/50 bg-[#5E5CE6]/15 text-[#8E8CFF]'
                           : 'border-white/[0.1] glass text-[#409CFF] hover:border-[#0A84FF]/40'
                       }`}
                       title={lang === 'zh' ? '切换观测星球（月球/火星/木卫二/土卫六/L2）' : 'Observe From Anywhere'}
@@ -1911,7 +1912,7 @@ export default function App() {
 
                     {worldMenuOpen && (
                       <div className="absolute left-0 top-full z-40 mt-1 max-h-[min(40dvh,18rem)] w-56 overflow-y-auto rounded-xl border border-white/[0.1] bg-[#2C2C2E] p-1.5 shadow-2xl">
-                        <div className="px-2.5 py-1 font-mono text-[10px] text-starlight-dim">
+                        <div className="px-2.5 py-1 font-mono text-[11px] text-starlight-dim">
                           {lang === 'zh' ? '切换观测星球' : 'Observe From Anywhere'}
                         </div>
                         {OBSERVER_WORLDS.map((w) => {
@@ -1928,7 +1929,7 @@ export default function App() {
                               }`}
                             >
                               <span className="font-medium">{lang === 'zh' ? w.nameZh : w.nameEn}</span>
-                              <span className="font-mono text-[10px] text-starlight-dim">
+                              <span className="font-mono text-[11px] text-starlight-dim">
                                 {w.hasAtmosphere
                                   ? lang === 'zh'
                                     ? '大气'
@@ -2004,7 +2005,7 @@ export default function App() {
                     </div>
                   )}
                   {observerWorldId !== 'earth' && (
-                    <div className="text-[10px] text-[#7D7AFF]/90">
+                    <div className="text-[11px] text-[#8E8CFF]/90">
                       {lang === 'zh'
                         ? getWorldProfile(observerWorldId).environmentDisclosureZh
                         : getWorldProfile(observerWorldId).environmentDisclosureEn}
@@ -2236,7 +2237,7 @@ export default function App() {
               {sharePopover && (
                 <div className="absolute right-0 top-full z-40 mt-2 w-80 max-w-[calc(100vw-2rem)] rounded-xl border border-white/[0.1] bg-[#2C2C2E] p-3 shadow-2xl">
                   <div className="mb-2 flex items-center justify-between gap-2">
-                    <span className="font-mono text-[10px] text-[#409CFF]">
+                    <span className="font-mono text-[11px] text-[#409CFF]">
                       {sharePopover.copied
                         ? lang === 'zh'
                           ? '观测视图链接已复制'
@@ -2283,7 +2284,7 @@ export default function App() {
               <div className="pointer-events-auto absolute left-1/2 top-16 z-30 w-[min(560px,calc(100%-2rem))] -translate-x-1/2 rounded-xl border border-[#0A84FF]/35 glass px-4 py-3 shadow-2xl">
                 <div className="flex items-start justify-between gap-3">
                   <div className="min-w-0">
-                    <div className="font-mono text-[10px] text-[#409CFF]">
+                    <div className="font-mono text-[11px] text-[#409CFF]">
                       {lang === 'zh' ? activeTour.tour.titleZh : activeTour.tour.titleEn} ·{' '}
                       {activeTour.stopIdx + 1}/{activeTour.tour.stops.length}
                     </div>
@@ -2402,7 +2403,7 @@ export default function App() {
                   >
                     <MapPin className="h-4 w-4 shrink-0 text-[#409CFF]" />
                     <span className="min-w-0">
-                      <span className="block text-[10px] text-starlight-muted">{t.scaleOrigin}</span>
+                      <span className="block text-[11px] text-starlight-muted">{t.scaleOrigin}</span>
                       <span className="block truncate text-xs font-semibold text-starlight">{placeDisplayName(fromPlace, lang)}</span>
                     </span>
                   </button>
@@ -2418,7 +2419,7 @@ export default function App() {
                       ? <Crosshair className="h-4 w-4 shrink-0 text-solar" />
                       : <MapPin className="h-4 w-4 shrink-0 text-solar" />}
                     <span className="min-w-0">
-                      <span className="block text-[10px] text-starlight-muted">{t.scaleDestination}</span>
+                      <span className="block text-[11px] text-starlight-muted">{t.scaleDestination}</span>
                       <span className="block truncate text-xs font-semibold text-starlight">{placeDisplayName(toPlace, lang)}</span>
                     </span>
                   </button>
@@ -2765,7 +2766,7 @@ export default function App() {
                     onClick={() => setSolarAutopilot((a) => !a)}
                     className={`flex min-h-11 items-center gap-1.5 rounded-xl lg:min-h-8 px-2.5 py-1.5 text-[11px] font-medium ring-1 transition-colors whitespace-nowrap ${
                       solarAutopilot
-                        ? 'bg-[#5E5CE6]/20 text-[#7D7AFF] ring-[#5E5CE6]/40'
+                        ? 'bg-[#5E5CE6]/20 text-[#8E8CFF] ring-[#5E5CE6]/40'
                         : 'bg-[#2C2C2E] text-starlight-muted ring-white/[0.06] hover:text-starlight'
                     }`}
                     title={lang === 'zh' ? '切换电影级自动环绕巡航' : 'Toggle Cinematic Autopilot Orbit'}
@@ -2800,7 +2801,7 @@ export default function App() {
                       key={b.id}
                       type="button"
                       onClick={() => solar3DRef.current?.applyCameraBookmark(b.bookmark)}
-                      className="min-h-11 rounded-lg bg-[#2C2C2E] px-2 font-mono lg:min-h-8 text-[10px] font-medium text-[#FF9F0A] ring-1 ring-[#FF9F0A]/30 hover:bg-[#FF9F0A]/15"
+                      className="min-h-11 rounded-lg bg-[#2C2C2E] px-2 font-mono lg:min-h-8 text-[11px] font-medium text-[#FF9F0A] ring-1 ring-[#FF9F0A]/30 hover:bg-[#FF9F0A]/15"
                       title={lang === 'zh' ? '恢复已保存机位' : 'Restore saved camera bookmark'}
                     >
                       {b.label}
@@ -2876,37 +2877,41 @@ export default function App() {
         {!fullscreenMode && desktopInspectorOpen && (
           <aside id="desktop-inspector" aria-label={lang === 'zh' ? '观测数据' : 'Observation data'}
             className="hidden w-[356px] shrink-0 border-l border-white/[0.08] bg-[#1C1C1E] lg:flex lg:flex-col">
-            <InspectorPanel
-              mode={viewMode}
-              lang={lang}
-              fromPlace={displaySite.place}
-              toPlace={toPlace}
-              fromWeather={displaySite.weather}
-              observerWorldId={displaySite.worldId}
-              toWeather={toWeather}
-              observationDate={observationDate}
-              selectedSnapshot={selectedSnapshot}
-              distanceKm={distanceKm}
-              altitudeKm={altitudeKm}
-              bothInFrame={scaleBothInFrame}
-              scaleLabel={stageLabels[stageKey]}
-              mapMode={mapMode}
-              onMapModeChange={setMapMode}
-              onOpenLocationPicker={(slot) => setLocationModalSlot(slot)}
-              onSwapPlaces={() => {
-                if (toPlace.kind !== 'earth') return;
-                setFromPlace(toPlace);
-                setToPlace(fromPlace);
-              }}
-              onOpenCatalog={() => setCatalogOpen(true)}
-              onCenterInSky={() => {
-                setViewMode('sky');
-                slewToObject(selectedObjectId, new Date(obsDateMsRef.current), 54);
-              }}
-              onFocusIn3D={handleFocusIn3D}
-              onViewInCosmicScale={(id) => handleSelectCelestial(id, true)}
-              onJumpToTime={handleJumpToTime}
-            />
+            <Suspense fallback=<div role="status" className="p-5 text-xs text-starlight-muted">{lang === 'zh' ? '正在加载…' : 'Loading…'}</div>>
+              <Suspense fallback=<div role="status" className="p-5 text-xs text-starlight-muted">{lang === 'zh' ? '正在加载…' : 'Loading…'}</div>>
+                <InspectorPanel
+                  mode={viewMode}
+                  lang={lang}
+                  fromPlace={displaySite.place}
+                  toPlace={toPlace}
+                  fromWeather={displaySite.weather}
+                  observerWorldId={displaySite.worldId}
+                  toWeather={toWeather}
+                  observationDate={observationDate}
+                  selectedSnapshot={selectedSnapshot}
+                  distanceKm={distanceKm}
+                  altitudeKm={altitudeKm}
+                  bothInFrame={scaleBothInFrame}
+                  scaleLabel={stageLabels[stageKey]}
+                  mapMode={mapMode}
+                  onMapModeChange={setMapMode}
+                  onOpenLocationPicker={(slot) => setLocationModalSlot(slot)}
+                  onSwapPlaces={() => {
+                    if (toPlace.kind !== 'earth') return;
+                    setFromPlace(toPlace);
+                    setToPlace(fromPlace);
+                  }}
+                  onOpenCatalog={() => setCatalogOpen(true)}
+                  onCenterInSky={() => {
+                    setViewMode('sky');
+                    slewToObject(selectedObjectId, new Date(obsDateMsRef.current), 54);
+                  }}
+                  onFocusIn3D={handleFocusIn3D}
+                  onViewInCosmicScale={(id) => handleSelectCelestial(id, true)}
+                  onJumpToTime={handleJumpToTime}
+                />
+              </Suspense>
+            </Suspense>
           </aside>
         )}
       </div>
@@ -2915,7 +2920,7 @@ export default function App() {
       {mobileInspectorOpen && (
         <div
           ref={mobileInspectorRef}
-          className="fixed inset-0 z-40 flex justify-end bg-[#000000]/75 backdrop-blur-sm lg:hidden"
+          className="fixed inset-0 z-40 flex justify-end bg-black/55 backdrop-blur-md lg:hidden"
           onClick={(e) => {
             if (e.target === e.currentTarget) setMobileInspectorOpen(false);
           }}
@@ -2928,7 +2933,7 @@ export default function App() {
           >
             <div className="flex items-center justify-between border-b border-white/[0.08] px-5 py-3.5">
               <span id="mobile-inspector-title" className="font-display text-sm font-semibold text-starlight">
-                {lang === 'zh' ? '观测数据面板' : 'Observatory Inspector'}
+                {lang === 'zh' ? '观测数据' : 'Data'}
               </span>
               <button
                 type="button"

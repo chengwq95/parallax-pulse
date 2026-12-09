@@ -164,7 +164,7 @@ export function TimePlaybackDock({
   const fieldClass = 'h-11 w-full min-w-0 rounded-lg bg-[#2C2C2E] px-2.5 text-base text-starlight ring-1 ring-white/[0.08] [color-scheme:dark] lg:text-sm';
   const scrubber = (
     <>
-      <span className="text-[10px] text-starlight-muted tabular-nums">00:00</span>
+      <span className="text-[11px] text-starlight-muted tabular-nums">00:00</span>
       <input
         type="range"
         min={0}
@@ -175,7 +175,7 @@ export function TimePlaybackDock({
         aria-valuetext={isoLocalTime}
         className="obs-slider h-9 min-w-0 flex-1"
       />
-      <span className="text-[10px] text-starlight-muted tabular-nums">24:00</span>
+      <span className="text-[11px] text-starlight-muted tabular-nums">24:00</span>
     </>
   );
 

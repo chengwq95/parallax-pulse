@@ -32,6 +32,23 @@ export default defineConfig(() => {
         },
       },
     ],
+    build: {
+      // The largest chunk is the 3D Solar System (three.js), which only loads
+      // when that view is opened; everything on first load is well below this.
+      chunkSizeWarningLimit: 550,
+      rolldownOptions: {
+        output: {
+          // Libraries change far less often than the app, so they get their own
+          // long-lived cache entries: an app update does not re-download them.
+          codeSplitting: {
+            groups: [
+              { name: 'react', test: /node_modules[\\/](react|react-dom|scheduler)[\\/]/ },
+              { name: 'astronomy', test: /node_modules[\\/]astronomy-engine[\\/]/ },
+            ],
+          },
+        },
+      },
+    },
     resolve: {
       alias: {
         '@': import.meta.dirname,

@@ -116,7 +116,7 @@ export const SPACE_MISSIONS: SpaceMissionDef[] = [
       { year: '1989', labelEn: 'Neptune & Triton closest approach', labelZh: '飞掠海王星与海卫一' },
       { year: '2018', labelEn: 'Entered interstellar medium', labelZh: '穿越日球层顶进入星际空间' },
     ],
-    color: '#7D7AFF',
+    color: '#8E8CFF',
     interstellarRef: {
       epochIso: '2026-01-01T00:00:00Z',
       distAUAtEpoch: 141.3,

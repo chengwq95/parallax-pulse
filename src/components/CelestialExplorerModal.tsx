@@ -25,6 +25,7 @@ import {
   placeDisplayName,
 } from '../lib/places';
 import { CelestialThumbnail } from './CelestialThumbnail';
+import { useDialogFocus } from '../lib/useDialogFocus';
 
 interface CelestialExplorerModalProps {
   open: boolean;
@@ -74,6 +75,7 @@ export function CelestialExplorerModal({
   onSelectObject,
   onClose,
 }: CelestialExplorerModalProps) {
+  const dialogRef = useDialogFocus<HTMLDivElement>(open);
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState<AtlasCategoryFilter>('all');
   const [onlyVisible, setOnlyVisible] = useState(false);
@@ -175,6 +177,8 @@ export function CelestialExplorerModal({
   return (
     <div
       className="fixed inset-0 z-50 flex items-end justify-center bg-black/55 backdrop-blur-md sm:items-center sm:p-6"
+      ref={dialogRef}
+      tabIndex={-1}
       role="dialog"
       aria-modal="true"
       aria-label={lang === 'zh' ? '天体百科与物理对比图集' : 'Celestial Atlas & Comparison'}
@@ -325,7 +329,7 @@ export function CelestialExplorerModal({
                           <div className="truncate font-display text-sm font-semibold text-starlight">
                             {lang === 'zh' ? obj.nameZh : obj.nameEn}
                           </div>
-                          <div className="truncate font-mono text-[10px] text-starlight-dim">
+                          <div className="truncate font-mono text-[11px] text-starlight-dim">
                             {obj.designation}
                           </div>
                         </div>
@@ -371,7 +375,7 @@ export function CelestialExplorerModal({
                         <dt className="text-starlight-dim">{lang === 'zh' ? '周期 / 状态' : 'Period / Frame'}</dt>
                         <dd className="font-mono text-starlight tabular-nums">{metrics.periodLabel}</dd>
                       </div>
-                      <div className="pt-1 text-[10px] text-starlight-dim">
+                      <div className="pt-1 text-[11px] text-starlight-dim">
                         {lang === 'zh' ? '数据来源：' : 'Source: '}
                         {metrics.provenance}
                       </div>
@@ -493,7 +497,7 @@ export function CelestialExplorerModal({
                         title={lang === 'zh' ? '加入物理对比（最多3个）' : 'Add to comparison (up to 3)'}
                         className={`flex h-7 w-7 items-center justify-center rounded-full transition-colors ${
                           isCompared
-                            ? 'bg-[#5E5CE6]/15 text-[#7D7AFF]'
+                            ? 'bg-[#5E5CE6]/15 text-[#8E8CFF]'
                             : 'bg-[#3A3A3C] text-starlight-muted hover:text-starlight'
                         }`}
                       >

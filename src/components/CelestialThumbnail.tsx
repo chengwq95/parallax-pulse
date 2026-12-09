@@ -299,7 +299,7 @@ export function CelestialThumbnail({
       {obj.category === 'exotic' && (
         <>
           <ellipse cx="32" cy="32" rx="24" ry="7.5" transform="rotate(-18 32 32)" fill="none" stroke={obj.color} strokeOpacity="0.72" strokeWidth="3" />
-          <circle cx="32" cy="32" r="11" fill="none" stroke={obj.accentColor || '#7D7AFF'} strokeOpacity="0.65" strokeWidth="2.2" />
+          <circle cx="32" cy="32" r="11" fill="none" stroke={obj.accentColor || '#8E8CFF'} strokeOpacity="0.65" strokeWidth="2.2" />
           <circle cx="32" cy="32" r="8.2" fill="#05070D" />
           {obj.id === 'crab-pulsar' && (
             <>

@@ -38,7 +38,7 @@ Sky → Solar System → Universe (Far Enough) → Explore → Atlas
   ![The celestial atlas](docs/images/atlas.jpg)
 
 - **Search and share**: press `⌘K` / `Ctrl+K` to search for any object or place. Share links keep the view, place, time and target.
-- **English / Chinese** interface, and works on desktop and phone.
+- **English / Chinese** interface that follows your browser language (or add `?lang=zh` / `?lang=en` to a link), and works on desktop and phone.
 
 ## What to try
 
@@ -63,6 +63,7 @@ Sky → Solar System → Universe (Far Enough) → Explore → Atlas
 **Real**
 
 - Planet, Sun and Moon positions come from [astronomy-engine](https://github.com/cosinekitty/astronomy) for the chosen date and place, including the Moon's phase and brightness.
+- Asteroids, dwarf planets and comets get their brightness from published JPL photometric parameters, so the planner only suggests what you can actually see. Anything fainter than the naked eye is drawn as a hollow marker.
 - Distances and compass bearings on Earth use great-circle maths. Light-travel time uses the exact speed of light.
 - "Both in frame" in Far Enough comes from the real separation of the two places and the camera's field of view.
 - The day and night sides of Earth follow the real position of the Sun.

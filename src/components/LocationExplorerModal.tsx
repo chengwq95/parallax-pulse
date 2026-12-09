@@ -70,6 +70,7 @@ import {
   type PrecisionMapStyle,
   type PrecisionWorldMapHandle,
 } from './PrecisionWorldMap';
+import { useDialogFocus } from '../lib/useDialogFocus';
 
 interface LocationExplorerModalProps {
   open: boolean;
@@ -139,6 +140,7 @@ export function LocationExplorerModal({
   onSelect,
   onClose,
 }: LocationExplorerModalProps) {
+  const dialogRef = useDialogFocus<HTMLDivElement>(open);
   const t = COPY[lang];
   const mapHandleRef = useRef<PrecisionWorldMapHandle>(null);
   const searchInputRef = useRef<HTMLInputElement>(null);
@@ -627,7 +629,7 @@ export function LocationExplorerModal({
           <div className="truncate text-xs font-medium text-starlight">
             {placeDisplayName(item, lang)}
           </div>
-          <div className="mt-0.5 truncate font-mono text-[10px] text-starlight-dim tabular-nums">
+          <div className="mt-0.5 truncate font-mono text-[11px] text-starlight-dim tabular-nums">
             {item.countryEn ? `${lang === 'zh' ? item.countryZh || item.countryEn : item.countryEn} · ` : ''}
             {item.lat.toFixed(4)}°, {item.lon.toFixed(4)}°
           </div>
@@ -651,6 +653,8 @@ export function LocationExplorerModal({
       className={`fixed inset-0 z-50 flex items-center justify-center bg-black/55 backdrop-blur-md ${
         isFullscreen ? 'p-0' : 'p-0 sm:p-4 lg:p-6'
       }`}
+      ref={dialogRef}
+      tabIndex={-1}
       role="dialog"
       aria-modal="true"
       aria-label={editing === 'from' ? 'Select observer location' : 'Select distant target'}
@@ -785,7 +789,7 @@ export function LocationExplorerModal({
                       <div className="space-y-1 px-2 py-1">
                         {favorites.length > 0 && (
                           <>
-                            <div className="px-2 py-1 text-[10px] font-medium text-[#FF9F0A]">
+                            <div className="px-2 py-1 text-[11px] font-medium text-[#FF9F0A]">
                               {lang === 'zh' ? '收藏地点' : 'Favourites'}
                             </div>
                             {favorites.slice(0, 3).map((item, idx) => (
@@ -798,7 +802,7 @@ export function LocationExplorerModal({
                                 <span className="truncate font-medium text-starlight">
                                   {placeDisplayName(item, lang)}
                                 </span>
-                                <span className="shrink-0 font-mono text-[10px] text-starlight-dim tabular-nums">
+                                <span className="shrink-0 font-mono text-[11px] text-starlight-dim tabular-nums">
                                   {item.lat.toFixed(3)}°, {item.lon.toFixed(3)}°
                                 </span>
                               </button>
@@ -807,7 +811,7 @@ export function LocationExplorerModal({
                         )}
                         {recents.length > 0 && (
                           <>
-                            <div className="px-2 py-1 text-[10px] font-medium text-starlight-muted">
+                            <div className="px-2 py-1 text-[11px] font-medium text-starlight-muted">
                               {lang === 'zh' ? '最近访问' : 'Recent locations'}
                             </div>
                             {recents.slice(0, 4).map((item, idx) => (
@@ -820,7 +824,7 @@ export function LocationExplorerModal({
                                 <span className="truncate text-starlight">
                                   {placeDisplayName(item, lang)}
                                 </span>
-                                <span className="shrink-0 font-mono text-[10px] text-starlight-dim tabular-nums">
+                                <span className="shrink-0 font-mono text-[11px] text-starlight-dim tabular-nums">
                                   {item.lat.toFixed(3)}°, {item.lon.toFixed(3)}°
                                 </span>
                               </button>
@@ -871,7 +875,7 @@ export function LocationExplorerModal({
                                   (lang === 'zh' ? '地理坐标点' : 'Geographic point')}
                               </div>
                             </div>
-                            <span className="shrink-0 font-mono text-[10px] text-starlight-muted tabular-nums">
+                            <span className="shrink-0 font-mono text-[11px] text-starlight-muted tabular-nums">
                               {item.lat.toFixed(4)}°, {item.lon.toFixed(4)}°
                             </span>
                           </button>
@@ -1024,7 +1028,7 @@ export function LocationExplorerModal({
                                 {lang === 'zh' ? item.zh : item.en}
                               </span>
                             </div>
-                            <div className="pl-4 text-[10px] text-starlight-dim">
+                            <div className="pl-4 text-[11px] text-starlight-dim">
                               {lang === 'zh' ? item.noteZh : item.noteEn}
                             </div>
                           </div>
@@ -1046,7 +1050,7 @@ export function LocationExplorerModal({
                   </div>
 
                   {overlays.eclipses && eclipseData && (
-                    <div className="mt-2.5 border-t border-white/[0.08] pt-2 font-mono text-[10px] text-starlight-muted space-y-1">
+                    <div className="mt-2.5 border-t border-white/[0.08] pt-2 font-mono text-[11px] text-starlight-muted space-y-1">
                       {eclipseData.solar && (
                         <div>
                           <span className="text-[#FFD60A]">Solar ({eclipseData.solar.kind}): </span>
@@ -1111,7 +1115,7 @@ export function LocationExplorerModal({
             </div>
 
             {/* FLOATING BOTTOM-CENTER: LIVE CURSOR COORDINATES & ZOOM TELEMETRY */}
-            <div className="pointer-events-none absolute bottom-2 left-1/2 z-[480] hidden -translate-x-1/2 rounded-lg border border-white/[0.1] glass px-3 py-1 font-mono text-[10px] text-starlight-muted tabular-nums sm:block">
+            <div className="pointer-events-none absolute bottom-2 left-1/2 z-[480] hidden -translate-x-1/2 rounded-lg border border-white/[0.1] glass px-3 py-1 font-mono text-[11px] text-starlight-muted tabular-nums sm:block">
               {hoverCoord ? (
                 <>
                   {Math.abs(hoverCoord.lat).toFixed(6)}°{hoverCoord.lat >= 0 ? 'N' : 'S'},{' '}
@@ -1164,7 +1168,7 @@ export function LocationExplorerModal({
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center gap-1.5 text-xs text-[#409CFF]">
                         <MapPin className="h-3.5 w-3.5 shrink-0" />
-                        <span className="truncate font-mono text-[10px]">
+                        <span className="truncate font-mono text-[11px]">
                           {resolvingPin
                             ? lang === 'zh'
                               ? '正在解析地理与高程数据…'
@@ -1240,7 +1244,7 @@ export function LocationExplorerModal({
                       <form onSubmit={handleApplyCustomCoords} className="space-y-2.5 pt-1">
                         <div className="grid grid-cols-2 gap-2">
                           <div>
-                            <label className="text-[10px] text-starlight-dim" htmlFor="prec-lat">
+                            <label className="text-[11px] text-starlight-dim" htmlFor="prec-lat">
                               Latitude (−90..+90)
                             </label>
                             <input
@@ -1254,7 +1258,7 @@ export function LocationExplorerModal({
                             />
                           </div>
                           <div>
-                            <label className="text-[10px] text-starlight-dim" htmlFor="prec-lon">
+                            <label className="text-[11px] text-starlight-dim" htmlFor="prec-lon">
                               Longitude (−180..+180)
                             </label>
                             <input
@@ -1310,7 +1314,7 @@ export function LocationExplorerModal({
                   {/* Elevation & Local Time Zone */}
                   <div className="grid grid-cols-2 gap-3 border-t border-white/[0.08] pt-3.5">
                     <div>
-                      <div className="flex items-center gap-1 text-[10px] text-starlight-dim">
+                      <div className="flex items-center gap-1 text-[11px] text-starlight-dim">
                         <Mountain className="h-3 w-3" />
                         <span>{lang === 'zh' ? '海拔' : 'Elevation'}</span>
                       </div>
@@ -1319,7 +1323,7 @@ export function LocationExplorerModal({
                           ? `${activePlace.elevationM.toLocaleString()} m`
                           : '—'}
                       </div>
-                      <div className="mt-0.5 text-[10px] text-starlight-dim">
+                      <div className="mt-0.5 text-[11px] text-starlight-dim">
                         {typeof activePlace.elevationM === 'number'
                           ? `${Math.round(activePlace.elevationM * 3.28084).toLocaleString()} ft · ${
                               activePlace.elevationSource === 'catalog'
@@ -1335,14 +1339,14 @@ export function LocationExplorerModal({
                     </div>
 
                     <div>
-                      <div className="flex items-center gap-1 text-[10px] text-starlight-dim">
+                      <div className="flex items-center gap-1 text-[11px] text-starlight-dim">
                         <Clock className="h-3 w-3" />
                         <span>{lang === 'zh' ? '当地时间' : 'Local time'}</span>
                       </div>
                       <div className="mt-1 font-mono text-sm font-semibold text-starlight tabular-nums">
                         {localTimeStr}
                       </div>
-                      <div className="mt-0.5 truncate font-mono text-[10px] text-starlight-dim">
+                      <div className="mt-0.5 truncate font-mono text-[11px] text-starlight-dim">
                         {activePlace.tz ? `${activePlace.tz} · ` : ''}
                         {formatUtcOffsetLabel(utcOffsetMin)}
                       </div>
@@ -1499,12 +1503,12 @@ export function LocationExplorerModal({
                           <div className="truncate text-xs font-medium text-starlight">
                             {lang === 'zh' ? obs.nameZh : obs.nameEn}
                           </div>
-                          <div className="mt-0.5 truncate text-[10px] text-starlight-dim">
+                          <div className="mt-0.5 truncate text-[11px] text-starlight-dim">
                             {lang === 'zh' ? obs.countryZh : obs.countryEn} ·{' '}
                             {lang === 'zh' ? obs.noteZh : obs.noteEn}
                           </div>
                         </div>
-                        <span className="shrink-0 font-mono text-[10px] text-[#FF9F0A]/90 tabular-nums">
+                        <span className="shrink-0 font-mono text-[11px] text-[#FF9F0A]/90 tabular-nums">
                           {obs.elevationM.toLocaleString()}m
                         </span>
                       </button>
@@ -1530,12 +1534,12 @@ export function LocationExplorerModal({
                           <div className="truncate text-xs font-medium text-starlight">
                             {lang === 'zh' ? ida.nameZh : ida.nameEn}
                           </div>
-                          <div className="mt-0.5 truncate text-[10px] text-starlight-dim">
+                          <div className="mt-0.5 truncate text-[11px] text-starlight-dim">
                             {lang === 'zh' ? ida.countryZh : ida.countryEn} · IDA {ida.designation} (
                             {ida.certifiedYear})
                           </div>
                         </div>
-                        <span className="shrink-0 font-mono text-[10px] text-[#30D158]/90 tabular-nums">
+                        <span className="shrink-0 font-mono text-[11px] text-[#30D158]/90 tabular-nums">
                           {ida.elevationM}m
                         </span>
                       </button>
@@ -1668,7 +1672,7 @@ export function LocationExplorerModal({
                           <div className="truncate text-xs font-medium text-starlight">
                             {lang === 'zh' ? ct.nameZh : ct.nameEn}
                           </div>
-                          <div className="mt-0.5 font-mono text-[10px] text-[#FF9F0A]/90 tabular-nums">
+                          <div className="mt-0.5 font-mono text-[11px] text-[#FF9F0A]/90 tabular-nums">
                             {formatDistance(dKm, lang)}
                           </div>
                         </button>
@@ -1708,11 +1712,11 @@ export function LocationExplorerModal({
                         <span className="font-display text-xs font-semibold text-starlight">
                           {lang === 'zh' ? world.nameZh : world.nameEn}
                         </span>
-                        <span className="font-mono text-[10px] text-[#FF9F0A] tabular-nums">
+                        <span className="font-mono text-[11px] text-[#FF9F0A] tabular-nums">
                           {world.gravityMs2 > 0 ? `${world.gravityMs2} m/s²` : 'Microgravity'}
                         </span>
                       </div>
-                      <div className="mt-0.5 text-[10px] text-starlight-dim">
+                      <div className="mt-0.5 text-[11px] text-starlight-dim">
                         {lang === 'zh' ? world.atmosphereLabelZh : world.atmosphereLabelEn}
                       </div>
                       <div className="mt-2.5 space-y-1.5">
@@ -1730,11 +1734,11 @@ export function LocationExplorerModal({
                               <span className="text-xs font-medium text-starlight">
                                 {lang === 'zh' ? site.nameZh : site.nameEn}
                               </span>
-                              <span className="shrink-0 font-mono text-[10px] text-starlight-dim tabular-nums">
+                              <span className="shrink-0 font-mono text-[11px] text-starlight-dim tabular-nums">
                                 {Math.abs(site.lat).toFixed(1)}°{site.lat >= 0 ? 'N' : 'S'}
                               </span>
                             </div>
-                            <div className="mt-0.5 text-[10px] text-starlight-dim">
+                            <div className="mt-0.5 text-[11px] text-starlight-dim">
                               {lang === 'zh' ? site.noteZh : site.noteEn}
                             </div>
                           </button>

@@ -134,7 +134,7 @@ export const COSMIC_SCALE_TIERS: CosmicScaleTier[] = [
       { nameEn: 'Sirius A/B', nameZh: '天狼星双星', metric: '8.60 ly' },
       { nameEn: 'TRAPPIST-1 System', nameZh: 'TRAPPIST-1 行星系', metric: '40.66 ly' },
     ],
-    accentColor: '#7D7AFF',
+    accentColor: '#8E8CFF',
   },
   {
     id: 'milky-way',
@@ -178,7 +178,7 @@ export const COSMIC_SCALE_TIERS: CosmicScaleTier[] = [
       { nameEn: 'Andromeda Galaxy (M31)', nameZh: '仙女座大星系 M31', metric: '2.54 Mly' },
       { nameEn: 'Triangulum Galaxy (M33)', nameZh: '三角座星系 M33', metric: '2.73 Mly' },
     ],
-    accentColor: '#7D7AFF',
+    accentColor: '#8E8CFF',
   },
   {
     id: 'virgo-laniakea',
@@ -224,6 +224,6 @@ export const COSMIC_SCALE_TIERS: CosmicScaleTier[] = [
       { nameEn: 'JADES-GS-z14-0 (JWST)', nameZh: '极早期星系 z=14.32', metric: '33.8 Bly comoving' },
       { nameEn: 'Particle Horizon Diameter', nameZh: '可观测宇宙直径', metric: '93.0 Bly' },
     ],
-    accentColor: '#7D7AFF',
+    accentColor: '#8E8CFF',
   },
 ];
