@@ -80,30 +80,6 @@ Sky → Solar System → Universe (Far Enough) → Explore → Atlas
 - The planner's visibility limits are rounded values for daylight, twilight and night, not a full sky-brightness model.
 - Observing from other worlds uses UTC and simplified site geometry.
 
-## Run locally
-
-You need Node.js 22.12 or later and [Bun](https://bun.sh/).
-
-```bash
-bun install --frozen-lockfile
-bun run dev
-```
-
-Then open `http://localhost:3000`.
-
-| Command | What it does |
-| --- | --- |
-| `bun run lint` | Type-check the project |
-| `bun run test` | Run the tests |
-| `bun run build` | Build the site into `dist/` |
-| `bun run preview` | Serve the built site |
-
-`npm install` and `npm run <command>` work too.
-
-Add `?debug=1` to the URL to show the Solar System's scene diagnostics, a developer check that compares computed and drawn positions.
-
-The place search uses a public Photon server. For a site with regular traffic, set `VITE_PHOTON_URL` to your own CORS-enabled Photon server before building (see `.env.example`).
-
 ## Project layout
 
 ```
