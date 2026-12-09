@@ -20,13 +20,14 @@ Sky → Solar System → Universe (Far Enough) → Explore → Atlas
 - **Observe from other worlds**: switch the observer from Earth to the Moon, Mars, Mercury, Europa, Titan, Ceres or the James Webb telescope at Sun–Earth L2, each with real landing or mission sites.
 - **Time controls**: scrub through the day, play time forward, or jump to any date. Daylight, twilight and night follow the real position of the Sun.
 
-- **3D Solar System**: the eight planets, dwarf planets, asteroids and comets on their real orbits for the chosen date. Switch between a 3D and a top-down view and follow any body.
+- **3D Solar System**: the eight planets, dwarf planets, asteroids and comets on their real orbits for the chosen date, plus the James Webb telescope looping around Sun–Earth L2. Switch between a 3D and a top-down view, follow any body, and use **Display** to trade detail for speed.
 
   ![The 3D Solar System](docs/images/solar-system.jpg)
 
 - **Far Enough**: choose a starting place and a destination, on Earth or out in the Solar System. Hold the button to pull the camera back from street level. Once both places are in view, save the frame as a postcard with the real distance and light-travel time on it.
 
   ![San Francisco and Tokyo framed on the globe](docs/images/far-enough.jpg)
+  ![A postcard of Kuala Lumpur and Tokyo, 5,318 km apart](docs/images/postcard.jpg)
 
 - **Observing planner**: a ranked list of what is worth looking at right now, filtered by naked eye, binoculars or telescope. It takes the brightness of the sky into account, so faint galaxies only appear once it is dark. Build your own list and export it as Markdown or JSON.
 
@@ -71,7 +72,9 @@ Sky → Solar System → Universe (Far Enough) → Explore → Atlas
 
 **Approximate**
 
-- In the Solar System and in deep space, planets are drawn larger than true scale so they stay visible. Distances stay to scale, and the postcard says so.
+- The 3D Solar System opens in **Visual Scale**, which compresses distances and enlarges planets so everything fits on screen; JWST's distance from Earth is enlarged with them so it clears Earth's globe. Switch to **True 1:1** for real distances and sizes.
+- In Far Enough's deep-space views, planets are drawn larger than true scale so they stay visible, but distances stay to scale.
+- JWST's halo orbit is drawn at the size NASA quotes (about 832,000 × 250,000 km, six months per loop), as a simple ellipse rather than its exact path.
 - The Moon's angle beside Earth in Far Enough is arranged for a clear frame. Its distance and phase are real.
 - Voyager 1's distance is a straight-line estimate from its 2026 position and speed.
 - The planner's visibility limits are rounded values for daylight, twilight and night, not a full sky-brightness model.
@@ -96,6 +99,8 @@ Then open `http://localhost:3000`.
 | `bun run preview` | Serve the built site |
 
 `npm install` and `npm run <command>` work too.
+
+Add `?debug=1` to the URL to show the Solar System's scene diagnostics, a developer check that compares computed and drawn positions.
 
 The place search uses a public Photon server. For a site with regular traffic, set `VITE_PHOTON_URL` to your own CORS-enabled Photon server before building (see `.env.example`).
 
