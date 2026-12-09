@@ -2605,15 +2605,15 @@ export default function App() {
               >
                 <div className="flex flex-wrap items-center gap-2">
                   {/* Scale Mode Toggle */}
-                  <div className="flex max-w-full flex-wrap items-center rounded-xl bg-[#2C2C2E] p-0.5 ring-1 ring-white/[0.06]">
+                  <div className="flex max-w-full flex-wrap items-center rounded-[9px] bg-[#767680]/[0.24] p-0.5">
                     <button
                       type="button"
                       onClick={() => setSolarScaleMode('visual')}
                       aria-pressed={solarScaleMode === 'visual'}
-                      className={`min-h-11 rounded-lg px-2.5 text-xs lg:min-h-8 lg:text-[11px] font-medium transition-colors whitespace-nowrap ${
+                      className={`min-h-11 rounded-[7px] px-2.5 text-xs lg:min-h-8 lg:text-[11px] font-medium transition-colors whitespace-nowrap ${
                         solarScaleMode === 'visual'
-                          ? 'bg-[#FF9F0A]/20 text-[#FF9F0A]'
-                          : 'text-starlight-dim hover:text-starlight'
+                          ? 'bg-[#636366] text-white shadow-[0_1px_3px_rgba(0,0,0,0.35)]'
+                          : 'text-starlight hover:text-white'
                       }`}
                     >
                       {lang === 'zh' ? '视觉增强' : 'Visual Scale'}
@@ -2622,10 +2622,10 @@ export default function App() {
                       type="button"
                       onClick={() => setSolarScaleMode('physical')}
                       aria-pressed={solarScaleMode === 'physical'}
-                      className={`min-h-11 rounded-lg px-2.5 text-xs lg:min-h-8 lg:text-[11px] font-medium transition-colors whitespace-nowrap ${
+                      className={`min-h-11 rounded-[7px] px-2.5 text-xs lg:min-h-8 lg:text-[11px] font-medium transition-colors whitespace-nowrap ${
                         solarScaleMode === 'physical'
-                          ? 'bg-[#30D158]/20 text-[#30D158]'
-                          : 'text-starlight-dim hover:text-starlight'
+                          ? 'bg-[#636366] text-white shadow-[0_1px_3px_rgba(0,0,0,0.35)]'
+                          : 'text-starlight hover:text-white'
                       }`}
                     >
                       {lang === 'zh' ? '真实 1:1' : 'True 1:1'}
@@ -2633,7 +2633,7 @@ export default function App() {
                   </div>
 
                   {/* Display Mode Switcher */}
-                  <div className="flex max-w-full flex-wrap items-center rounded-xl bg-[#2C2C2E] p-0.5 ring-1 ring-white/[0.06]">
+                  <div className="flex max-w-full flex-wrap items-center rounded-[9px] bg-[#767680]/[0.24] p-0.5">
                     {(['scientific', 'cinematic', 'surface', 'enhanced'] as RenderDisplayMode[]).map(
                       (mode) => {
                         const profile = DISPLAY_MODE_PROFILES[mode];
@@ -2644,16 +2644,10 @@ export default function App() {
                             type="button"
                             onClick={() => setRenderQuality((prev) => applyDisplayMode(prev, mode))}
                             aria-pressed={active}
-                            className={`min-h-11 rounded-lg px-2 text-xs lg:min-h-8 lg:text-[11px] font-medium transition-colors whitespace-nowrap ${
+                            className={`min-h-11 rounded-[7px] px-2 text-xs lg:min-h-8 lg:text-[11px] font-medium transition-colors whitespace-nowrap ${
                               active
-                                ? mode === 'scientific'
-                                  ? 'bg-[#30D158]/20 text-[#30D158]'
-                                  : mode === 'cinematic'
-                                  ? 'bg-[#5E5CE6]/20 text-[#7D7AFF]'
-                                  : mode === 'surface'
-                                  ? 'bg-[#0A84FF]/20 text-[#409CFF]'
-                                  : 'bg-[#FF9F0A]/20 text-[#FF9F0A]'
-                                : 'text-starlight-dim hover:text-starlight'
+                                ? 'bg-[#636366] text-white shadow-[0_1px_3px_rgba(0,0,0,0.35)]'
+                                : 'text-starlight hover:text-white'
                             }`}
                             title={lang === 'zh' ? profile.descZh : profile.descEn}
                           >
@@ -2664,7 +2658,7 @@ export default function App() {
                     )}
                   </div>
                   {/* Reference Frame Toggle */}
-                  <div className="flex max-w-full flex-wrap items-center rounded-xl bg-[#2C2C2E] p-0.5 ring-1 ring-white/[0.06]">
+                  <div className="flex max-w-full flex-wrap items-center rounded-[9px] bg-[#767680]/[0.24] p-0.5">
                     {(
                       [
                         { id: 'heliocentric', en: 'Heliocentric', zh: '日心' },
@@ -2677,10 +2671,10 @@ export default function App() {
                         type="button"
                         onClick={() => setSolarFrameMode(f.id)}
                         aria-pressed={solarFrameMode === f.id}
-                        className={`min-h-11 rounded-lg px-2.5 text-xs lg:min-h-8 lg:text-[11px] font-medium transition-colors whitespace-nowrap ${
+                        className={`min-h-11 rounded-[7px] px-2.5 text-xs lg:min-h-8 lg:text-[11px] font-medium transition-colors whitespace-nowrap ${
                           solarFrameMode === f.id
-                            ? 'bg-[#0A84FF]/20 text-[#409CFF]'
-                            : 'text-starlight-dim hover:text-starlight'
+                            ? 'bg-[#636366] text-white shadow-[0_1px_3px_rgba(0,0,0,0.35)]'
+                            : 'text-starlight hover:text-white'
                         }`}
                       >
                         {lang === 'zh' ? f.zh : f.en}
@@ -2688,7 +2682,7 @@ export default function App() {
                     ))}
                   </div>
                   {/* 3D Layer Toggles */}
-                  <div className="flex max-w-full flex-wrap items-center gap-0.5 rounded-xl bg-[#2C2C2E] p-0.5 ring-1 ring-white/[0.06]">
+                  <div className="flex max-w-full flex-wrap items-center gap-0.5 rounded-[9px] bg-[#767680]/[0.24] p-0.5">
                     {(
                       [
                         { key: 'orbits', en: 'Orbits', zh: '轨道' },
@@ -2720,7 +2714,7 @@ export default function App() {
                   <button
                     type="button"
                     onClick={() => { requestSolarFocus('observatory'); setSolarAdvancedOpen(false); }}
-                    className="flex min-h-11 items-center gap-1.5 rounded-xl lg:min-h-8 bg-[#2C2C2E] px-2.5 py-1.5 text-[11px] font-medium text-[#FF9F0A] ring-1 ring-[#FF9F0A]/25 transition-colors hover:bg-[#FF9F0A]/15 whitespace-nowrap"
+                    className="flex min-h-11 items-center gap-1.5 rounded-[9px] lg:min-h-8 bg-[#2C2C2E] px-2.5 py-1.5 text-[11px] font-medium text-starlight transition-colors hover:bg-[#3A3A3C] whitespace-nowrap"
                     title={lang === 'zh' ? '近距观察 L2 深空望远镜探测器' : 'Inspect L2 Deep Space Observatory Probe'}
                   >
                     <Satellite className="h-3.5 w-3.5" />

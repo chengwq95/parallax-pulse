@@ -63,7 +63,7 @@ export function PostcardModal({
   const brand = isScale ? FAR_ENOUGH_NAME : APP_NAME;
   const filenamePrefix = isScale ? 'far-enough' : 'parallax-pulse';
   const title = isScale
-    ? `${FAR_ENOUGH_NAME} · ${lang === 'zh' ? '尺度明信片' : 'Scale postcard'}`
+    ? lang === 'zh' ? '明信片' : 'Postcard'
     : lang === 'zh' ? '观测底片导出' : 'Observatory Plate';
   const [inscription, setInscription] = useState('');
   const [dataUrl, setDataUrl] = useState('');
@@ -248,7 +248,7 @@ export function PostcardModal({
                 value={inscription}
                 onChange={(e) => setInscription(e.target.value)}
                 placeholder={t.inscriptionPlaceholder}
-                className="mt-1.5 h-10 w-full rounded-[10px] bg-[#2C2C2E] px-3 text-sm text-starlight placeholder:text-starlight-dim focus:border-[#0A84FF]/60 focus:outline-none"
+                className="mt-1.5 h-10 w-full rounded-[10px] bg-[#767680]/[0.24] px-3 text-sm text-starlight placeholder:text-starlight-muted focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0A84FF]/60"
               />
             </div>
 
@@ -265,7 +265,7 @@ export function PostcardModal({
               type="button"
               onClick={handleDownload}
               disabled={!dataUrl}
-              className="flex h-11 w-full items-center justify-center gap-2 rounded-lg bg-[#0A84FF] px-4 text-xs font-semibold text-white transition-colors hover:bg-[#0A84FF] disabled:opacity-50"
+              className="flex h-11 w-full items-center justify-center gap-2 rounded-[10px] bg-[#0A84FF] px-4 text-xs font-semibold text-white transition-colors hover:bg-[#0077ED] disabled:opacity-50"
             >
               <Download className="h-4 w-4" />
               <span>{t.downloadPng}</span>
@@ -274,7 +274,7 @@ export function PostcardModal({
               <button
                 type="button"
                 onClick={handleShare}
-                className="flex h-10 items-center justify-center gap-1.5 rounded-lg border border-white/[0.1] bg-[#1C1C1E] px-3 text-xs font-medium text-starlight transition-colors hover:bg-[#3A3A3C]"
+                className="flex h-10 items-center justify-center gap-1.5 rounded-[10px] bg-[#767680]/[0.24] px-3 text-xs font-medium text-starlight transition-colors hover:bg-[#767680]/[0.32]"
               >
                 <Share2 className="h-3.5 w-3.5" />
                 <span>{t.shareCard}</span>
@@ -282,7 +282,7 @@ export function PostcardModal({
               <button
                 type="button"
                 onClick={onClose}
-                className="flex h-10 items-center justify-center rounded-lg border border-white/[0.1] px-3 text-xs font-medium text-starlight-muted transition-colors hover:bg-white/[0.05] hover:text-starlight"
+                className="flex h-10 items-center justify-center rounded-[10px] bg-[#767680]/[0.24] px-3 text-xs font-medium text-starlight transition-colors hover:bg-[#767680]/[0.32]"
               >
                 {t.close}
               </button>

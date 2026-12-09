@@ -399,7 +399,7 @@ export function formatDateInZone(
 }
 
 export function formatUtcOffsetLabel(offsetMin: number): string {
-  const sign = offsetMin >= 0 ? '+' : '-';
+  const sign = offsetMin >= 0 ? '+' : '\u2212';
   const abs = Math.abs(offsetMin);
   const h = Math.floor(abs / 60);
   const m = abs % 60;

@@ -218,7 +218,7 @@ export function TimePlaybackDock({
             <time dateTime={observationDate.toISOString()} className="whitespace-nowrap font-medium">
               {displayDate} <span className="ml-1 text-[#409CFF]">{isoLocalTime}</span>
             </time>
-            <span className="whitespace-nowrap text-[10px] text-starlight-muted">{tzLabel}</span>
+            <span className="whitespace-nowrap text-[11px] text-starlight-muted [font-variant-numeric:normal]">{tzLabel}</span>
           </span>
           <ChevronUp className={`h-4 w-4 shrink-0 text-[#409CFF] transition-transform ${settingsOpen ? 'rotate-180' : ''}`} />
         </button>

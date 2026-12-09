@@ -22,6 +22,7 @@ import {
 } from '../src/lib/observingWeather';
 import {
   auditSolarSystemCatalog,
+  computeBodyOrbitalState,
   getApsidesEclipticAU,
   sampleOrbitalTrajectoryAU,
   solveConicState,
@@ -368,4 +369,18 @@ test('the Moon is far fainter near new moon than at full moon', () => {
   assert.ok(nearNew !== null && nearFull !== null);
   assert.ok(nearFull < -12.5);
   assert.ok(nearNew > -5);
+});
+
+test('small bodies get a real brightness, so faint ones are not recommended', () => {
+  const date = new Date('2026-12-09T05:30:00Z');
+  const mag = (id: string) => computeBodyOrbitalState(id, date)?.apparentMag ?? null;
+  // Ceres and Vesta sit in binocular range; Eris and the long-gone comets and 'Oumuamua do not.
+  for (const id of ['ceres', 'vesta']) {
+    const m = mag(id);
+    assert.ok(m !== null && m > 5 && m < 9.5, `${id} ${m}`);
+  }
+  for (const id of ['eris', 'halley', 'neowise', 'oumuamua']) {
+    const m = mag(id);
+    assert.ok(m !== null && m > 15, `${id} ${m}`);
+  }
 });

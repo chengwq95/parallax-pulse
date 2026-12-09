@@ -182,17 +182,17 @@ export function generatePostcardDataUrl(input: PostcardInput): string {
   ctx.fillText(
     mode === 'sky'
       ? lang === 'zh'
-        ? `${APP_NAME.toUpperCase()} · 天象观测底片`
-        : `${APP_NAME.toUpperCase()} · OBSERVATORY SKY PLATE`
+        ? `${APP_NAME} · 天象底片`
+        : `${APP_NAME} · Sky plate`
       : lang === 'zh'
-      ? `${FAR_ENOUGH_NAME.toUpperCase()} · 真实尺度明信片`
-      : `${FAR_ENOUGH_NAME.toUpperCase()} · REAL-SCALE POSTCARD`,
+      ? `${FAR_ENOUGH_NAME} · 真实尺度明信片`
+      : `${FAR_ENOUGH_NAME} · Real-scale postcard`,
     pad,
     metaY
   );
 
   // Main Headline
-  ctx.fillStyle = '#E8EEF7';
+  ctx.fillStyle = '#F5F5F7';
   ctx.font = '600 54px -apple-system, BlinkMacSystemFont, "SF Pro Text", Inter, "Segoe UI", "PingFang SC", sans-serif';
   const headline =
     mode === 'sky' && selectedSnapshot
@@ -240,15 +240,15 @@ export function generatePostcardDataUrl(input: PostcardInput): string {
         ]
       : [
           {
-            label: lang === 'zh' ? '真实距离' : 'TRUE DISTANCE',
+            label: lang === 'zh' ? '真实距离' : 'Distance',
             val: formatDistance(distanceKm, lang),
           },
           {
-            label: lang === 'zh' ? '光行时间' : 'LIGHT DELAY',
+            label: lang === 'zh' ? '光行时间' : 'Light delay',
             val: formatLightTime(distanceKm, lang),
           },
           {
-            label: lang === 'zh' ? '镜头高度' : 'CAMERA ALTITUDE',
+            label: lang === 'zh' ? '镜头高度' : 'Camera altitude',
             val: formatDistance(altitudeKm, lang),
           },
         ];
@@ -258,7 +258,7 @@ export function generatePostcardDataUrl(input: PostcardInput): string {
     ctx.fillStyle = '#64748B';
     ctx.font = '500 18px -apple-system, BlinkMacSystemFont, "SF Pro Text", Inter, "Segoe UI", "PingFang SC", sans-serif';
     ctx.fillText(m.label, x, ruleY + 46);
-    ctx.fillStyle = '#E8EEF7';
+    ctx.fillStyle = '#F5F5F7';
     ctx.font = '500 32px -apple-system, BlinkMacSystemFont, "SF Pro Text", Inter, "Segoe UI", "PingFang SC", sans-serif';
     ctx.fillText(m.val, x, ruleY + 94);
   });

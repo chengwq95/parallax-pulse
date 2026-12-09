@@ -252,7 +252,8 @@ export function ExploreHubModal({
           && angularSeparationDeg(snap.raDeg, snap.decDeg, skyCondition.sunRaDeg, skyCondition.sunDecDeg) < 10
         ) return false;
         if (['galaxy', 'nebula', 'cluster'].includes(snap.obj.category) && !extendedObjectsVisible(sunAlt)) return false;
-        return snap.mag === null || snap.mag <= limitMag;
+        // On Earth a target needs a known brightness to be worth recommending.
+        return snap.mag !== null && snap.mag <= limitMag;
       })
       .sort((a, b) => {
         const altScoreA = Math.min(a.altDeg, 75) - (a.mag ?? 5) * 4.2;
@@ -412,12 +413,12 @@ export function ExploreHubModal({
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="flex max-h-[92dvh] w-full max-w-6xl flex-col overflow-hidden rounded-t-[22px] border border-white/[0.1] bg-[#1C1C1E] text-starlight shadow-2xl sm:rounded-[22px]">
+      <div className="flex h-[92dvh] w-full max-w-6xl flex-col overflow-hidden rounded-t-[22px] border border-white/[0.1] bg-[#1C1C1E] text-starlight shadow-2xl sm:h-[min(52rem,92dvh)] sm:rounded-[22px]">
         {/* Modal Header */}
-        <div className="flex items-center justify-between border-b border-white/[0.08] px-6 py-4">
+        <div className="flex items-center justify-between px-6 pb-3 pt-5">
           <div>
             <h2 className="font-display text-lg font-semibold tracking-tight text-starlight">
-              {lang === 'zh' ? '探索与观测工作台' : 'Explore & Observation Studio'}
+              {lang === 'zh' ? '探索' : 'Explore'}
             </h2>
             <p className="mt-0.5 font-mono text-xs text-starlight-muted tabular-nums">
               {placeDisplayName(observerPlace, lang)} ·{' '}
@@ -472,8 +473,8 @@ export function ExploreHubModal({
                     <div>
                       <div className="text-[11px] font-medium text-starlight-dim">
                         {skyCondition.score === null
-                          ? lang === 'zh' ? '天文观测条件' : 'Astronomical Conditions'
-                          : lang === 'zh' ? '观测条件综合评分' : 'Observing Quality Index'}
+                          ? lang === 'zh' ? '天空状况' : 'Sky conditions'
+                          : lang === 'zh' ? '观测条件评分' : 'Observing score'}
                       </div>
                       <div className="mt-1 flex items-baseline gap-3">
                         {skyCondition.score !== null && (
@@ -864,7 +865,7 @@ export function ExploreHubModal({
                       }}
                       className="rounded-lg bg-[#0A84FF] px-3.5 py-2 text-xs font-semibold text-white hover:opacity-90"
                     >
-                      {lang === 'zh' ? '在 3D 太阳系中定位' : 'Inspect in 3D Solar System'}
+                      {lang === 'zh' ? '在太阳系中查看' : 'Show in Solar System'}
                     </button>
                     {selectedMission.id === 'jwst' && (
                       <button
@@ -1041,16 +1042,17 @@ export function ExploreHubModal({
                       <span className="text-starlight-dim">{lang === 'zh' ? '巴洛增倍镜' : 'Barlow Lens'}</span>
                       <span className="font-mono text-starlight tabular-nums">{barlowFactor}×</span>
                     </div>
-                    <div className="mt-2 flex gap-1">
+                    <div className="mt-2 flex gap-0.5 rounded-[9px] bg-[#767680]/[0.24] p-0.5">
                       {[1, 1.5, 2, 3].map((f) => (
                         <button
                           key={f}
                           type="button"
                           onClick={() => setBarlowFactor(f)}
-                          className={`flex-1 rounded py-1 font-mono text-[11px] ${
+                          aria-pressed={barlowFactor === f}
+                          className={`flex-1 rounded-[7px] py-1 text-xs font-medium tabular-nums ${
                             barlowFactor === f
-                              ? 'bg-[#0A84FF]/20 text-[#409CFF]'
-                              : 'bg-[#1C1C1E] text-starlight-muted hover:text-starlight'
+                              ? 'bg-[#636366] text-white shadow-[0_1px_3px_rgba(0,0,0,0.35)]'
+                              : 'text-starlight hover:text-white'
                           }`}
                         >
                           {f}×
@@ -1244,12 +1246,12 @@ export function ExploreHubModal({
                   className="flex flex-col justify-between rounded-xl bg-[#2C2C2E] p-5"
                 >
                   <div>
-                    <div className="font-mono text-[10px] text-[#7D7AFF]">
-                      {tour.stops.length} {lang === 'zh' ? '个互动站点' : 'Interactive Stops'}
-                    </div>
-                    <h3 className="mt-1.5 font-display text-base font-semibold text-starlight">
+                    <h3 className="font-display text-base font-semibold text-starlight">
                       {lang === 'zh' ? tour.titleZh : tour.titleEn}
                     </h3>
+                    <p className="mt-0.5 text-xs text-starlight-dim">
+                      {lang === 'zh' ? `${tour.stops.length} 站` : `${tour.stops.length} stops`}
+                    </p>
                     <p className="mt-1 text-xs leading-relaxed text-starlight-muted">
                       {lang === 'zh' ? tour.subtitleZh : tour.subtitleEn}
                     </p>
@@ -1274,7 +1276,7 @@ export function ExploreHubModal({
                     className="mt-5 flex w-full items-center justify-center gap-2 rounded-lg bg-[#0A84FF] px-4 py-2.5 text-xs font-semibold text-white transition-opacity hover:opacity-90"
                   >
                     <Play className="h-3.5 w-3.5 fill-current" />
-                    <span>{lang === 'zh' ? '开启电影级导览' : 'Start Guided Tour'}</span>
+                    <span>{lang === 'zh' ? '开始导览' : 'Start Tour'}</span>
                   </button>
                 </div>
               ))}

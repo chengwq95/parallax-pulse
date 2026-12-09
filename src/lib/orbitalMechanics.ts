@@ -28,6 +28,30 @@ export interface Vec3AU {
   z: number; // Ecliptic J2000 +Z (ecliptic north) in AU
 }
 
+export type SmallBodyMagnitudeModel =
+  | { kind: 'asteroid'; H: number; G: number }
+  | { kind: 'comet'; M1: number; K1: number };
+
+/**
+ * Apparent visual magnitude of an asteroid (IAU H-G system) or a comet
+ * (total-magnitude law m = M1 + 5 log Δ + K1 log r).
+ */
+export function smallBodyApparentMagnitude(
+  model: SmallBodyMagnitudeModel,
+  helioDistAU: number,
+  geoDistAU: number,
+  phaseAngleDeg: number
+): number {
+  if (model.kind === 'comet') {
+    return model.M1 + 5 * Math.log10(geoDistAU) + model.K1 * Math.log10(helioDistAU);
+  }
+  const tanHalf = Math.tan((phaseAngleDeg * Math.PI) / 360);
+  const phi1 = Math.exp(-3.33 * Math.pow(tanHalf, 0.63));
+  const phi2 = Math.exp(-1.87 * Math.pow(tanHalf, 1.22));
+  return model.H + 5 * Math.log10(helioDistAU * geoDistAU)
+    - 2.5 * Math.log10((1 - model.G) * phi1 + model.G * phi2);
+}
+
 export interface OrbitalElementSet {
   id: string;
   nameEn: string;
@@ -36,6 +60,8 @@ export interface OrbitalElementSet {
   kind: BodyKind;
   ephemerisSource: EphemerisSource;
   astronomyBody?: Astronomy.Body;
+  /** Brightness model for small bodies (JPL SBDB photometric parameters). */
+  magnitudeModel?: SmallBodyMagnitudeModel;
   color: string;
   accentColor: string;
   // Authentic J2000 / JPL SBDB osculating orbital elements
@@ -325,6 +351,7 @@ export const SOLAR_SYSTEM_BODIES: OrbitalElementSet[] = [
     designation: 'Dwarf Planet · Main Belt',
     kind: 'dwarf',
     ephemerisSource: 'jpl_sbdb_kepler',
+    magnitudeModel: { kind: 'asteroid', H: 3.34, G: 0.12 },
     color: '#9CA3AF',
     accentColor: '#6B7280',
     // NASA JPL Small-Body Database J2000 osculating elements (Epoch JD 2460400.5 = 2024-03-31)
@@ -349,6 +376,7 @@ export const SOLAR_SYSTEM_BODIES: OrbitalElementSet[] = [
     designation: 'Asteroid · Main Belt',
     kind: 'asteroid',
     ephemerisSource: 'jpl_sbdb_kepler',
+    magnitudeModel: { kind: 'asteroid', H: 3.25, G: 0.32 },
     color: '#CBD5E1',
     accentColor: '#94A3B8',
     // NASA JPL Small-Body Database osculating elements (Epoch JD 2460400.5)
@@ -373,6 +401,7 @@ export const SOLAR_SYSTEM_BODIES: OrbitalElementSet[] = [
     designation: 'Asteroid · High-Inclination',
     kind: 'asteroid',
     ephemerisSource: 'jpl_sbdb_kepler',
+    magnitudeModel: { kind: 'asteroid', H: 4.11, G: 0.11 },
     color: '#A8B3C4',
     accentColor: '#64748B',
     // NASA JPL Small-Body Database osculating elements (Epoch JD 2460400.5)
@@ -545,6 +574,7 @@ export const SOLAR_SYSTEM_BODIES: OrbitalElementSet[] = [
     designation: 'Scattered-Disc Dwarf Planet',
     kind: 'dwarf',
     ephemerisSource: 'jpl_sbdb_kepler',
+    magnitudeModel: { kind: 'asteroid', H: -1.25, G: 0.15 },
     color: '#E2E8F0',
     accentColor: '#94A3B8',
     // NASA JPL SBDB osculating elements (Epoch JD 2460400.5)
@@ -569,6 +599,7 @@ export const SOLAR_SYSTEM_BODIES: OrbitalElementSet[] = [
     designation: 'Periodic Comet · Retrograde',
     kind: 'comet',
     ephemerisSource: 'jpl_sbdb_kepler',
+    magnitudeModel: { kind: 'comet', M1: 5.5, K1: 8 },
     color: '#7DD3FC',
     accentColor: '#0A84FF',
     // NASA JPL SBDB J2000 elements (1986 perihelion passage Tp = JD 2446467.395 = 1986-02-05.9 UTC)
@@ -594,6 +625,7 @@ export const SOLAR_SYSTEM_BODIES: OrbitalElementSet[] = [
     designation: 'Long-Period Comet · Highly Eccentric Ellipse',
     kind: 'comet',
     ephemerisSource: 'jpl_sbdb_kepler',
+    magnitudeModel: { kind: 'comet', M1: 6.5, K1: 8 },
     color: '#BAE6FD',
     accentColor: '#0284C7',
     // NASA JPL SBDB osculating elements (Tp = JD 2459034.179 = 2020-07-03.68 UTC)
@@ -619,6 +651,7 @@ export const SOLAR_SYSTEM_BODIES: OrbitalElementSet[] = [
     designation: 'Interstellar · Hyperbolic (e = 1.20)',
     kind: 'interstellar',
     ephemerisSource: 'jpl_sbdb_kepler',
+    magnitudeModel: { kind: 'asteroid', H: 22.1, G: 0.15 },
     color: '#FCA5A5',
     accentColor: '#EF4444',
     // JPL SBDB orbit 16, with mean anomaly measured from perihelion on the UTC clock.
@@ -1265,6 +1298,9 @@ export function computeBodyOrbitalState(id: string, date: Date): OrbitalState | 
       Math.max(1e-9, r * delta);
     phaseAngleDeg = Math.acos(Math.max(-1, Math.min(1, cosPhase))) * R2D;
     phaseFraction = (1 + Math.cos(phaseAngleDeg * D2R)) / 2;
+    if (el.magnitudeModel) {
+      apparentMag = smallBodyApparentMagnitude(el.magnitudeModel, r, delta, phaseAngleDeg);
+    }
   }
 
   // Geocentric vector & J2000 equatorial RA/Dec

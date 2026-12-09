@@ -673,21 +673,13 @@ export function LocationExplorerModal({
               <h2 className="truncate font-display text-sm font-semibold tracking-tight text-starlight sm:text-[15px]">
                 {editing === 'from'
                   ? lang === 'zh'
-                    ? '高精度全球观测选点器'
-                    : 'Precision Global Location Selector'
+                    ? '选择观测地点'
+                    : 'Choose Location'
                   : lang === 'zh'
-                  ? '远方目标与天体选择器'
-                  : 'Distant Location & Target Selector'}
+                  ? '选择目的地'
+                  : 'Choose Destination'}
               </h2>
             </div>
-            <span className="hidden text-xs text-starlight-dim md:inline" aria-hidden="true">
-              ·
-            </span>
-            <span className="hidden truncate font-mono text-[11px] text-starlight-muted md:inline tabular-nums">
-              {lang === 'zh'
-                ? '支持街区缩放、拖动精调、全球地名检索与天文图层'
-                : 'Street-level zoom · draggable pin · worldwide search · live astronomy overlays'}
-            </span>
           </div>
 
           <div className="flex shrink-0 items-center gap-1.5">
@@ -764,8 +756,8 @@ export function LocationExplorerModal({
                     }}
                     placeholder={
                       lang === 'zh'
-                        ? '搜索全球任意地址、街道、城市、山峰、天文台或经纬度…'
-                        : 'Search any address, street, landmark, city, observatory, or lat, lon…'
+                        ? '搜索地点或输入经纬度'
+                        : 'Search places or enter coordinates'
                     }
                     className="h-10 w-full bg-transparent px-2.5 text-xs text-starlight placeholder:text-starlight-dim focus:outline-none sm:text-[13px]"
                     autoComplete="off"
@@ -994,7 +986,7 @@ export function LocationExplorerModal({
                 <div className="min-h-0 w-72 max-w-[calc(100vw-5rem)] overflow-y-auto overscroll-contain rounded-xl border border-white/[0.1] glass p-3 shadow-2xl">
                   <div className="mb-2 flex items-center justify-between">
                     <span className="text-[11px] font-semibold text-starlight">
-                      {lang === 'zh' ? '天文观测图层（随模拟时间联动）' : 'Astronomy Map Layers (Time-Synced)'}
+                      {lang === 'zh' ? '地图图层' : 'Map Layers'}
                     </span>
                     <button
                       type="button"
@@ -1180,8 +1172,8 @@ export function LocationExplorerModal({
                             : activePlace.placeCategory
                             ? activePlace.placeCategory.replace(/_/g, ' ')
                             : lang === 'zh'
-                            ? '已选定观测点'
-                            : 'Selected Observation Point'}
+                            ? '已选地点'
+                            : 'Selected location'}
                         </span>
                       </div>
                       <h3 className="mt-1 font-display text-base font-semibold leading-snug text-starlight">
@@ -1219,7 +1211,7 @@ export function LocationExplorerModal({
                   <div className="border-t border-white/[0.08] pt-3.5">
                     <div className="mb-1.5 flex items-center justify-between">
                       <span className="text-[11px] font-medium text-starlight-muted">
-                        {lang === 'zh' ? '精确经纬度（6 位小数）' : 'Precision Coordinates (6 decimals)'}
+                        {lang === 'zh' ? '经纬度' : 'Coordinates'}
                       </span>
                       <button
                         type="button"
@@ -1320,7 +1312,7 @@ export function LocationExplorerModal({
                     <div>
                       <div className="flex items-center gap-1 text-[10px] text-starlight-dim">
                         <Mountain className="h-3 w-3" />
-                        <span>{lang === 'zh' ? '海拔高度' : 'ELEVATION'}</span>
+                        <span>{lang === 'zh' ? '海拔' : 'Elevation'}</span>
                       </div>
                       <div className="mt-1 font-mono text-sm font-semibold text-starlight tabular-nums">
                         {typeof activePlace.elevationM === 'number'
@@ -1345,7 +1337,7 @@ export function LocationExplorerModal({
                     <div>
                       <div className="flex items-center gap-1 text-[10px] text-starlight-dim">
                         <Clock className="h-3 w-3" />
-                        <span>{lang === 'zh' ? '当地时间与时区' : 'LOCAL TIME'}</span>
+                        <span>{lang === 'zh' ? '当地时间' : 'Local time'}</span>
                       </div>
                       <div className="mt-1 font-mono text-sm font-semibold text-starlight tabular-nums">
                         {localTimeStr}

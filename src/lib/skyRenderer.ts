@@ -2075,20 +2075,26 @@ export function renderSkyDome(params: SkyRenderParams): SkyRenderOutput {
         continue;
       }
 
+      // Bodies too faint for the naked eye are marked by position only, not drawn as glowing discs.
+      const belowEyeLimit = eq.mag !== null && eq.mag > 6.5;
       const pr =
         obj.id === 'voyager1'
           ? 3.2
+          : belowEyeLimit
+          ? 3.4
           : clamp(4.8 + (1 - clamp((eq.mag ?? 2) + 2, 0, 8) / 8) * 3.2, 3.8, 7.6);
-      const pg = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, pr * 3.5);
-      pg.addColorStop(0, obj.color);
-      pg.addColorStop(1, 'rgba(0,0,0,0)');
-      ctx.save();
-      ctx.globalAlpha = alpha * 0.45;
-      ctx.fillStyle = pg;
-      ctx.beginPath();
-      ctx.arc(p.x, p.y, pr * 3.5, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.restore();
+      if (!belowEyeLimit) {
+        const pg = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, pr * 3.5);
+        pg.addColorStop(0, obj.color);
+        pg.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.save();
+        ctx.globalAlpha = alpha * 0.45;
+        ctx.fillStyle = pg;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, pr * 3.5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
 
       ctx.save();
       ctx.globalAlpha = alpha;
@@ -2100,6 +2106,13 @@ export function renderSkyDome(params: SkyRenderParams): SkyRenderOutput {
         ctx.lineTo(p.x + 5, p.y);
         ctx.moveTo(p.x, p.y - 5);
         ctx.lineTo(p.x, p.y + 5);
+        ctx.stroke();
+      } else if (belowEyeLimit) {
+        ctx.strokeStyle = obj.color;
+        ctx.globalAlpha = alpha * 0.85;
+        ctx.lineWidth = 1.25;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, pr, 0, Math.PI * 2);
         ctx.stroke();
       } else {
         ctx.fillStyle = obj.color;
