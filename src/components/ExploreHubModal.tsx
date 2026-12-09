@@ -426,7 +426,7 @@ export function ExploreHubModal({
             </h2>
             <p className="mt-0.5 font-mono text-xs text-starlight-muted tabular-nums">
               {placeDisplayName(observerPlace, lang)} ·{' '}
-              {formatDateInZone(observationDate, observerPlace, observerWeather)}{' '}
+              {formatDateInZone(observationDate, observerPlace, observerWeather, lang)}{' '}
               {formatTimeInZone(observationDate, observerPlace, observerWeather)}
             </p>
           </div>
@@ -746,7 +746,7 @@ export function ExploreHubModal({
                             {lang === 'zh' ? ev.titleZh : ev.titleEn}
                           </h3>
                           <p className="mt-0.5 font-mono text-[11px] text-[#409CFF] tabular-nums">
-                            {formatDateInZone(ev.date, observerPlace, observerWeather)} ·{' '}
+                            {formatDateInZone(ev.date, observerPlace, observerWeather, lang)} ·{' '}
                             {formatTimeInZone(ev.date, observerPlace, observerWeather)} (
                             {ev.date.toISOString().slice(0, 16).replace('T', ' ')} UTC)
                           </p>

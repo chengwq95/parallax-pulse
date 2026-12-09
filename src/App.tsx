@@ -2009,7 +2009,7 @@ export default function App() {
                     </div>
                   )}
                   {observerWorldId !== 'earth' && (
-                    <div className="text-[11px] text-[#8E8CFF]/90">
+                    <div className="hidden max-w-md text-[11px] text-starlight-dim lg:block">
                       {lang === 'zh'
                         ? getWorldProfile(observerWorldId).environmentDisclosureZh
                         : getWorldProfile(observerWorldId).environmentDisclosureEn}

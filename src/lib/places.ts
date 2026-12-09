@@ -373,12 +373,14 @@ export function formatTimeInZone(
 export function formatDateInZone(
   date: Date,
   place: PlacePoint,
-  weather: WeatherInfo | null
+  weather: WeatherInfo | null,
+  lang: 'en' | 'zh' = 'en'
 ): string {
+  const locale = lang === 'zh' ? 'zh-CN' : 'en-US';
   const tz = place.tz || weather?.timezone;
   if (tz) {
     try {
-      return new Intl.DateTimeFormat('en-US', {
+      return new Intl.DateTimeFormat(locale, {
         timeZone: tz,
         month: 'short',
         day: 'numeric',
@@ -390,7 +392,7 @@ export function formatDateInZone(
   }
   const offsetMin = getEffectiveUtcOffsetMinutes(place, weather, date);
   const shifted = new Date(date.getTime() + offsetMin * 60000);
-  return new Intl.DateTimeFormat('en-US', {
+  return new Intl.DateTimeFormat(locale, {
     timeZone: 'UTC',
     month: 'short',
     day: 'numeric',

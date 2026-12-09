@@ -947,7 +947,7 @@ export function InspectorPanel({
                   {lang === 'zh' ? '下次日食' : 'Next solar eclipse'} ({upcomingEvents.nextSolarEclipse.kind})
                 </span>
                 <span className="font-mono text-[11px] text-[#FF9F0A] tabular-nums">
-                  {formatDateInZone(upcomingEvents.nextSolarEclipse.date, fromPlace, fromWeather)}
+                  {formatDateInZone(upcomingEvents.nextSolarEclipse.date, fromPlace, fromWeather, lang)}
                 </span>
               </button>
             )}
@@ -962,7 +962,7 @@ export function InspectorPanel({
                   {lang === 'zh' ? '下次月食' : 'Next lunar eclipse'} ({upcomingEvents.nextLunarEclipse.kind})
                 </span>
                 <span className="font-mono text-[11px] text-[#409CFF] tabular-nums">
-                  {formatDateInZone(upcomingEvents.nextLunarEclipse.date, fromPlace, fromWeather)}
+                  {formatDateInZone(upcomingEvents.nextLunarEclipse.date, fromPlace, fromWeather, lang)}
                 </span>
               </button>
             )}

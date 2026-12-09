@@ -172,7 +172,7 @@ export function generatePostcardDataUrl(input: PostcardInput): string {
   const metaY = pad + plateH + 68;
   const fromName = placeDisplayName(from, lang);
   const toName = placeDisplayName(to, lang);
-  const dateLabel = formatDateInZone(observationDate, from, fromWeather);
+  const dateLabel = formatDateInZone(observationDate, from, fromWeather, lang);
   const timeLabel = formatTimeInZone(observationDate, from, fromWeather);
 
   // Eyebrow
@@ -207,7 +207,7 @@ export function generatePostcardDataUrl(input: PostcardInput): string {
     mode === 'sky'
       ? `${formatCoordShort(from.lat, from.lon)}  ·  ${dateLabel}  ${timeLabel}  ·  FOV ${Math.round(fovDeg)}°`
       : `${formatCoordShort(from.lat, from.lon)}  ·  ${dateLabel}  ${timeLabel}${
-          toWeather ? `  ·  ${toName} ${toWeather.localTime}` : ''
+          toWeather ? `  ·  ${toName} ${formatTimeInZone(observationDate, to, toWeather)}` : ''
         }`;
   ctx.fillText(subLine, pad, metaY + 114);
 
