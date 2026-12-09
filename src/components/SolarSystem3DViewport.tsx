@@ -2856,11 +2856,7 @@ export const SolarSystem3DViewport = forwardRef<SolarSystem3DHandle, SolarSystem
               marker.kind === 'spacecraft' || marker.kind === 'reference'
                 ? focusedNonCatalogId === marker.id
                 : selectedObjectId === marker.id;
-            const baseName = lang === 'zh' ? marker.nameZh : marker.nameEn;
-            // In Visual Scale the L2 distance is drawn enlarged; say so where people look.
-            const displayName = marker.id === 'observatory' && scaleMode !== 'physical'
-              ? `${baseName} ${lang === 'zh' ? '· 距离已放大' : '· distance enlarged'}`
-              : baseName;
+            const displayName = lang === 'zh' ? marker.nameZh : marker.nameEn;
 
             const handleMarkerClick = () => {
               if (marker.kind === 'celestial' || marker.id === 'moon') {
