@@ -1809,6 +1809,7 @@ export default function App() {
         {/* Dominant Interactive Visualization Canvas */}
         <main
           data-experience={viewMode === 'scale' ? 'far-enough' : undefined}
+          data-view={viewMode}
           data-solar-panel={viewMode === 'solar3d' && !solarDockCollapsed && (solarAdvancedOpen || renderQualityOpen) ? 'open' : undefined}
           className="observatory-workbench relative grid min-w-0 flex-1 grid-cols-[minmax(0,1fr)] grid-rows-[minmax(0,1fr)_auto_auto] bg-obsidian"
         >

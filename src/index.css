@@ -79,6 +79,15 @@ h1, h2, h3, .font-display {
   backdrop-filter: blur(28px) saturate(180%);
 }
 
+/* The 3D Solar System redraws every frame, and Safari re-blurs anything with
+   a backdrop filter on top of it each time, which shows up as flicker on
+   iPhone. Over that view the controls use a solid, slightly denser fill. */
+[data-view="solar3d"] .glass {
+  background-color: rgb(30 30 32 / 0.9);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
 /* Subtle calibrated dark scrollbars */
 ::-webkit-scrollbar {
   width: 6px;

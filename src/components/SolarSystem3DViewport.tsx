@@ -1658,6 +1658,14 @@ export const SolarSystem3DViewport = forwardRef<SolarSystem3DHandle, SolarSystem
         type Box = { x: number; y: number; w: number; h: number };
         const hit = (a: Box, b: Box) => a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h && a.y + a.h > b.y;
         const placed: Box[] = [];
+        // Keep labels out from under the HTML controls floating over the view.
+        const host = renderer.domElement.getBoundingClientRect();
+        document.querySelectorAll<HTMLElement>('[data-canvas-reserve]').forEach((el) => {
+          const r = el.getBoundingClientRect();
+          if (r.width > 0 && r.height > 0) {
+            placed.push({ x: r.left - host.left, y: r.top - host.top, w: r.width, h: r.height });
+          }
+        });
         labelSlots.sort((a, b) => b.priority - a.priority);
         for (const slot of labelSlots) {
           const text = slot.label.textContent ?? '';
