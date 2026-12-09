@@ -132,18 +132,19 @@ import {
   type SkyLayerOptions,
 } from './lib/skyRenderer';
 import { soundEngine } from './lib/sound';
+import { withChunkRecovery } from './lib/chunkRecovery';
 import { WorldMapStore, type MapStyleMode } from './lib/worldMap';
 
-const AboutModal = lazy(() => import('./components/AboutModal').then((module) => ({ default: module.AboutModal })));
-const CelestialExplorerModal = lazy(() => import('./components/CelestialExplorerModal').then((module) => ({ default: module.CelestialExplorerModal })));
-const CommandPalette = lazy(() => import('./components/CommandPalette').then((module) => ({ default: module.CommandPalette })));
-const ExploreHubModal = lazy(() => import('./components/ExploreHubModal').then((module) => ({ default: module.ExploreHubModal })));
-const LocationExplorerModal = lazy(() => import('./components/LocationExplorerModal').then((module) => ({ default: module.LocationExplorerModal })));
-const InspectorPanel = lazy(() => import('./components/InspectorPanel').then((module) => ({ default: module.InspectorPanel })));
-const PostcardModal = lazy(() => import('./components/PostcardModal').then((module) => ({ default: module.PostcardModal })));
-const RenderQualityPanel = lazy(() => import('./components/RenderQualityPanel').then((module) => ({ default: module.RenderQualityPanel })));
-const loadSolarSystemViewport = () => import('./components/SolarSystem3DViewport')
-  .then((module) => ({ default: module.SolarSystem3DViewport }));
+const AboutModal = lazy(withChunkRecovery(() => import('./components/AboutModal').then((module) => ({ default: module.AboutModal }))));
+const CelestialExplorerModal = lazy(withChunkRecovery(() => import('./components/CelestialExplorerModal').then((module) => ({ default: module.CelestialExplorerModal }))));
+const CommandPalette = lazy(withChunkRecovery(() => import('./components/CommandPalette').then((module) => ({ default: module.CommandPalette }))));
+const ExploreHubModal = lazy(withChunkRecovery(() => import('./components/ExploreHubModal').then((module) => ({ default: module.ExploreHubModal }))));
+const LocationExplorerModal = lazy(withChunkRecovery(() => import('./components/LocationExplorerModal').then((module) => ({ default: module.LocationExplorerModal }))));
+const InspectorPanel = lazy(withChunkRecovery(() => import('./components/InspectorPanel').then((module) => ({ default: module.InspectorPanel }))));
+const PostcardModal = lazy(withChunkRecovery(() => import('./components/PostcardModal').then((module) => ({ default: module.PostcardModal }))));
+const RenderQualityPanel = lazy(withChunkRecovery(() => import('./components/RenderQualityPanel').then((module) => ({ default: module.RenderQualityPanel }))));
+const loadSolarSystemViewport = withChunkRecovery(() => import('./components/SolarSystem3DViewport')
+  .then((module) => ({ default: module.SolarSystem3DViewport })));
 const SolarSystem3DViewport = lazy(loadSolarSystemViewport);
 
 function preloadSolarSystem() {
