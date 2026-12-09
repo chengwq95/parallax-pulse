@@ -364,7 +364,8 @@ function drawRegistrationPin(
   alignRight: boolean,
   dimmed = false,
   compact = false,
-  boundsWidth = Infinity
+  boundsWidth = Infinity,
+  reservedRects: ScreenRect[] = []
 ): void {
   ctx.save();
   ctx.globalAlpha = dimmed ? 0.52 : 1;
@@ -406,6 +407,11 @@ function drawRegistrationPin(
     let placeLeft = alignRight;
     if (placeLeft && x - (boxW + 13) < 4) placeLeft = false;
     else if (!placeLeft && x + 13 + boxW > boundsWidth - 4) placeLeft = true;
+    // Flip to the other side if the label would sit under an HTML control.
+    const boxAt = (left: boolean): ScreenRect => ({ x: x + (left ? -(boxW + 13) : 13), y: y - boxH / 2, w: boxW, h: boxH });
+    if (reservedRects.some((r) => rectsOverlap(boxAt(placeLeft), r)) && !reservedRects.some((r) => rectsOverlap(boxAt(!placeLeft), r))) {
+      placeLeft = !placeLeft;
+    }
     const offsetX = placeLeft ? -(boxW + 13) : 13;
     const bx = x + offsetX;
     const by = y - boxH / 2;
@@ -1277,7 +1283,8 @@ export function renderAperture(params: RenderParams): FrameState {
         alignFromRight,
         false,
         pinSep < 72,
-        width
+        width,
+        reservedRects
       );
     }
 
@@ -1292,7 +1299,8 @@ export function renderAperture(params: RenderParams): FrameState {
           alignToRight,
           !pinToScreen.visible,
           pinSep < 72,
-          width
+          width,
+          reservedRects
         );
       } else if (!forExport) {
         const bearing = initialBearingDeg(from.lat, from.lon, to.lat, to.lon);
